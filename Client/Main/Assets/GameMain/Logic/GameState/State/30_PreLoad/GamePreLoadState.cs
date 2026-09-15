@@ -11,7 +11,6 @@ namespace Dragon.Logic
 
         #endregion
 
-
         #region//重写父类BaseState的函数
         protected override int OnStateId()
         {
@@ -23,10 +22,8 @@ namespace Dragon.Logic
             return GameStateCode.PreLoad.ToString();
         }
 
-
         protected override void OnEnter(object data)
         {
-            UnityEngine.Debug.Log("GamePreLoadState:OnEnter");
         }
 
         protected override void OnExit()

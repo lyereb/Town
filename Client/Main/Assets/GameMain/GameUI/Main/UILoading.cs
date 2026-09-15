@@ -1,5 +1,6 @@
-using UnityEngine;
 using Dragon.GameUI;
+using TMPro;
+using UnityEngine;
 
 public class UILoadingData : UIBaseData
 {
@@ -8,18 +9,21 @@ public class UILoadingData : UIBaseData
 
 public class UILoading : UIBase<UILoadingData>
 {
+    [SerializeField] private TextMeshProUGUI _loadingText;
+
     protected override void Init(UILoadingData data)
     {
-        Debug.Log("UILoading Init: LoadingText = " + data.LoadingText);
     }
 
     protected override void Show(UILoadingData data)
     {
-        Debug.Log("UILoading Show LoadingText = " + data.LoadingText);
+        if (_loadingText != null && data != null && !string.IsNullOrEmpty(data.LoadingText))
+        {
+            _loadingText.text = data.LoadingText;
+        }
     }
 
     public override void Hide()
     {
-        Debug.Log("UILoading Hide");
     }
 }

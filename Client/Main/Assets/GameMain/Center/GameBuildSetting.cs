@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Dragon.Library
 {
@@ -12,10 +13,22 @@ namespace Dragon.Library
         public const string AssetPath = "Assets/Resources/GameBuildSetting.asset";
         public const string ResourcesLoadPath = "GameBuildSetting";
 
+        private const string DefaultProductionApiBaseUrl = "https://api.whackgroup.com";
+        private const string DefaultTestApiBaseUrl = "https://api-test.whackgroup.com";
+
         [Header("Environment")]
         [SerializeField]
         [Tooltip("勾选 = 正式环境（隐藏 Debug UI 等）；不勾 = 测试环境。")]
         private bool _isProduction;
+
+        [SerializeField]
+        [Tooltip("正式环境 HTTP API 根地址（不含末尾斜杠）。")]
+        private string _productionApiBaseUrl = DefaultProductionApiBaseUrl;
+
+        [FormerlySerializedAs("_apiBaseUrl")]
+        [SerializeField]
+        [Tooltip("测试环境 HTTP API 根地址（不含末尾斜杠）。")]
+        private string _testApiBaseUrl = DefaultTestApiBaseUrl;
 
         [Header("Logging")]
         [SerializeField]
@@ -30,10 +43,23 @@ namespace Dragon.Library
         /// <summary>是否允许保留 Debug 专用对象 / 入口。</summary>
         public static bool AllowDebugUi => !IsProduction;
 
+        /// <summary>当前环境对应的 HTTP API 根地址（不含末尾斜杠）。</summary>
+        public static string ApiBaseUrl => Get().ApiBaseUrlValue;
+
         /// <summary>是否输出 Unity Debug 日志。</summary>
         public static bool EnableUnityLog => Get().EnableUnityLogValue;
 
         public bool IsProductionValue => _isProduction;
+
+        public string ApiBaseUrlValue
+        {
+            get
+            {
+                string url = _isProduction ? _productionApiBaseUrl : _testApiBaseUrl;
+                string fallback = _isProduction ? DefaultProductionApiBaseUrl : DefaultTestApiBaseUrl;
+                return string.IsNullOrEmpty(url) ? fallback : url.TrimEnd('/');
+            }
+        }
 
         public bool EnableUnityLogValue => _enableUnityLog;
 
@@ -46,7 +72,14 @@ namespace Dragon.Library
         /// <summary>按当前配置应用到运行时（日志开关等）。</summary>
         public static void ApplyRuntimeSettings()
         {
-            Debug.unityLogger.logEnabled = EnableUnityLog;
+            var setting = Get();
+            string env = setting.IsProductionValue ? "Production" : "Test";
+            string apiUrl = setting.ApiBaseUrlValue;
+
+            // 进游戏时始终打印当前环境与 API，不受 EnableUnityLog 影响
+            Debug.unityLogger.logEnabled = true;
+            Debug.Log($"[GameBuildSetting] 当前环境={env}, ApiBaseUrl={apiUrl}");
+            Debug.unityLogger.logEnabled = setting.EnableUnityLogValue;
         }
 
         private static GameBuildSetting Get()
@@ -68,8 +101,7 @@ namespace Dragon.Library
             if (_instance == null)
             {
                 _instance = CreateInstance<GameBuildSetting>();
-                _instance._isProduction = false;
-                _instance._enableUnityLog = true;
+                ApplyDefaultValues(_instance);
             }
 
             return _instance;
@@ -88,8 +120,7 @@ namespace Dragon.Library
 
             EnsureResourcesFolder();
             asset = CreateInstance<GameBuildSetting>();
-            asset._isProduction = false;
-            asset._enableUnityLog = true;
+            ApplyDefaultValues(asset);
             UnityEditor.AssetDatabase.CreateAsset(asset, AssetPath);
             UnityEditor.AssetDatabase.SaveAssets();
             UnityEditor.AssetDatabase.Refresh();
@@ -136,5 +167,13 @@ namespace Dragon.Library
             }
         }
 #endif
+
+        private static void ApplyDefaultValues(GameBuildSetting setting)
+        {
+            setting._isProduction = false;
+            setting._productionApiBaseUrl = DefaultProductionApiBaseUrl;
+            setting._testApiBaseUrl = DefaultTestApiBaseUrl;
+            setting._enableUnityLog = true;
+        }
     }
 }

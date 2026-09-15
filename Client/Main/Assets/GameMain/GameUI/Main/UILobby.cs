@@ -1,13 +1,7 @@
-using UnityEngine;
-using System.Collections;
 using Dragon.GameUI;
 using Dragon.Library;
-using Dragon.Localization;
 using Dragon.Logic;
-using Dragon.Audio;
-using UnityEngine.UI;
-using TMPro;
-
+using UnityEngine;
 
 public class UILobbyData : UIBaseData
 {
@@ -15,54 +9,39 @@ public class UILobbyData : UIBaseData
 
 public class UILobby : UIBase<UILobbyData>
 {
-    [SerializeField] private TextMeshProUGUI _testText;
     protected override void Init(UILobbyData data)
     {
-        Debug.Log("UILobby Init");
-        LocalizationHelper.SetText(_testText, "3");
     }
 
     protected override void Show(UILobbyData data)
     {
-        Debug.Log("UILobby Show");
-        AudioManager.Instance.PlayBgm("dungeon_ambience");
+        Debug.Log("[UILobby] Show");
     }
 
     public override void Hide()
     {
-        Debug.Log("UILobby Hide");
+        Debug.Log("[UILobby] Hide");
     }
 
-    public void OnTest()
+    /// <summary>进入战斗（绑定按钮 OnClick）：加载 map_001 并初始化实体。</summary>
+    public void OnEnterFight()
     {
-        MapSceneManager.Instance.LoadSceneAsync(1);
+        if (GameCenter.StateManager == null || GameCenter.MapSceneManager == null)
+        {
+            Debug.LogWarning("[UILobby] OnEnterFight ignored, StateManager or MapSceneManager is null.");
+            return;
+        }
+
+        const int mapSceneId = 1;
+        const long localNetworkPlayerId = 1;
+
+        GameCenter.MapSceneManager.ResetEntityLoadState();
+        GameCenter.MapSceneManager.LoadSceneAndSpawnAsync(mapSceneId, localNetworkPlayerId);
         GameCenter.StateManager.ChangeState(GameStateCode.Loading, new GameLoadingParam
         {
             TargetState = GameStateCode.Fight,
-            LoadingTime = 1f
+            WaitForSceneReady = true,
+            PostReadyDelay = 0.3f,
         });
-    }
-
-    public void OnOpenDebugLog()
-    {
-        GameCenter.DebugLogManager.OpenPopup();
-    }
-
-    public void OnTestTut()
-    {
-        PopupManager.Instance.OpenPopup(
-            "popup_tutorial_template",
-            new PopupTutorialSlideData());
-    }
-
-    /// <summary>调试：在简体中文与英文之间切换。</summary>
-    public void OnToggleLanguage()
-    {
-        LocalSettingManager settings = GameCenter.LocalSettingManager;
-        LanguageType nextLanguage = settings.Language == LanguageType.English
-            ? LanguageType.SimplifiedChinese
-            : LanguageType.English;
-        settings.SetLanguage(nextLanguage);
-        Debug.Log($"[Debug] Language switched to {nextLanguage}");
     }
 }

@@ -13,7 +13,7 @@ namespace Dragon.GameUI
     {
         public const string DefaultDanmakuAddress = "ui_danmaku";
 
-        public float DefaultTopOffset = 100f;
+        public float DefaultTopOffset = 200f;
         public float DefaultGap = 40f;
         public float DefaultSpeed = 280f;
 

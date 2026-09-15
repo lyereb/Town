@@ -1,5 +1,6 @@
 ﻿using Dragon.GameUI;
 using Dragon.GameInput;
+using Dragon.Library;
 
 namespace Dragon.Logic
 {
@@ -18,7 +19,6 @@ namespace Dragon.Logic
             return (int)GameStateCode.Fight;
         }
 
-
         protected override string OnStateName()
         {
             return GameStateCode.Fight.ToString();
@@ -32,6 +32,7 @@ namespace Dragon.Logic
 
         protected override void OnExit()
         {
+            GameCenter.MapSceneManager?.QuitMap();
         }
 
         protected override void OnUpdate(float deltaTime)

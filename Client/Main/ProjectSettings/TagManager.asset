@@ -41,6 +41,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: BG
+    uniqueID: 2309615067
+    locked: 0
+  - name: StaticObj
+    uniqueID: 1978854667
+    locked: 0
   - name: Entity
     uniqueID: 1093019997
+    locked: 0
+  - name: Sky
+    uniqueID: 4269041967
     locked: 0

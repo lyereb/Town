@@ -172,14 +172,6 @@ namespace Dragon.Library
             }
         }
 
-        public string UnityCachePath
-        {
-            get
-            {
-                return OnGetUnityCachePath();
-            }
-        }
-
         //是否需要释放
         public bool IsNeedRelease
         {
@@ -230,11 +222,6 @@ namespace Dragon.Library
         protected abstract string OnGetAppFilePath();
         protected abstract string OnGetAppResourceRootPath();
         protected abstract string OnGetAppConfigRootPath();
-
-        protected virtual string OnGetUnityCachePath()
-        {
-            return Caching.currentCacheForWriting.path;
-        }
 
         protected virtual bool OnCheckRelease()
         {

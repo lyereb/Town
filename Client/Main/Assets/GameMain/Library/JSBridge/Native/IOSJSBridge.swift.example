@@ -1,0 +1,299 @@
+import Foundation
+import WebKit
+
+/**
+ * iOS WKWebView JS Bridge 参考实现。
+ * 复制到你的 iOS 工程后，按模块与业务调整。
+ *
+ * 与 JSBridge.jslib 约定：
+ * - MessageHandler 名称必须是 `nativeBridge`
+ * - Unity → Native：postMessage 整包 JSON `{"method":"...","data":"..."}`
+ * - Native → Unity：evaluateJavaScript
+ *     `window.__jsBridge && window.__jsBridge.onNativeMessage(method, data);`
+ *
+ * 完整方法 / event 表见同目录 README.md
+ */
+final class IOSJSBridge: NSObject, WKScriptMessageHandler {
+
+    static let handlerName = "nativeBridge"
+
+    private weak var webView: WKWebView?
+    private let onClose: () -> Void
+    private let onHide: () -> Void
+    private let onGeneralMessage: (_ event: String, _ data: String) -> Void
+    private let onUnityReady: () -> Void
+
+    private var isUnityReady = false
+
+    init(
+        webView: WKWebView,
+        onUnityReady: @escaping () -> Void,
+        onClose: @escaping () -> Void,
+        onHide: @escaping () -> Void,
+        onGeneralMessage: @escaping (_ event: String, _ data: String) -> Void
+    ) {
+        self.webView = webView
+        self.onUnityReady = onUnityReady
+        self.onClose = onClose
+        self.onHide = onHide
+        self.onGeneralMessage = onGeneralMessage
+        super.init()
+    }
+
+    // MARK: - WKScriptMessageHandler（Unity → Native）
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage
+    ) {
+        guard message.name == Self.handlerName else { return }
+
+        guard
+            let bodyString = Self.stringifyBody(message.body),
+            let payload = Self.parseEnvelope(bodyString)
+        else {
+            print("[JSBridge] Invalid message body: \(message.body)")
+            return
+        }
+
+        handle(method: payload.method, data: payload.data)
+    }
+
+    private func handle(method: String, data: String) {
+        switch method {
+        case "unityReady":
+            isUnityReady = true
+            onUnityReady()
+            // 典型时机：下发 userInfo
+            // sendUserInfo(...)
+
+        case "close":
+            onClose()
+
+        case "hide":
+            onHide()
+
+        case "sendGameMessage":
+            if let envelope = Self.parseJSBMessage(data) {
+                onGeneralMessage(envelope.event, envelope.data)
+            } else {
+                print("[JSBridge] Invalid sendGameMessage: \(data)")
+            }
+
+        default:
+            print("[JSBridge] Unknown method: \(method) | \(data)")
+        }
+    }
+
+    // MARK: - Native → Unity
+
+    /// 通用注入：method + data 均为 string
+    func sendToUnity(method: String, data: String) {
+        let escapedMethod = Self.jsStringLiteral(method)
+        let escapedData = Self.jsStringLiteral(data)
+        let script = "window.__jsBridge && window.__jsBridge.onNativeMessage(\(escapedMethod), \(escapedData));"
+        DispatchQueue.main.async { [weak self] in
+            self?.webView?.evaluateJavaScript(script, completionHandler: { _, error in
+                if let error {
+                    print("[JSBridge] evaluateJavaScript error: \(error)")
+                }
+            })
+        }
+    }
+
+    /// 下发会话（独立通道 userInfo，不走 onGameMessage）
+    func sendUserInfo(
+        gameId: String,
+        conversationId: String,
+        chatRoomId: String,
+        userId: String,
+        userName: String,
+        token: String
+    ) {
+        let payload: [String: Any] = [
+            "event": "userInfo",
+            "data": [
+                "gameId": gameId,
+                "conversationId": conversationId,
+                "chatRoomId": chatRoomId,
+                "user": [
+                    "id": userId,
+                    "name": userName,
+                    "token": token
+                ]
+            ]
+        ]
+        sendToUnity(method: "userInfo", data: Self.jsonString(payload) ?? "{}")
+    }
+
+    /// 通用信封下行：对应 Unity JSBridgeMethod.ReceiveGeneralMessage = onGameMessage
+    func sendGameMessage(event: String, data: String) {
+        let envelope: [String: Any] = [
+            "event": event,
+            "data": data
+        ]
+        sendToUnity(method: "onGameMessage", data: Self.jsonString(envelope) ?? "{}")
+    }
+
+    /// App/WebView 进入后台：建议在 scenePhase == .background / willResignActive 调用
+    func notifyGamePause() {
+        sendToUnity(method: "onGamePause", data: "{}")
+    }
+
+    /// App/WebView 回到前台：建议在 scenePhase == .active / didBecomeActive 调用
+    func notifyGameResume() {
+        sendToUnity(method: "onGameResume", data: "{}")
+    }
+
+    // MARK: - Setup helpers
+
+    /// 在创建 WKWebView 前调用，把 bridge 挂到 configuration 上。
+    static func attach(
+        to configuration: WKWebViewConfiguration,
+        bridgeProvider: @escaping (WKWebView) -> IOSJSBridge
+    ) -> WeakScriptMessageHandler {
+        // bridge 需要 webView 引用，通常在 WebView 创建后再 set；
+        // 这里先用占位 handler，创建后请调用 `install(on:)`。
+        let weakHandler = WeakScriptMessageHandler()
+        configuration.userContentController.add(weakHandler, name: handlerName)
+        weakHandler.bridgeProvider = bridgeProvider
+        return weakHandler
+    }
+
+    func install(on webView: WKWebView) {
+        self.webView = webView
+    }
+
+    /// VC 销毁时务必调用，避免 WKUserContentController 强引用泄漏
+    static func detach(from configuration: WKWebViewConfiguration) {
+        configuration.userContentController.removeScriptMessageHandler(forName: handlerName)
+    }
+
+    // MARK: - JSON / Parsing
+
+    private struct NativeEnvelope {
+        let method: String
+        let data: String
+    }
+
+    private struct JSBMessageEnvelope {
+        let event: String
+        let data: String
+    }
+
+    private static func stringifyBody(_ body: Any) -> String? {
+        if let s = body as? String {
+            return s
+        }
+        if let dict = body as? [String: Any],
+           let data = try? JSONSerialization.data(withJSONObject: dict),
+           let s = String(data: data, encoding: .utf8) {
+            // 部分 iOS 版本会把 postMessage 的 JSON 自动解析成 Dictionary
+            return s
+        }
+        return nil
+    }
+
+    private static func parseEnvelope(_ json: String) -> NativeEnvelope? {
+        guard
+            let data = json.data(using: .utf8),
+            let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let method = obj["method"] as? String
+        else {
+            return nil
+        }
+        let payload = obj["data"] as? String ?? ""
+        return NativeEnvelope(method: method, data: payload)
+    }
+
+    private static func parseJSBMessage(_ json: String) -> JSBMessageEnvelope? {
+        guard
+            let data = json.data(using: .utf8),
+            let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let event = obj["event"] as? String
+        else {
+            return nil
+        }
+        let payload = obj["data"] as? String ?? ""
+        return JSBMessageEnvelope(event: event, data: payload)
+    }
+
+    private static func jsonString(_ object: Any) -> String? {
+        guard JSONSerialization.isValidJSONObject(object),
+              let data = try? JSONSerialization.data(withJSONObject: object, options: []),
+              let s = String(data: data, encoding: .utf8) else {
+            return nil
+        }
+        return s
+    }
+
+    /// 生成 JS 字符串字面量（含引号与转义）
+    private static func jsStringLiteral(_ value: String) -> String {
+        guard let data = try? JSONSerialization.data(withJSONObject: value, options: []),
+              let s = String(data: data, encoding: .utf8) else {
+            return "\"\""
+        }
+        return s
+    }
+}
+
+/**
+ * 打破 WKUserContentController ↔ Handler 循环引用。
+ * configuration.userContentController.add 会强持有 handler。
+ */
+final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
+    weak var target: IOSJSBridge?
+    var bridgeProvider: ((WKWebView) -> IOSJSBridge)?
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage
+    ) {
+        if target == nil, let webView = message.webView, let provider = bridgeProvider {
+            let bridge = provider(webView)
+            target = bridge
+            bridge.install(on: webView)
+        }
+        target?.userContentController(userContentController, didReceive: message)
+    }
+}
+
+/*
+ 使用示例（ViewController）：
+
+ let config = WKWebViewConfiguration()
+ config.allowsInlineMediaPlayback = true
+ config.mediaTypesRequiringUserActionForPlayback = []
+
+ var bridge: IOSJSBridge!
+ let weakHandler = WeakScriptMessageHandler()
+ config.userContentController.add(weakHandler, name: IOSJSBridge.handlerName)
+
+ let webView = WKWebView(frame: .zero, configuration: config)
+ bridge = IOSJSBridge(
+     webView: webView,
+     onUnityReady: {
+         bridge.sendUserInfo(
+             gameId: "...",
+             conversationId: "...",
+             chatRoomId: "...",
+             userId: "...",
+             userName: "...",
+             token: "..."
+         )
+     },
+     onClose: { /* dismiss / pop */ },
+     onHide: { /* hide container */ },
+     onGeneralMessage: { event, data in
+         // 转发到你们的长连接 / 业务层
+         // 例如 event == "player_coord" / "game_chat_message"
+     }
+ )
+ weakHandler.target = bridge
+
+ // 加载游戏
+ // webView.load(URLRequest(url: gameURL))
+
+ // deinit:
+ // config.userContentController.removeScriptMessageHandler(forName: IOSJSBridge.handlerName)
+ */

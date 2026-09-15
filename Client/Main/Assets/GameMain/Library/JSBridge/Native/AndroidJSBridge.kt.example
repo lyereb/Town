@@ -1,0 +1,145 @@
+package com.galaxy.webview
+
+import android.annotation.SuppressLint
+import android.os.Handler
+import android.os.Looper
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import org.json.JSONObject
+
+/**
+ * Android WebView JS Bridge 参考实现。
+ * 复制到你的 Android 工程后，按包名与业务调整。
+ *
+ * 与 JSBridge.jslib 约定：
+ * - 注入名必须是 `AndroidBridge`
+ * - Unity → Native：AndroidBridge.call(method, data)，两参数均为 string
+ * - Native → Unity：evaluateJavascript
+ *     `window.__jsBridge && window.__jsBridge.onNativeMessage(method, data);`
+ *
+ * 完整方法 / event 表见同目录 README.md
+ */
+class AndroidJSBridge(private val webView: WebView) {
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var isUnityReady = false
+
+    /** Unity WebGL → Android */
+    @JavascriptInterface
+    fun call(method: String, data: String) {
+        mainHandler.post {
+            when (method) {
+                "unityReady" -> {
+                    isUnityReady = true
+                    onUnityReady()
+                    // 典型时机：下发 userInfo
+                    // sendUserInfo(...)
+                }
+                "close" -> onClose()
+                "hide" -> onHide()
+                "sendGameMessage" -> onSendGameMessage(data)
+                else -> onUnknownMethod(method, data)
+            }
+        }
+    }
+
+    /** Android → Unity WebGL */
+    fun sendToUnity(method: String, data: String) {
+        val escapedData = JSONObject.quote(data)
+        val escapedMethod = JSONObject.quote(method)
+        val script = "window.__jsBridge && window.__jsBridge.onNativeMessage($escapedMethod, $escapedData);"
+        mainHandler.post {
+            webView.evaluateJavascript(script, null)
+        }
+    }
+
+    /** 下发会话（独立通道 userInfo，不走 onGameMessage） */
+    fun sendUserInfo(
+        gameId: String,
+        conversationId: String,
+        chatRoomId: String,
+        userId: String,
+        userName: String,
+        token: String
+    ) {
+        val payload = JSONObject().apply {
+            put("event", "userInfo")
+            put("data", JSONObject().apply {
+                put("gameId", gameId)
+                put("conversationId", conversationId)
+                put("chatRoomId", chatRoomId)
+                put("user", JSONObject().apply {
+                    put("id", userId)
+                    put("name", userName)
+                    put("token", token)
+                })
+            })
+        }
+        sendToUnity("userInfo", payload.toString())
+    }
+
+    /** 通用信封下行：对应 Unity JSBridgeMethod.ReceiveGeneralMessage = onGameMessage */
+    fun sendGameMessage(event: String, data: String) {
+        val envelope = JSONObject().apply {
+            put("event", event)
+            put("data", data)
+        }
+        sendToUnity("onGameMessage", envelope.toString())
+    }
+
+    /** App/WebView 进入后台：建议在 Activity.onPause / onStop 调用 */
+    fun notifyGamePause() {
+        sendToUnity("onGamePause", "{}")
+    }
+
+    /** App/WebView 回到前台：建议在 Activity.onResume 调用 */
+    fun notifyGameResume() {
+        sendToUnity("onGameResume", "{}")
+    }
+
+    /** 软键盘高度变化：建议在 WindowInsets / adjustResize 回调里调用 */
+    fun sendKeyboardHeightChanged(heightPx: Int, isOpen: Boolean, orientation: Int) {
+        val payload = JSONObject().apply {
+            put("height", heightPx)
+            put("isOpen", isOpen)
+            put("orientation", orientation)
+        }
+        sendToUnity("onKeyboardHeightChanged", payload.toString())
+    }
+
+    private fun onSendGameMessage(data: String) {
+        try {
+            val envelope = JSONObject(data)
+            val event = envelope.optString("event")
+            val payload = envelope.optString("data")
+            onGeneralMessage(event, payload)
+        } catch (e: Exception) {
+            // log invalid sendGameMessage
+        }
+    }
+
+    // --- 业务回调，按 App 需求实现 ---
+
+    private fun onUnityReady() { /* Unity 就绪 */ }
+    private fun onClose() { /* 关闭游戏页 */ }
+    private fun onHide() { /* 隐藏 WebView 容器 */ }
+    private fun onGeneralMessage(event: String, data: String) { /* 转发到长连接 / 业务层 */ }
+    private fun onUnknownMethod(method: String, data: String) { /* 日志 */ }
+}
+
+/**
+ * Activity 中 WebView 配置示例：
+ * ```
+ * val bridge = setupGameWebView(webView)
+ * webView.loadUrl("file:///android_asset/webgl/index.html")
+ * ```
+ */
+@SuppressLint("SetJavaScriptEnabled")
+fun setupGameWebView(webView: WebView): AndroidJSBridge {
+    webView.settings.javaScriptEnabled = true
+    webView.settings.domStorageEnabled = true
+    webView.settings.mediaPlaybackRequiresUserGesture = false
+    val bridge = AndroidJSBridge(webView)
+    webView.addJavascriptInterface(bridge, "AndroidBridge")
+    return bridge
+}

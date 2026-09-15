@@ -3,12 +3,36 @@
     "id": 1,
     "sceneName": "map_001",
     "mapBoundX": {
-      "x": -50,
-      "y": 50
+      "x": -20,
+      "y": 20
     },
     "mapBoundY": {
-      "x": -50,
-      "y": 50
+      "x": -30,
+      "y": 30
+    }
+  },
+  {
+    "id": 2,
+    "sceneName": "map_002",
+    "mapBoundX": {
+      "x": -20,
+      "y": 20
+    },
+    "mapBoundY": {
+      "x": -30,
+      "y": 30
+    }
+  },
+  {
+    "id": 3,
+    "sceneName": "map_003",
+    "mapBoundX": {
+      "x": -20,
+      "y": 20
+    },
+    "mapBoundY": {
+      "x": -30,
+      "y": 30
     }
   }
 ]

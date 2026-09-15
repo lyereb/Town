@@ -36,7 +36,7 @@ namespace Dragon.Logic
                 _fsm.Register(new GameFightState());
 
                 //最新进行资源预加载
-                ChangeState(GameStateCode.Init);
+                // ChangeState(GameStateCode.Init);
             }
             catch (Exception e)
             {

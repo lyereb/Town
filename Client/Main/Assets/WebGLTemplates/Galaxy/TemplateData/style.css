@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0d1117;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #e6edf3;
+}
+
+body.galaxy-mobile {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#unity-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+#unity-container.unity-desktop {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#unity-container.unity-mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  touch-action: manipulation;
+}
+
+/* WebGLInput 动态创建的 HTML 输入层：移到屏幕外，保留焦点以拉起键盘 */
+body.galaxy-mobile input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body.galaxy-mobile textarea {
+  position: fixed !important;
+  left: 0 !important;
+  top: calc(100vh + 100px) !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 1px !important;
+  max-height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  caret-color: transparent !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#unity-canvas {
+  width: 100%;
+  height: 100%;
+  background: {{{ BACKGROUND_COLOR }}};
+  display: block;
+}
+
+.unity-mobile #unity-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+#galaxy-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10vw 12vh;
+  background: #0d1117;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.galaxy-game-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#galaxy-loading-overlay.galaxy-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.galaxy-loading-content {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 80vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.galaxy-game-title {
+  width: min(320px, 72vw);
+  height: auto;
+  display: block;
+  margin: 0 0 28px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.galaxy-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+#galaxy-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #9b5cff);
+  transition: width 0.15s ease;
+}
+
+#galaxy-progress-text {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+#unity-warning {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translate(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  padding: 10px;
+  display: none;
+  z-index: 10000;
+  border-radius: 8px;
+  max-width: 90vw;
+}
+
+#unity-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+}
+
+.unity-mobile #unity-footer {
+  display: none;
+}
+
+#unity-fullscreen-button {
+  display: none;
+}

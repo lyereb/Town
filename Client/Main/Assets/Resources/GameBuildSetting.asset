@@ -9,8 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04c89901e9a9f6a49ae23b5f93f6ae62, type: 3}
+  m_Script: {fileID: 11500000, guid: 53cc87277c62d8a4dbc91a8c96056ffa, type: 3}
   m_Name: GameBuildSetting
   m_EditorClassIdentifier: 
-  _isProduction: 0
+  _isProduction: 1
+  _productionApiBaseUrl: https://api.whackgroup.com
+  _testApiBaseUrl: https://api-test.whackgroup.com
   _enableUnityLog: 1

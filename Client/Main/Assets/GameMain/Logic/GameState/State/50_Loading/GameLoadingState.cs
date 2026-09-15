@@ -9,11 +9,10 @@ namespace Dragon.Logic
     /// </summary>
     public class GameLoadingState : GameStateBase
     {
-        #region//变量
         private GameLoadingParam _param;
-        #endregion
+        private bool _sceneReadyReached;
+        private float _postReadyElapsed;
 
-        #region//重写父类BaseState的函数
         protected override int OnStateId()
         {
             return (int)GameStateCode.Loading;
@@ -24,34 +23,67 @@ namespace Dragon.Logic
             return GameStateCode.Loading.ToString();
         }
 
-
         protected override void OnEnter(object data)
         {
             InputManager.Instance.SetInputContext(InputManager.InputContextState.Disabled);
             _param = (GameLoadingParam)data;
+            _sceneReadyReached = false;
+            _postReadyElapsed = 0f;
 
-            _ = GameUIManager.Instance.OpenMainUI<UILoading, UILoadingData>("main_loading", new UILoadingData() { LoadingText = "Loading..." });
-            TimeOut = _param.LoadingTime;
+            _ = GameUIManager.Instance.OpenMainUI<UILoading, UILoadingData>("main_loading", new UILoadingData() { LoadingText = "加载中..." });
+
+            if (_param.WaitForSceneReady)
+            {
+                TimeOut = -1;
+            }
+            else
+            {
+                TimeOut = _param.LoadingTime;
+            }
+
         }
 
         protected override void OnExit()
         {
+            _sceneReadyReached = false;
+            _postReadyElapsed = 0f;
         }
 
         protected override void OnUpdate(float deltaTime)
         {
-            base.OnUpdate(deltaTime);
+            if (!_param.WaitForSceneReady)
+            {
+                base.OnUpdate(deltaTime);
+                return;
+            }
+
+            if (!_sceneReadyReached)
+            {
+                if (!MapSceneManager.Instance.IsEntityLoaded)
+                {
+                    return;
+                }
+
+                _sceneReadyReached = true;
+                _postReadyElapsed = 0f;
+            }
+
+            _postReadyElapsed += deltaTime;
+            if (_postReadyElapsed >= _param.PostReadyDelay)
+            {
+                ChangeToState(_param.TargetState);
+            }
+
         }
 
         protected override bool OnIsCanTransTo(int id)
         {
             return true;
         }
+
         protected override void OnTimeOut()
         {
             ChangeToState(_param.TargetState);
         }
-        #endregion
-
     }
 }

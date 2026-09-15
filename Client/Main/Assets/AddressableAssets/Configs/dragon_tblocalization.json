@@ -4,23 +4,15 @@
     "SimplifiedChinese": "测试",
     "TraditionalChinese": "测试",
     "English": "Test",
-    "Japanese": "Test",
-    "Korean": "Test"
+    "Japanese": "Jtest",
+    "Korean": "KTest"
   },
   {
     "id": 2,
-    "SimplifiedChinese": "语言测试",
-    "TraditionalChinese": "语言测试",
-    "English": "LanguageTest",
-    "Japanese": "LanguageTest",
-    "Korean": "LanguageTest"
-  },
-  {
-    "id": 3,
-    "SimplifiedChinese": "进入战斗",
-    "TraditionalChinese": "进入战斗",
-    "English": "EnterBattle",
-    "Japanese": "EnterBattle",
-    "Korean": "EnterBattle"
+    "SimplifiedChinese": "超级测试",
+    "TraditionalChinese": "超级测试",
+    "English": "SuperTest",
+    "Japanese": "JSuperTest",
+    "Korean": "KSuperTest"
   }
 ]

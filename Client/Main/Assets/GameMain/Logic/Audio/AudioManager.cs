@@ -33,21 +33,25 @@ namespace Dragon.Audio
 
         private const int DefaultSfxChannelCount = 8;
 
-        private readonly object _sfxLock = new object();
-
         private const int CrossFadeSourceCount = 2;
 
         private GameObject _root;
         private SfxChannel[] _sfxChannels;
+        private SfxChannel _sfxLoopChannel;
+        private string _sfxLoopAddress;
+        private string _sfxLoopPendingAddress;
 
         private MusicChannelGroup _bgmGroup;
         private MusicChannelGroup _ambientGroup;
 
-        private float _bgmVolume = 1f;
-        private float _ambientVolume = 1f;
-        private float _sfxVolume = 1f;
-        private float _defaultMusicFadeInDuration = 2f;
-        private float _defaultMusicFadeOutDuration = 2f;
+        private float _bgmVolume = GlobalDefine.DefaultBgmVolume;
+        private float _ambientVolume = GlobalDefine.DefaultAmbientVolume;
+        private float _sfxVolume = GlobalDefine.DefaultSfxVolume;
+        private float _defaultMusicFadeInDuration = GlobalDefine.DefaultMusicFadeInDuration;
+        private float _defaultMusicFadeOutDuration = GlobalDefine.DefaultMusicFadeOutDuration;
+
+        private bool _backgroundMuted;
+        private float _listenerVolumeBeforeBackgroundMute = 1f;
 
         private sealed class SfxChannel
         {
@@ -142,40 +146,106 @@ namespace Dragon.Audio
                 src.playOnAwake = false;
                 _sfxChannels[i] = new SfxChannel { Source = src, OpId = 0, Cts = null, Busy = false };
             }
+
+            var loopGo = new GameObject("SFX_Loop");
+            loopGo.transform.SetParent(sfxRoot.transform, false);
+            var loopSrc = loopGo.AddComponent<AudioSource>();
+            loopSrc.playOnAwake = false;
+            loopSrc.loop = true;
+            _sfxLoopChannel = new SfxChannel { Source = loopSrc, OpId = 0, Cts = null, Busy = false };
+        }
+
+        /// <summary>
+        /// 进入后台静音：WebGL 上仅改 AudioListener.volume 经常无效，必须同步设 pause。
+        /// 回前台恢复 pause/volume。不改动 BGM/Ambient/SFX 各自的音量偏好。
+        /// </summary>
+        public void SetBackgroundMuted(bool muted)
+        {
+            if (muted == _backgroundMuted)
+            {
+                // 已标记静音时仍强制再打一次 pause，避免首次 volume 静音失效后无法补救。
+                if (muted)
+                {
+                    AudioListener.pause = true;
+                    AudioListener.volume = 0f;
+                }
+
+                return;
+            }
+
+            if (muted)
+            {
+                _listenerVolumeBeforeBackgroundMute = AudioListener.volume;
+                AudioListener.volume = 0f;
+                AudioListener.pause = true;
+                _backgroundMuted = true;
+                Debug.Log(
+                    $"[AudioManager] Background mute ON, pause={AudioListener.pause}, " +
+                    $"listenerVolume={AudioListener.volume:F3}");
+            }
+            else
+            {
+                AudioListener.pause = false;
+                AudioListener.volume = _listenerVolumeBeforeBackgroundMute;
+                _backgroundMuted = false;
+                Debug.Log(
+                    $"[AudioManager] Background mute OFF, pause={AudioListener.pause}, " +
+                    $"listenerVolume={AudioListener.volume:F3}");
+            }
         }
 
         public void Shutdown()
         {
+            if (_backgroundMuted)
+            {
+                AudioListener.pause = false;
+                AudioListener.volume = _listenerVolumeBeforeBackgroundMute;
+                _backgroundMuted = false;
+            }
+
             StopAndReleaseAllMusicSources(_bgmGroup);
             StopAndReleaseAllMusicSources(_ambientGroup);
             _bgmGroup = null;
             _ambientGroup = null;
 
-            lock (_sfxLock)
+            if (_sfxChannels != null)
             {
-                if (_sfxChannels != null)
+                foreach (var ch in _sfxChannels)
                 {
-                    foreach (var ch in _sfxChannels)
-                    {
-                        ch.Cts?.Cancel();
-                        ch.Cts?.Dispose();
-                        ch.Cts = null;
-                        if (ch.Source != null)
-                        {
-                            ch.Source.Stop();
-                            ch.Source.clip = null;
-                        }
-                        ch.Busy = false;
-                    }
-                    _sfxChannels = null;
+                    InvalidateAndStopSfxChannel(ch);
                 }
+                _sfxChannels = null;
             }
+
+            ReleaseSfxLoopChannel();
+            _sfxLoopChannel = null;
 
             if (_root != null)
             {
                 UnityEngine.Object.Destroy(_root);
                 _root = null;
             }
+        }
+
+        /// <summary>
+        /// 立即停止全部 BGM / 环境音 / 音效（含循环音效），不销毁管理器。
+        /// 用于关闭 WebView 等需立刻静音的场景。
+        /// 须在 Unity 主线程调用：同步停声，不依赖异步续体清理。
+        /// </summary>
+        public void StopAll()
+        {
+            StopAndReleaseAllMusicSources(_bgmGroup);
+            StopAndReleaseAllMusicSources(_ambientGroup);
+
+            if (_sfxChannels != null)
+            {
+                foreach (var ch in _sfxChannels)
+                {
+                    InvalidateAndStopSfxChannel(ch);
+                }
+            }
+
+            ReleaseSfxLoopChannel();
         }
 
         public void StopBgm()
@@ -270,42 +340,210 @@ namespace Dragon.Audio
             return SfxPlayRoutine(ch, opId, address, volume, cancellationToken);
         }
 
-        private SfxChannel AcquireSfxChannel()
+        /// <summary>
+        /// 播放循环音效（独立通道，不被普通 SFX 池抢占）。同地址已在播则只刷新音量。
+        /// </summary>
+        public void PlaySfxLoop(string address, float volume = 1f)
         {
-            lock (_sfxLock)
+            PlaySfxLoopAsync(address, volume, CancellationToken.None).Forget();
+        }
+
+        public async UniTask PlaySfxLoopAsync(string address, float volume = 1f,
+            CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrEmpty(address))
             {
-                if (_sfxChannels == null || _sfxChannels.Length == 0)
+                return;
+            }
+
+            SfxChannel ch;
+            int opId;
+            string addressToRelease = null;
+            if (_sfxLoopChannel == null || _sfxLoopChannel.Source == null)
+            {
+                Debug.LogWarning("[AudioManager] 未初始化，请先调用 Init()");
+                return;
+            }
+
+            ch = _sfxLoopChannel;
+            if (string.Equals(_sfxLoopAddress, address, StringComparison.Ordinal) ||
+                string.Equals(_sfxLoopPendingAddress, address, StringComparison.Ordinal))
+            {
+                if (ch.Source.isPlaying)
                 {
-                    throw new InvalidOperationException("[AudioManager] 未初始化，请先调用 Init()");
+                    ch.Source.volume = Mathf.Clamp01(volume) * _sfxVolume;
+                }
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(_sfxLoopAddress))
+            {
+                addressToRelease = _sfxLoopAddress;
+                _sfxLoopAddress = null;
+            }
+
+            if (ch.Source.clip != null)
+            {
+                ch.Source.Stop();
+                ch.Source.clip = null;
+            }
+
+            PrepareChannel(ch);
+            _sfxLoopPendingAddress = address;
+            opId = ch.OpId;
+
+            if (!string.IsNullOrEmpty(addressToRelease))
+            {
+                ResourceManager.Instance.Release<AudioClip>(addressToRelease);
+            }
+
+            var loaded = false;
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ch.Cts.Token, cancellationToken);
+            var ct = linked.Token;
+
+            try
+            {
+                var clip = await ResourceManager.Instance.LoadAssetAsync<AudioClip>(address);
+                loaded = true;
+
+                if (ch.OpId != opId || ct.IsCancellationRequested)
+                {
+                    return;
                 }
 
-                for (var i = 0; i < _sfxChannels.Length; i++)
+                ch.Source.clip = clip;
+                ch.Source.loop = true;
+                ch.Source.volume = Mathf.Clamp01(volume) * _sfxVolume;
+                ch.Source.Play();
+                _sfxLoopAddress = address;
+                _sfxLoopPendingAddress = null;
+                loaded = false; // 所有权交给循环通道，StopSfxLoop 时释放
+            }
+            catch (OperationCanceledException)
+            {
+                // 正常取消
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[AudioManager] 循环音效加载失败: {address}, {ex.Message}");
+            }
+            finally
+            {
+                if (loaded)
                 {
-                    var ch = _sfxChannels[i];
-                    if (!ch.Busy)
+                    ResourceManager.Instance.Release<AudioClip>(address);
+                }
+
+                if (ch.OpId == opId)
+                {
+                    if (ch.Source == null || !ch.Source.isPlaying)
                     {
-                        PrepareChannel(ch);
-                        return ch;
+                        ch.Busy = false;
+                        if (string.Equals(_sfxLoopPendingAddress, address, StringComparison.Ordinal))
+                        {
+                            _sfxLoopPendingAddress = null;
+                        }
                     }
                 }
+            }
+        }
 
-                var victim = _sfxChannels[0];
-                victim.Cts?.Cancel();
-                victim.Cts?.Dispose();
+        /// <summary>停止循环音效通道。</summary>
+        public void StopSfxLoop()
+        {
+            ReleaseSfxLoopChannel();
+        }
+
+        private void ReleaseSfxLoopChannel()
+        {
+            if (_sfxLoopChannel == null)
+            {
+                return;
+            }
+
+            var ch = _sfxLoopChannel;
+            InvalidateAndStopSfxChannel(ch);
+            _sfxLoopPendingAddress = null;
+            if (!string.IsNullOrEmpty(_sfxLoopAddress))
+            {
+                ResourceManager.Instance.Release<AudioClip>(_sfxLoopAddress);
+                _sfxLoopAddress = null;
+            }
+        }
+
+        private SfxChannel AcquireSfxChannel()
+        {
+            if (_sfxChannels == null || _sfxChannels.Length == 0)
+            {
+                throw new InvalidOperationException("[AudioManager] 未初始化，请先调用 Init()");
+            }
+
+            for (var i = 0; i < _sfxChannels.Length; i++)
+            {
+                var ch = _sfxChannels[i];
+                if (!ch.Busy)
+                {
+                    PrepareChannel(ch);
+                    return ch;
+                }
+            }
+
+            var victim = _sfxChannels[0];
+            CancelAndDisposeChannelCts(victim);
+            if (victim.Source != null)
+            {
                 victim.Source.Stop();
                 victim.Source.clip = null;
-                PrepareChannel(victim);
-                return victim;
             }
+            PrepareChannel(victim);
+            return victim;
         }
 
         private static void PrepareChannel(SfxChannel ch)
         {
             ch.Busy = true;
             ch.OpId++;
-            ch.Cts?.Cancel();
-            ch.Cts?.Dispose();
+            CancelAndDisposeChannelCts(ch);
             ch.Cts = new CancellationTokenSource();
+        }
+
+        /// <summary>作废进行中的异步播放并同步停掉通道（主线程）。</summary>
+        private static void InvalidateAndStopSfxChannel(SfxChannel ch)
+        {
+            if (ch == null)
+            {
+                return;
+            }
+
+            ch.OpId++;
+            CancelAndDisposeChannelCts(ch);
+            if (ch.Source != null)
+            {
+                ch.Source.Stop();
+                ch.Source.clip = null;
+            }
+            ch.Busy = false;
+        }
+
+        private static void CancelAndDisposeChannelCts(SfxChannel ch)
+        {
+            var cts = ch.Cts;
+            ch.Cts = null;
+            if (cts == null)
+            {
+                return;
+            }
+
+            try
+            {
+                cts.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // 已被别处 Dispose
+            }
+
+            cts.Dispose();
         }
 
         private async UniTask SfxPlayRoutine(SfxChannel ch, int opId, string address, float volume,
@@ -668,9 +906,23 @@ namespace Dragon.Audio
 
         private static void CancelAndDisposeFade(ref CancellationTokenSource cts)
         {
-            cts?.Cancel();
-            cts?.Dispose();
+            var local = cts;
             cts = null;
+            if (local == null)
+            {
+                return;
+            }
+
+            try
+            {
+                local.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // 已被别处 Dispose
+            }
+
+            local.Dispose();
         }
 
         private static void ApplyMasterVolume(MusicChannelGroup group)

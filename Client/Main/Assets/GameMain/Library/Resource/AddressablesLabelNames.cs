@@ -11,17 +11,20 @@ namespace Dragon.Resource
         public const string Prefab = "Prefab";
         public const string UI = "UI";
         public const string Audio = "Audio";
+        public const string Map = "Map";
 
         /// <summary>
         /// 启动预加载条目（标签 + 资源类型）。
+        /// AssetType 为 null 时仅 DownloadDependencies（适用于场景等不可 LoadAsset 的资源）。
         /// 新增启动预加载标签时，在此追加一项即可；下载列表会自动包含这些标签。
         /// </summary>
         public static readonly AddressablesBootstrapEntry[] BootstrapEntries =
         {
-            // new AddressablesBootstrapEntry(Sprite, typeof(Sprite)),
+            new AddressablesBootstrapEntry(Sprite, typeof(Sprite)),
             new AddressablesBootstrapEntry(Prefab, typeof(GameObject)),
             new AddressablesBootstrapEntry(UI, typeof(GameObject)),
             new AddressablesBootstrapEntry(Audio, typeof(AudioClip)),
+            new AddressablesBootstrapEntry(Map, null),
         };
     }
 

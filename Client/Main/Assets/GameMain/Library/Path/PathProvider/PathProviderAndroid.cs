@@ -81,10 +81,5 @@ namespace Dragon.Library
                 return "";
             }
         }
-
-        protected override string OnGetUnityCachePath()
-        {
-            return AppPersistentPath + "/UnityCache/Shared";
-        }
     }
 }

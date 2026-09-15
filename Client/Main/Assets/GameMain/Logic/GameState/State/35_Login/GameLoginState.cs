@@ -9,7 +9,6 @@
 
         #endregion
 
-
         #region//重写父类BaseState的函数
         protected override int OnStateId()
         {
@@ -21,10 +20,8 @@
             return GameStateCode.Login.ToString();
         }
 
-
         protected override void OnEnter(object data)
         {
-            UnityEngine.Debug.Log("GameLoginState:OnEnter");
         }
 
         protected override void OnExit()

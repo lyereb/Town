@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Emoji
+  m_EditorClassIdentifier: 
+  m_GroupName: Emoji
+  m_Data:
+    m_SerializedData: []
+  m_GUID: a9205a64805af994eb08fedc729f9052
+  m_SerializeEntries:
+  - m_GUID: 0777f908291b1fc41a729f134b66b1b5
+    m_Address: emoji_1004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 110f74e6dabe3c04b899e6f18849d367
+    m_Address: emoji_1013
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 15c2391fa77bbc8428767a1961d52f3e
+    m_Address: emoji_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f2d7bc520ddb264f8628eb8c58a8fa6
+    m_Address: emoji_1018
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 347e7954b8869934492203aabb12f68e
+    m_Address: emoji_1010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3afd51416c32be54ba8c6820691fee91
+    m_Address: emoji_1003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b6f2bd839d20664aacd5059d3a0aab6
+    m_Address: emoji_1019
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f0f5892acbbf714f82dba06217da82d
+    m_Address: emoji_1009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 413f805879c2d72478ccc3183ad977be
+    m_Address: emoji_1012
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f2855629afd55d41ae1710eff5d6e27
+    m_Address: emoji_1005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85792fc46e607be4ab14ab7d00732a0f
+    m_Address: emoji_1014
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 86174a38e468b004ebed88499892561b
+    m_Address: emoji_1006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9614b4da2a2ac5d4ea8907ebd40aa723
+    m_Address: emoji_1000
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9670c1e337ca7a348ab6ae696e7bcfd3
+    m_Address: emoji_1008
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99014a59b78c3d84790754cdbd4e2263
+    m_Address: emoji_1011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf350beed1ebfa34fa0b90e400b5ce45
+    m_Address: emoji_1002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d25a49b52db1810479f0ffcd7b1d4a81
+    m_Address: emoji_1007
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbe784073dd1e5b429bcd269125ff606
+    m_Address: emoji_1017
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbfc6e4ca6049d74d817d25fdd23cb9b
+    m_Address: emoji_1016
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e16393922cc374c4d80b1fb91476ffa4
+    m_Address: emoji_1015
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e546d216a58ce0f4d8f219c8f2e10572
+    m_Address: emoji_1001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e742f71f5f41b214ab2dc291c068076a
+    m_Address: emoji_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 2b5d540c8d897c64cba2737b3f17c535, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 9b02cd3209142a24cb2f7edb4b14f29f, type: 2}
+    - {fileID: 11400000, guid: f4bf85928d2da254db2b328b8cb6392a, type: 2}

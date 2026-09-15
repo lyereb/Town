@@ -17,12 +17,18 @@ public partial class Tables
     public dragon.Tbitem Tbitem {get; }
     public dragon.Tblocalization Tblocalization {get; }
     public dragon.Tbmap Tbmap {get; }
+    public entity.dragon.Tbblock Tbblock {get; }
+    public entity.dragon.Tbnpc Tbnpc {get; }
+    public entity.dragon.Tbplayer Tbplayer {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
     {
         Tbitem = new dragon.Tbitem(loader("dragon_tbitem"));
         Tblocalization = new dragon.Tblocalization(loader("dragon_tblocalization"));
         Tbmap = new dragon.Tbmap(loader("dragon_tbmap"));
+        Tbblock = new entity.dragon.Tbblock(loader("entity_dragon_tbblock"));
+        Tbnpc = new entity.dragon.Tbnpc(loader("entity_dragon_tbnpc"));
+        Tbplayer = new entity.dragon.Tbplayer(loader("entity_dragon_tbplayer"));
         ResolveRef();
     }
     
@@ -31,6 +37,9 @@ public partial class Tables
         Tbitem.ResolveRef(this);
         Tblocalization.ResolveRef(this);
         Tbmap.ResolveRef(this);
+        Tbblock.ResolveRef(this);
+        Tbnpc.ResolveRef(this);
+        Tbplayer.ResolveRef(this);
     }
 }
 

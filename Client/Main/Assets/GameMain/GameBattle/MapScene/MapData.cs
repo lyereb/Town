@@ -1,23 +1,25 @@
-using cfg;
+using UnityEngine;
 using cfg.dragon;
 
 public class MapData
 {
     public map RawConfig { get; private set; }
 
-    public int MapId { get; private set; }
+    public int SceneId { get; private set; }
     public string SceneName { get; private set; }
-    /// <summary>X 轴边界，X=下限，Y=上限。</summary>
-    public vector2 MapBoundX { get; private set; }
-    /// <summary>Y 轴边界，X=下限，Y=上限。</summary>
-    public vector2 MapBoundY { get; private set; }
+    public float MapMinX { get; private set; }
+    public float MapMaxX { get; private set; }
+    public float MapMinY { get; private set; }
+    public float MapMaxY { get; private set; }
 
     public void Initialize(map mapConfig)
     {
         RawConfig = mapConfig;
-        MapId = mapConfig.Id;
+        SceneId = mapConfig.Id;
         SceneName = mapConfig.SceneName;
-        MapBoundX = mapConfig.MapBoundX;
-        MapBoundY = mapConfig.MapBoundY;
+        MapMinX = Mathf.Min(mapConfig.MapBoundX.X, mapConfig.MapBoundX.Y);
+        MapMaxX = Mathf.Max(mapConfig.MapBoundX.X, mapConfig.MapBoundX.Y);
+        MapMinY = Mathf.Min(mapConfig.MapBoundY.X, mapConfig.MapBoundY.Y);
+        MapMaxY = Mathf.Max(mapConfig.MapBoundY.X, mapConfig.MapBoundY.Y);
     }
 }

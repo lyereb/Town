@@ -28,9 +28,11 @@ namespace Dragon.Resource
             Action<float> onProgress = null,
             Action onComplete = null)
         {
+            // 场景等不可 LoadAsset 的标签：只预下载依赖 bundle。
             if (assetType == null)
             {
-                assetType = typeof(UnityEngine.Object);
+                await DownloadDependenciesByLabelAsync(label, onProgress, onComplete);
+                return;
             }
 
             var locationsHandle = Addressables.LoadResourceLocationsAsync(label, assetType);
@@ -69,6 +71,44 @@ namespace Dragon.Resource
                 assetType,
                 onProgress,
                 onComplete);
+        }
+
+        private static async UniTask DownloadDependenciesByLabelAsync(
+            string label,
+            Action<float> onProgress,
+            Action onComplete)
+        {
+            Debug.Log($"[标签预加载] 标签'{label}'按依赖下载预热（不 LoadAsset）");
+            AsyncOperationHandle handle = Addressables.DownloadDependenciesAsync(label, false);
+            try
+            {
+                while (handle.IsValid() && !handle.IsDone)
+                {
+                    onProgress?.Invoke(handle.GetDownloadStatus().Percent);
+                    await UniTask.Yield();
+                }
+
+                if (!handle.IsValid() || handle.Status != AsyncOperationStatus.Succeeded)
+                {
+                    Debug.LogError(
+                        $"[标签预加载] 标签'{label}'依赖下载失败: " +
+                        $"{(handle.IsValid() ? handle.OperationException?.Message : "invalid handle")}");
+                }
+                else
+                {
+                    onProgress?.Invoke(1f);
+                    Debug.Log($"[标签预加载] 标签'{label}'依赖下载完成");
+                }
+            }
+            finally
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+            }
+
+            onComplete?.Invoke();
         }
     }
 }

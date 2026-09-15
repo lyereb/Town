@@ -17,3 +17,6 @@ MonoBehaviour:
   - dragon_tbitem
   - dragon_tblocalization
   - dragon_tbmap
+  - entity_dragon_tbblock
+  - entity_dragon_tbnpc
+  - entity_dragon_tbplayer

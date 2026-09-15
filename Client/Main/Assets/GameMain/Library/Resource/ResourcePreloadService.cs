@@ -24,6 +24,10 @@ namespace Dragon.Resource
         }
 
         private readonly AddressablesLabelPreloadStrategy _labelStrategy;
+        private bool _bootstrapStarted;
+        private bool _bootstrapCompleted;
+
+        public bool IsBootstrapPreloadCompleted => _bootstrapCompleted;
 
         public ResourcePreloadService()
         {
@@ -69,6 +73,20 @@ namespace Dragon.Resource
         }
 
         /// <summary>
+        /// 进入大厅后后台预加载一次（不阻塞 UI）。断线重连跳过大厅时不会触发。
+        /// </summary>
+        public void EnsureBootstrapPreloadStarted()
+        {
+            if (_bootstrapStarted || _bootstrapCompleted)
+            {
+                return;
+            }
+
+            _bootstrapStarted = true;
+            PreloadBootstrapResourcesAsync(null).Forget();
+        }
+
+        /// <summary>
         /// 预加载启动资源（读取 <see cref="AddressablesLabelNames.BootstrapEntries"/>）
         /// </summary>
         public async UniTask PreloadBootstrapResourcesAsync(Action<float> onProgress = null)
@@ -77,6 +95,7 @@ namespace Dragon.Resource
             if (entries == null || entries.Length == 0)
             {
                 onProgress?.Invoke(1f);
+                _bootstrapCompleted = true;
                 return;
             }
 
@@ -92,6 +111,7 @@ namespace Dragon.Resource
                 onProgress?.Invoke((float)(i + 1) / totalSteps);
             }
 
+            _bootstrapCompleted = true;
             Debug.Log("[预加载服务] 启动资源预加载完成");
         }
     }

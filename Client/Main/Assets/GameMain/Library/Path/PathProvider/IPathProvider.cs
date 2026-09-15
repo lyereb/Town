@@ -36,9 +36,6 @@
         //是否释放
         bool IsNeedRelease { get; }
 
-        //UnityCache目录
-        string UnityCachePath { get; }
-
         string Print();
 
         string CombinePath(string rootPath, string relativePath);

@@ -13,7 +13,7 @@ namespace Dragon.Library
     public class DebugLogManager
     {
         public const string PopupAddress = "popup_debug_log";
-        public const int DefaultMaxLines = 500;
+        public const int DefaultMaxLines = 100;
 
         private static DebugLogManager _instance;
 

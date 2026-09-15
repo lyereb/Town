@@ -35,31 +35,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 315a7efd9500a6047ac02ee683a1def7
+    m_Address: popup_confirm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4cd80b163db3e194286220df7450f1b2
+    m_Address: popup_debugpanel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5454f809cc57bc0458af27cb0199bb1d
     m_Address: main_loading
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 75a7fd31f6d0fc44c8ec09ae7d5456d6
-    m_Address: ui_item
+  - m_GUID: 60ec9e6273d0e1c46a2962918109aaf5
+    m_Address: popup_message
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 92c7e9a5e8ed5e84998166013e0b5544
-    m_Address: popup_tutorial_template
+  - m_GUID: a769a8fefd73c2d45a466c978ed903bc
+    m_Address: popup_big_timer
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - UI
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: de42ce5b85dce3d42b4db885964267eb
     m_Address: main_fight
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f32a2d9b8f7d5734ba5dee5a37a81e9c
-    m_Address: popup_terminal
     m_ReadOnly: 0
     m_SerializedLabels:
     - UI

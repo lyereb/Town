@@ -8,6 +8,9 @@ namespace Dragon.GameInput
         private const float RunDoublePressWindow = 0.3f;
 
         private Vector2 _moveInput;
+        private Vector2 _touchMoveInput;
+        private bool _sceneTapPressed;
+        private Vector2 _sceneTapScreenPosition;
         private ButtonEdgeState _jumpState;
         private ButtonEdgeState _attackState;
         private bool _leftRunPerformed;
@@ -46,7 +49,18 @@ namespace Dragon.GameInput
         #region Move
         public Vector2 ReadMoveDirection()
         {
-            return _moveInput;
+#if UNITY_EDITOR
+            return _touchMoveInput.sqrMagnitude > _moveInput.sqrMagnitude
+                ? _touchMoveInput
+                : _moveInput;
+#else
+            return _touchMoveInput;
+#endif
+        }
+
+        public void SetTouchMove(Vector2 value)
+        {
+            _touchMoveInput = value;
         }
 
         private void OnMovePerformed(InputAction.CallbackContext context)
@@ -57,6 +71,22 @@ namespace Dragon.GameInput
         private void OnMoveCanceled(InputAction.CallbackContext context)
         {
             _moveInput = Vector2.zero;
+        }
+        #endregion
+
+        #region SceneTap
+        public bool ReadSceneTapPressed(out Vector2 screenPosition)
+        {
+            screenPosition = _sceneTapScreenPosition;
+            bool pressed = _sceneTapPressed;
+            _sceneTapPressed = false;
+            return pressed;
+        }
+
+        public void NotifySceneTap(Vector2 screenPosition)
+        {
+            _sceneTapScreenPosition = screenPosition;
+            _sceneTapPressed = true;
         }
         #endregion
 
@@ -166,6 +196,9 @@ namespace Dragon.GameInput
         private void Reset()
         {
             _moveInput = Vector2.zero;
+            _touchMoveInput = Vector2.zero;
+            _sceneTapPressed = false;
+            _sceneTapScreenPosition = Vector2.zero;
             _jumpState.Reset();
             _attackState.Reset();
             _leftRunPerformed = false;

@@ -1,10 +1,7 @@
-using UnityEngine;
-using System.Collections;
 using Dragon.GameUI;
 using Dragon.Library;
 using Dragon.Logic;
-using UnityEngine.UI;
-using Dragon.Audio;
+using UnityEngine;
 
 public class UIFightData : UIBaseData
 {
@@ -14,27 +11,29 @@ public class UIFight : UIBase<UIFightData>
 {
     protected override void Init(UIFightData data)
     {
-        Debug.Log("UIFight Init");
+        TouchSwipeMoveInput swipeMoveInput = TouchSwipeMoveInput.Create(transform);
+        TouchPinchZoomInput.Create(transform, swipeMoveInput);
     }
 
     protected override void Show(UIFightData data)
     {
-        Debug.Log("UIFight Show");
-        AudioManager.Instance.PlayBgm("dungeon_battle");
+        Debug.Log("[UIFight] Show");
     }
 
     public override void Hide()
     {
-        Debug.Log("UIFight Hide");
+        Debug.Log("[UIFight] Hide");
     }
 
-    public void OnTest()
+    /// <summary>返回大厅（绑定按钮 OnClick）。</summary>
+    public void OnBackToLobby()
     {
-        MapSceneManager.Instance.QuitMap();
-        GameCenter.StateManager.ChangeState(GameStateCode.Loading, new GameLoadingParam
+        if (GameCenter.StateManager == null)
         {
-            TargetState = GameStateCode.Main,
-            LoadingTime = 1f
-        });
+            Debug.LogWarning("[UIFight] OnBackToLobby ignored, StateManager is null.");
+            return;
+        }
+
+        GameCenter.StateManager.ChangeState(GameStateCode.Main);
     }
 }

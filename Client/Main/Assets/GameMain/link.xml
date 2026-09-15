@@ -1,0 +1,41 @@
+<!--
+  WebGL Managed Stripping (Medium) 保留清单。
+  与 AddressableAssetsData/link.xml 互补：覆盖反射、JSON DTO、战斗场景脚本等。
+  新增 Addressables Prefab 后请重新 Build Addressables 以更新自动生成的 link.xml。
+
+  原则：
+  - 反射 / Activator 创建的类型必须保留（GameUserData.EnsureLoadedData）。
+  - JsonConvert.DeserializeObject 的根类型及其嵌套 DTO 保留。
+  - 战斗地图场景内嵌 MonoBehaviour（非 Addressables）保留；已在 Addressables link.xml
+    中的 Prefab 组件不必在此重复（SceneObj 基类除外，Addressables 清单未覆盖）。
+-->
+<linker>
+  <!-- Addressables / ResourceManager：IL2CPP Medium 会裁掉反射创建的 GroupOperation / ProviderOperation 无参构造 -->
+  <assembly fullname="Unity.ResourceManager" preserve="all" />
+  <assembly fullname="Unity.Addressables" preserve="all" />
+
+  <!-- Newtonsoft：Medium 下可能裁掉序列化内部类型 -->
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+
+  <assembly fullname="Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <!-- GameUserData.EnsureLoadedData 通过反射调用 NewData() -->
+    <type fullname="Dragon.GameData.GameUserData" preserve="all" />
+    <type fullname="Dragon.GameData.UserPlayerData" preserve="all" />
+    <type fullname="Dragon.GameData.UserItemInventoryData" preserve="all" />
+    <type fullname="Dragon.GameData.GameMetaData" preserve="all" />
+    <type fullname="Dragon.GameData.SaveDataInfo" preserve="all" />
+    <type fullname="Dragon.GameData.SaveDataRecord" preserve="all" />
+    <type fullname="Dragon.GameData.CustomDataRecord" preserve="all" />
+    <type fullname="Dragon.GameData.SaveVector3" preserve="all" />
+
+    <!-- HTTP JSON DTO -->
+    <type fullname="Dragon.Library.HttpApiResponse`1" preserve="all" />
+
+    <!-- JSBridge 信封；新增 payload DTO 时在此追加 -->
+    <type fullname="Dragon.Library.JSBMessage" preserve="all" />
+
+    <!-- 战斗地图场景内 MonoBehaviour（非 Addressables；Prefab 组件见 AddressableAssetsData/link.xml） -->
+    <type fullname="Dragon.GameUI.TouchSwipeMoveInput" preserve="all" />
+    <type fullname="EntityOccupancyGizmoDrawer" preserve="all" />
+  </assembly>
+</linker>

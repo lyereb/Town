@@ -1,15 +1,9 @@
-﻿using Dragon.GameUI;
+﻿using Dragon.Library;
 
 namespace Dragon.Logic
 {
-
-    public class GameInitState: GameStateBase
+    public class GameInitState : GameStateBase
     {
-        #region//变量
-
-        #endregion
-
-        #region//重写父类BaseState的函数
         protected override int OnStateId()
         {
             return (int)GameStateCode.Init;
@@ -20,11 +14,9 @@ namespace Dragon.Logic
             return GameStateCode.Init.ToString();
         }
 
-
         protected override void OnEnter(object data)
         {
-            UnityEngine.Debug.Log("GameInitState:OnEnter");
-            TimeOut = 1;
+            GameCenter.ForceEnterMainState();
         }
 
         protected override void OnExit()
@@ -40,11 +32,9 @@ namespace Dragon.Logic
         {
             return true;
         }
+
         protected override void OnTimeOut()
         {
         }
-
-        #endregion
-
     }
 }
