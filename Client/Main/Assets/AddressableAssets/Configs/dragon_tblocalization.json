@@ -1,18 +1,10 @@
 [
   {
     "id": 1,
-    "SimplifiedChinese": "测试",
-    "TraditionalChinese": "测试",
-    "English": "Test",
-    "Japanese": "Jtest",
-    "Korean": "KTest"
-  },
-  {
-    "id": 2,
-    "SimplifiedChinese": "超级测试",
-    "TraditionalChinese": "超级测试",
-    "English": "SuperTest",
-    "Japanese": "JSuperTest",
-    "Korean": "KSuperTest"
+    "SimplifiedChinese": "切换语言",
+    "TraditionalChinese": "切换语言",
+    "English": "SwitchLanguage",
+    "Japanese": "JSwitchLanguage",
+    "Korean": "KSwitchLanguage"
   }
 ]

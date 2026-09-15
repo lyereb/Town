@@ -26,7 +26,8 @@ MonoBehaviour:
   - m_GUID: 3038efcf96cd9084f9458212ebe51953
     m_Address: sfx_scene_chest_open
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4126670d78850ef448e5eaa04aca260c
     m_Address: sfx_scene_player_death_2
@@ -55,7 +56,8 @@ MonoBehaviour:
   - m_GUID: 497d4c274e88a0346b29b35eb1cc98ed
     m_Address: sfx_scene_player_blink
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5eb0d6c5b6269194c88f17c202d3cc68
     m_Address: sfx_ui_chat
@@ -66,7 +68,8 @@ MonoBehaviour:
   - m_GUID: 5f13b5a4cc43e4e4f8513bfac8f3846a
     m_Address: bgm_lobby
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 603558f4f406e544e8fcb9c7e8fd6bc6
     m_Address: sfx_scene_enemy_hitgate_1
@@ -83,7 +86,8 @@ MonoBehaviour:
   - m_GUID: 6ae89290d5542cd46863d02bb1bf5659
     m_Address: sfx_scene_get_coin
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6bd713d74ef30ef4ca5a40e18cf8f17e
     m_Address: sfx_ui_btn_release
@@ -100,7 +104,8 @@ MonoBehaviour:
   - m_GUID: 93c3d2ee0d74d4446a3be0aaa02ae990
     m_Address: sfx_scene_enemy_hitgate_2
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 96060396c2c1ea54f8415fe96a9b35ef
     m_Address: sfx_scene_enemy_attack
@@ -129,12 +134,14 @@ MonoBehaviour:
   - m_GUID: a3dda0cd12ad15349bd271ff1c31b2d7
     m_Address: bgm_night
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: aef854216f56f7847a47e363af390e20
     m_Address: bgm_day
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b2664c3d706da7141b6d5c80314af8cf
     m_Address: sfx_ui_window_open
@@ -169,7 +176,8 @@ MonoBehaviour:
   - m_GUID: ea62e50f979607f40879487610afa309
     m_Address: sfx_scene_player_smoke
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Audio
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ed442485021908544b80d5c761fcfd78
     m_Address: sfx_ui_banner

@@ -30,7 +30,7 @@ namespace Dragon.Library
         public static DanmakuManager DanmakuManager = null;
         public static UIQueueManager UIQueueManager = null;
         public static JSBManager JSBManager = null;
-        public static DebugLogManager DebugLogManager = null;
+        public static GMPanelManager GMPanelManager = null;
         public static HttpService GameHttpService = null;
         #endregion
 
@@ -140,8 +140,8 @@ namespace Dragon.Library
             UIQueueManager = UIQueueManager.Instance;
             JSBManager.Instance.RegisterGlobalHandlers();
             JSBManager = JSBManager.Instance;
-            DebugLogManager = DebugLogManager.Instance;
-            DebugLogManager.Init();
+            GMPanelManager = GMPanelManager.Instance;
+            GMPanelManager.Init();
             GameHttpService = HttpService.Instance;
             GameHttpService.Init();
 
@@ -184,7 +184,8 @@ namespace Dragon.Library
             ResourceManager.ClearAll();
             JSBManager.ClearHandlers();
             GameHttpService?.ClearApiToken();
-            DebugLogManager.Shutdown();
+            GMPanelManager?.Shutdown();
+            GMPanelManager = null;
         }
         #endregion
 
