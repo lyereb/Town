@@ -157,7 +157,7 @@ Boot.unity
 | `EntitySpawnner` / `EntityManager` | 生成与管理实体 |
 | `SceneObjManager` | 房间、床、门、平民空投、夜魔补给、金币、可破坏物 |
 | `CameraManager` | FullMap / Zoom2x |
-| `LightingManager` | 昼夜光照 |
+| `Lighting2DManager` | 昼夜光照 |
 | `BattleNetworkSyncManager` | 坐标同步（本机 0.5s 上传，远端插值） |
 | `BattlePlayerActionManager` | 动作 HTTP 上报 + JSBridge 应用 |
 | `BattleNavGrid` / `AutoMoveController` / `NpcAutoMoveService` | 寻路与 NPC 移动 |

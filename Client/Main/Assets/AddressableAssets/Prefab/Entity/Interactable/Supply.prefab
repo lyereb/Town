@@ -372,7 +372,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 341798358939863724}
-  - component: {fileID: 864421422960433645}
   m_Layer: 0
   m_Name: Supply
   m_TagString: Untagged
@@ -399,19 +398,3 @@ Transform:
   - {fileID: 3158956580971271746}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &864421422960433645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8868907956537537306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 033e61d44de9c55458aea6e1952b126f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _highlightRenderer: {fileID: 6646417400449549380}
-  _unopenedRenderer: {fileID: 5417544768097104054}
-  _emptyRenderer: {fileID: 7238393133301995618}
-  _interactDistance: 1.8

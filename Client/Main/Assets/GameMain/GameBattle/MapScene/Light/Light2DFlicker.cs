@@ -5,7 +5,7 @@ namespace Dragon.Logic
 {
     /// <summary>
     /// Point Light2D 闪烁效果。挂到 Light2D 所在物体上，仅在灯光 enabled 时运行。
-    /// 与 LightingManager 昼夜开关兼容：白天灯光关闭后自动恢复基准值。
+    /// 与 Lighting2DManager 昼夜开关兼容：白天灯光关闭后自动恢复基准值。
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Light2D))]

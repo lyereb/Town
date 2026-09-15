@@ -40,7 +40,7 @@ namespace Dragon.Logic
 
         public CameraManager CameraManager { get; private set; }
 
-        public LightingManager LightingManager { get; private set; }
+        public Lighting2DManager Lighting2DManager { get; private set; }
 
         public BattleSession BattleSession { get; private set; }
 
@@ -74,7 +74,7 @@ namespace Dragon.Logic
         {
             _isEntityLoaded = false;
             CameraManager?.Clear();
-            LightingManager?.Clear();
+            Lighting2DManager?.Clear();
             Debug.Log("[MapSceneManager] Clear");
         }
 
@@ -133,7 +133,7 @@ namespace Dragon.Logic
 
             EntityManager?.Clear();
             CameraManager?.Clear();
-            LightingManager?.Clear();
+            Lighting2DManager?.Clear();
             AutoMoveController?.Clear();
             NpcAutoMoveService?.Clear();
 
@@ -141,7 +141,7 @@ namespace Dragon.Logic
             EntityManager = null;
             BattleSession = null;
             CameraManager = null;
-            LightingManager = null;
+            Lighting2DManager = null;
             AutoMoveController = null;
             NpcAutoMoveService = null;
             BattleNavGrid = null;
@@ -229,8 +229,8 @@ namespace Dragon.Logic
             CameraManager = new CameraManager();
             CameraManager.Initialize();
 
-            LightingManager = new LightingManager();
-            LightingManager.Initialize();
+            Lighting2DManager = new Lighting2DManager();
+            Lighting2DManager.Initialize();
         }
 
         private async UniTask SpawnAllEntitiesAfterSceneLoaded()

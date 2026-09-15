@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace Dragon.Logic
 {
-    public class LightingManager
+    public class Lighting2DManager
     {
         private const string GlobalLightObjectName = "GlobalLight";
         private const float DefaultTransitionDuration = 1.5f;
@@ -27,14 +27,14 @@ namespace Dragon.Logic
             if (_globalLight == null)
             {
                 Debug.LogWarning(
-                    $"LightingManager.Initialize fail, can not find GameObject named '{GlobalLightObjectName}' with Light2D in scene.");
+                    $"Lighting2DManager.Initialize fail, can not find GameObject named '{GlobalLightObjectName}' with Light2D in scene.");
                 return;
             }
 
             if (_globalLight.lightType != Light2D.LightType.Global)
             {
                 Debug.LogWarning(
-                    $"LightingManager.Initialize warning, '{GlobalLightObjectName}' Light2D is not Global type.");
+                    $"Lighting2DManager.Initialize warning, '{GlobalLightObjectName}' Light2D is not Global type.");
             }
 
             CollectSpotLights();

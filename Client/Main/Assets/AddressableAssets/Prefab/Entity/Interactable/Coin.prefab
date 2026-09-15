@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7636761985822020875}
   - component: {fileID: 345853120989688880}
-  - component: {fileID: 8291746359284716250}
   - component: {fileID: 367898367278502010}
   m_Layer: 0
   m_Name: Coin
@@ -87,20 +86,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &8291746359284716250
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333118218827901679}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f3a9c2e1b4d6f8051e2938475a6b8c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _highlightRenderer: {fileID: 0}
-  _coinRenderer: {fileID: 345853120989688880}
 --- !u!114 &367898367278502010
 MonoBehaviour:
   m_ObjectHideFlags: 0

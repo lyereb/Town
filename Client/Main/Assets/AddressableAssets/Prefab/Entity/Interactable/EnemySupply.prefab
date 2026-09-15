@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3809622849458178512}
-  - component: {fileID: 8552219546738615633}
   m_Layer: 0
   m_Name: EnemySupply
   m_TagString: Untagged
@@ -36,22 +35,6 @@ Transform:
   - {fileID: 7050544502461614756}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8552219546738615633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 742142895262771661}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d116ccd64bd57445b82aed8cf43d7ab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _highlightRenderer: {fileID: 1024301746658709389}
-  _unopenedRenderer: {fileID: 9018598547994894318}
-  _emptyRenderer: {fileID: 2294566142396421826}
-  _interactDistance: 1.8
 --- !u!1 &3355498593134937446
 GameObject:
   m_ObjectHideFlags: 0
