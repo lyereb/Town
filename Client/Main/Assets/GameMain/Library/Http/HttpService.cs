@@ -50,6 +50,8 @@ namespace Dragon.Library
 
         public string BaseUrl { get; private set; }
 
+        public bool HasApiToken => !string.IsNullOrEmpty(_apiToken);
+
         private string _apiToken = string.Empty;
 
         public void Init(string baseUrl = null)
