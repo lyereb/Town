@@ -136,7 +136,7 @@ namespace Dragon.Logic
             CameraManager = null;
             Lighting2DManager = null;
             DiamondGridSystem = null;
-            ClearDiamondGridGizmo();
+            ClearMapGridRoot();
             MapData = null;
 
             QuitMapLoadMainMenuAsync().Forget();
@@ -194,106 +194,23 @@ namespace Dragon.Logic
             await SpawnAllEntitiesAfterSceneLoaded();
         }
 
-        private const string MapGridRootName = "MapGridRoot";
-        private const string DiamondGridGizmoName = "DiamondGridGizmo";
-        private const string GridBlockedCellsGizmoName = GridBlockedCellsGizmoDrawer.ComponentName;
-        private const string MapWalkabilityPainterName = "MapWalkabilityPainter";
-
-        private Transform EnsureMapGridRoot()
+        private void SetupMapGridRoot()
         {
-            GameObject rootObject = GameObject.Find(MapGridRootName);
-            if (rootObject == null)
-            {
-                rootObject = new GameObject(MapGridRootName);
-            }
-
-            return rootObject.transform;
-        }
-
-        private void EnsureDiamondGridGizmo()
-        {
-            Transform gridRoot = EnsureMapGridRoot();
-            Transform gizmoTransform = gridRoot.Find(DiamondGridGizmoName);
-            GameObject gizmoObject = gizmoTransform != null
-                ? gizmoTransform.gameObject
-                : new GameObject(DiamondGridGizmoName);
-
-            gizmoObject.transform.SetParent(gridRoot, false);
-            gizmoObject.transform.localPosition = Vector3.zero;
-            gizmoObject.SetActive(true);
-
-            DiamondGridGizmoDrawer drawer = gizmoObject.GetComponent<DiamondGridGizmoDrawer>();
-            if (drawer == null)
-            {
-                drawer = gizmoObject.AddComponent<DiamondGridGizmoDrawer>();
-            }
-
-            drawer.Bind(DiamondGridSystem, MapData);
-            EnsureGridBlockedCellsGizmo(gridRoot);
-        }
-
-        private void EnsureGridBlockedCellsGizmo(Transform gridRoot)
-        {
-            Transform gizmoTransform = gridRoot.Find(GridBlockedCellsGizmoName);
-            GameObject gizmoObject = gizmoTransform != null
-                ? gizmoTransform.gameObject
-                : new GameObject(GridBlockedCellsGizmoName);
-
-            gizmoObject.transform.SetParent(gridRoot, false);
-            gizmoObject.transform.localPosition = Vector3.zero;
-            gizmoObject.SetActive(true);
-
-            GridBlockedCellsGizmoDrawer drawer = gizmoObject.GetComponent<GridBlockedCellsGizmoDrawer>();
-            if (drawer == null)
-            {
-                drawer = gizmoObject.AddComponent<GridBlockedCellsGizmoDrawer>();
-            }
-
-            drawer.Bind(DiamondGridSystem);
-        }
-
-        private static void ClearDiamondGridGizmo()
-        {
-            GameObject gridRoot = GameObject.Find(MapGridRootName);
-            if (gridRoot != null)
-            {
-                Object.Destroy(gridRoot);
-            }
-        }
-
-        private void LoadMapWalkability()
-        {
-            if (DiamondGridSystem == null)
+            MapGridRoot gridRoot = MapGridRoot.EnsureInScene();
+            if (gridRoot == null || DiamondGridSystem == null)
             {
                 return;
             }
 
-            MapWalkabilityPainter painter = FindMapWalkabilityPainter();
-            if (painter == null)
-            {
-                return;
-            }
-
-            painter.ApplyWalkabilityToGrid(DiamondGridSystem);
+            gridRoot.BindRuntimeGrid(DiamondGridSystem, MapData);
+            gridRoot.ApplyWalkability(DiamondGridSystem);
             Debug.Log(
-                $"[MapSceneManager] Loaded map walkability, blockedCells={painter.WalkabilityData?.BlockedCells.Count ?? 0}");
+                $"[MapSceneManager] Loaded map walkability, blockedCells={gridRoot.GridMapEditor?.WalkabilityData?.BlockedCells.Count ?? 0}");
         }
 
-        private static MapWalkabilityPainter FindMapWalkabilityPainter()
+        private static void ClearMapGridRoot()
         {
-            GameObject gridRoot = GameObject.Find(MapGridRootName);
-            if (gridRoot == null)
-            {
-                return Object.FindObjectOfType<MapWalkabilityPainter>();
-            }
-
-            Transform painterTransform = gridRoot.transform.Find(MapWalkabilityPainterName);
-            if (painterTransform != null)
-            {
-                return painterTransform.GetComponent<MapWalkabilityPainter>();
-            }
-
-            return gridRoot.GetComponentInChildren<MapWalkabilityPainter>(true);
+            MapGridRoot.DestroyInScene();
         }
 
         private async UniTask InitMapManagerAsync()
@@ -316,8 +233,7 @@ namespace Dragon.Logic
 
             DiamondGridSystem = new DiamondGridSystem();
             DiamondGridSystem.Init(MapData);
-            EnsureDiamondGridGizmo();
-            LoadMapWalkability();
+            SetupMapGridRoot();
 
             await UniTask.Yield();
 

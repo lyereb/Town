@@ -22,7 +22,7 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
     [SerializeField] private Color _characterWireColor = new Color(0.25f, 0.85f, 1f, 0.95f);
 
     private DiamondGridSystem _boundGridSystem;
-    private MapWalkabilityPainter _cachedPainter;
+    private GridMapEditor _cachedEditor;
     private readonly Vector2[] _cellCorners = new Vector2[4];
     private readonly List<Vector2Int> _scratchCells = new List<Vector2Int>();
 
@@ -108,8 +108,8 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
             }
         }
 
-        MapWalkabilityPainter painter = FindWalkabilityPainter();
-        return painter != null ? painter.ResolveGridForEditor() : null;
+        GridMapEditor editor = FindGridMapEditor();
+        return editor != null ? editor.ResolveGridForEditor() : null;
     }
 
     private void CollectStaticBlockedCells(DiamondGridSystem grid, List<Vector2Int> results)
@@ -127,13 +127,13 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
             return;
         }
 
-        MapWalkabilityPainter painter = FindWalkabilityPainter();
-        if (painter?.WalkabilityData == null)
+        GridMapEditor editor = FindGridMapEditor();
+        if (editor?.WalkabilityData == null)
         {
             return;
         }
 
-        IReadOnlyList<Vector2Int> blockedCells = painter.WalkabilityData.BlockedCells;
+        IReadOnlyList<Vector2Int> blockedCells = editor.WalkabilityData.BlockedCells;
         for (int i = 0; i < blockedCells.Count; i++)
         {
             results.Add(blockedCells[i]);
@@ -169,34 +169,21 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
         MapGridSpawnPreviewBridge.CollectCharacterCellsFromSpawnPoints?.Invoke(grid, results);
     }
 
-    private MapWalkabilityPainter FindWalkabilityPainter()
+    private GridMapEditor FindGridMapEditor()
     {
-        if (_cachedPainter != null)
+        if (_cachedEditor != null)
         {
-            return _cachedPainter;
+            return _cachedEditor;
         }
 
         Transform gridRoot = MapGridUtility.FindMapGridRoot(transform);
-        if (gridRoot != null)
+        _cachedEditor = GridMapEditor.FindUnder(gridRoot);
+        if (_cachedEditor != null)
         {
-            Transform painterTransform = gridRoot.Find(MapWalkabilityPainter.ComponentName);
-            if (painterTransform != null)
-            {
-                _cachedPainter = painterTransform.GetComponent<MapWalkabilityPainter>();
-                if (_cachedPainter != null)
-                {
-                    return _cachedPainter;
-                }
-            }
-
-            _cachedPainter = gridRoot.GetComponentInChildren<MapWalkabilityPainter>(true);
-            if (_cachedPainter != null)
-            {
-                return _cachedPainter;
-            }
+            return _cachedEditor;
         }
 
-        _cachedPainter = FindObjectOfType<MapWalkabilityPainter>();
-        return _cachedPainter;
+        _cachedEditor = FindObjectOfType<GridMapEditor>();
+        return _cachedEditor;
     }
 }

@@ -34,6 +34,7 @@ public static class MapGridGizmoPlayModeCleanup
             gridDrawers[i]?.Unbind();
         }
 
+        MapGridRoot.FindExisting()?.UnbindRuntimeGrid();
         MapSceneManager.Instance?.DiamondGridSystem?.ClearOccupancy();
         MapGridGizmoEditorUtility.TryEnsureCurrentSceneGizmos();
     }

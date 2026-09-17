@@ -122,7 +122,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &155076345
+--- !u!1 &138242047
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -130,46 +130,51 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 155076346}
-  - component: {fileID: 155076347}
+  - component: {fileID: 138242049}
+  - component: {fileID: 138242048}
   m_Layer: 0
-  m_Name: DiamondGridGizmo
+  m_Name: GridBlockedCellsGizmo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &155076346
+--- !u!114 &138242048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138242047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fca1dd9433674c4f884b75bb7bffaef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _drawStaticBlocked: 1
+  _drawEntityBlocked: 1
+  _drawCharacterOccupied: 1
+  _staticFillColor: {r: 1, g: 0.2, b: 0.15, a: 0.28}
+  _staticWireColor: {r: 1, g: 0.3, b: 0.2, a: 0.95}
+  _entityFillColor: {r: 1, g: 0.55, b: 0.15, a: 0.28}
+  _entityWireColor: {r: 1, g: 0.65, b: 0.2, a: 0.95}
+  _characterFillColor: {r: 0.2, g: 0.75, b: 1, a: 0.28}
+  _characterWireColor: {r: 0.25, g: 0.85, b: 1, a: 0.95}
+--- !u!4 &138242049
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 155076345}
+  m_GameObject: {fileID: 138242047}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 693134629}
+  m_Father: {fileID: 185975688}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &155076347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 155076345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68233c7733cf62e4e9ad450ed378577a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _gridColor: {r: 0.2, g: 0.85, b: 1, a: 0.039215688}
-  _axisColor: {r: 1, g: 1, b: 0, a: 0.5019608}
-  _mapBoundsColor: {r: 1, g: 0, b: 0, a: 1}
-  _axisLength: 4
 --- !u!1 &165152065
 GameObject:
   m_ObjectHideFlags: 0
@@ -252,7 +257,7 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!1 &174110887
+--- !u!1 &185975686
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -260,51 +265,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 174110888}
-  - component: {fileID: 174110889}
+  - component: {fileID: 185975688}
+  - component: {fileID: 185975687}
   m_Layer: 0
-  m_Name: GridBlockedCellsGizmo
+  m_Name: MapGridRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &174110888
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 174110887}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 693134629}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &174110889
+--- !u!114 &185975687
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 174110887}
+  m_GameObject: {fileID: 185975686}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fca1dd9433674c4f884b75bb7bffaef, type: 3}
+  m_Script: {fileID: 11500000, guid: feb0dfea0163b754788990fef7534c06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _drawStaticBlocked: 1
-  _drawEntityBlocked: 1
-  _drawCharacterOccupied: 1
-  _staticFillColor: {r: 1, g: 0.2, b: 0.15, a: 0.28}
-  _staticWireColor: {r: 1, g: 0.3, b: 0.2, a: 0.95}
-  _entityFillColor: {r: 1, g: 0.55, b: 0.15, a: 0.28}
-  _entityWireColor: {r: 1, g: 0.65, b: 0.2, a: 0.95}
-  _characterFillColor: {r: 0.2, g: 0.75, b: 1, a: 0.28}
-  _characterWireColor: {r: 0.25, g: 0.85, b: 1, a: 0.95}
+  _gridMapEditor: {fileID: 1575025037}
+  _diamondGridGizmo: {fileID: 1431390867}
+  _blockedCellsGizmo: {fileID: 138242048}
+--- !u!4 &185975688
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185975686}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1575025038}
+  - {fileID: 1431390868}
+  - {fileID: 138242049}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &474603843
 GameObject:
   m_ObjectHideFlags: 0
@@ -334,87 +336,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &547432618
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 547432619}
-  - component: {fileID: 547432620}
-  m_Layer: 0
-  m_Name: MapWalkabilityPainter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &547432619
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 547432618}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 693134629}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &547432620
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 547432618}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ad1ab79eb81ede4eb4b5c2840ef96d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _walkabilityData: {fileID: 11400000, guid: 3285cc424659c8240851f4898e1e10c2, type: 2}
-  _mapConfigId: 1
-  _paintMode: 1
---- !u!1 &693134628
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 693134629}
-  m_Layer: 0
-  m_Name: MapGridRoot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &693134629
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 693134628}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 547432619}
-  - {fileID: 174110888}
-  - {fileID: 155076346}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &795314197
@@ -659,11 +580,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.78
+      value: -1.88
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.33
+      value: -1.71
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -724,11 +645,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4427569818971122904, guid: 162fc196d01bb82458f48a585ae6d9aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.59
+      value: -1.65
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: 162fc196d01bb82458f48a585ae6d9aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.54
+      value: -6.06
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: 162fc196d01bb82458f48a585ae6d9aa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -779,6 +700,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4427569818971122904, guid: 162fc196d01bb82458f48a585ae6d9aa, type: 3}
   m_PrefabInstance: {fileID: 1389029230}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1431390866
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1431390868}
+  - component: {fileID: 1431390867}
+  m_Layer: 0
+  m_Name: DiamondGridGizmo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1431390867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431390866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68233c7733cf62e4e9ad450ed378577a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gridColor: {r: 0.2, g: 0.85, b: 1, a: 0.05490196}
+  _axisColor: {r: 1, g: 0.75, b: 0.2, a: 0.9}
+  _mapBoundsColor: {r: 1, g: 0.45, b: 0.2, a: 0.9}
+  _axisLength: 4
+--- !u!4 &1431390868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431390866}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 185975688}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1508377163
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -789,15 +758,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -6064492723396346384, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: _configId
-      value: 1002
+      value: 3001
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.49
+      value: -4.05
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.56
+      value: 0.98
       objectReference: {fileID: 0}
     - target: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -848,6 +817,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4427569818971122904, guid: a1b17b82e4b524441a9c81cb44faab6c, type: 3}
   m_PrefabInstance: {fileID: 1508377163}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1575025036
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1575025038}
+  - component: {fileID: 1575025037}
+  m_Layer: 0
+  m_Name: GridMapEditor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1575025037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575025036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1cbdbac4df9aa5488c0f428863e2d46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _walkabilityData: {fileID: 11400000, guid: 3285cc424659c8240851f4898e1e10c2, type: 2}
+  _mapConfigId: 1
+  _paintMode: 1
+--- !u!4 &1575025038
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575025036}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 185975688}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1683162995
 GameObject:
   m_ObjectHideFlags: 0
@@ -1154,4 +1170,4 @@ SceneRoots:
   - {fileID: 474603844}
   - {fileID: 1683162996}
   - {fileID: 1330252104}
-  - {fileID: 693134629}
+  - {fileID: 185975688}

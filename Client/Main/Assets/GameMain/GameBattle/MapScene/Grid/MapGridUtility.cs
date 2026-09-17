@@ -8,6 +8,12 @@ public static class MapGridUtility
     {
         if (from != null)
         {
+            MapGridRoot rootFromHierarchy = from.GetComponentInParent<MapGridRoot>();
+            if (rootFromHierarchy != null)
+            {
+                return rootFromHierarchy.transform;
+            }
+
             Transform current = from;
             while (current != null)
             {
@@ -18,6 +24,12 @@ public static class MapGridUtility
 
                 current = current.parent;
             }
+        }
+
+        MapGridRoot root = Object.FindObjectOfType<MapGridRoot>();
+        if (root != null)
+        {
+            return root.transform;
         }
 
         GameObject gridRoot = GameObject.Find(MapGridRootName);

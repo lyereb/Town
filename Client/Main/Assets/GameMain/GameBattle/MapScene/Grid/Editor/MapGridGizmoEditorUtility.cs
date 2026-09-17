@@ -1,4 +1,3 @@
-using Dragon.Logic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -21,26 +20,9 @@ public static class MapGridGizmoEditorUtility
         TryEnsureCurrentSceneGizmos();
     }
 
-    public static Transform EnsureMapGridRoot()
+    public static MapGridRoot EnsureMapGridRoot()
     {
-        GameObject gridRoot = GameObject.Find(MapGridUtility.MapGridRootName);
-        if (gridRoot == null)
-        {
-            gridRoot = new GameObject(MapGridUtility.MapGridRootName);
-        }
-
-        return gridRoot.transform;
-    }
-
-    public static void EnsureMapGridGizmos(Transform gridRoot)
-    {
-        if (gridRoot == null)
-        {
-            return;
-        }
-
-        EnsureDiamondGridGizmo(gridRoot);
-        EnsureGridBlockedCellsGizmo(gridRoot);
+        return MapGridRoot.EnsureInScene(createIfMissing: false);
     }
 
     public static void TryEnsureCurrentSceneGizmos()
@@ -50,50 +32,15 @@ public static class MapGridGizmoEditorUtility
             return;
         }
 
-        MapWalkabilityPainter painter = UnityEngine.Object.FindObjectOfType<MapWalkabilityPainter>(true);
-        SpawnPoint[] spawnPoints = UnityEngine.Object.FindObjectsOfType<SpawnPoint>(true);
-        GameObject existingRoot = GameObject.Find(MapGridUtility.MapGridRootName);
-        if (painter == null && existingRoot == null && spawnPoints.Length == 0)
+        MapGridRoot gridRoot = MapGridRoot.FindExisting();
+        if (gridRoot == null
+            && Object.FindObjectOfType<GridMapEditor>(true) == null
+            && Object.FindObjectsOfType<SpawnPoint>(true).Length == 0)
         {
             return;
         }
 
-        Transform gridRoot = existingRoot != null ? existingRoot.transform : EnsureMapGridRoot();
-        EnsureMapGridGizmos(gridRoot);
+        gridRoot?.EnsureStructure();
         SceneView.RepaintAll();
-    }
-
-    private static void EnsureDiamondGridGizmo(Transform gridRoot)
-    {
-        Transform gizmoTransform = gridRoot.Find(DiamondGridGizmoDrawer.ComponentName);
-        GameObject gizmoObject = gizmoTransform != null
-            ? gizmoTransform.gameObject
-            : new GameObject(DiamondGridGizmoDrawer.ComponentName);
-
-        gizmoObject.transform.SetParent(gridRoot, false);
-        gizmoObject.transform.localPosition = Vector3.zero;
-        gizmoObject.hideFlags = HideFlags.None;
-
-        if (gizmoObject.GetComponent<DiamondGridGizmoDrawer>() == null)
-        {
-            gizmoObject.AddComponent<DiamondGridGizmoDrawer>();
-        }
-    }
-
-    private static void EnsureGridBlockedCellsGizmo(Transform gridRoot)
-    {
-        Transform gizmoTransform = gridRoot.Find(GridBlockedCellsGizmoDrawer.ComponentName);
-        GameObject gizmoObject = gizmoTransform != null
-            ? gizmoTransform.gameObject
-            : new GameObject(GridBlockedCellsGizmoDrawer.ComponentName);
-
-        gizmoObject.transform.SetParent(gridRoot, false);
-        gizmoObject.transform.localPosition = Vector3.zero;
-        gizmoObject.hideFlags = HideFlags.None;
-
-        if (gizmoObject.GetComponent<GridBlockedCellsGizmoDrawer>() == null)
-        {
-            gizmoObject.AddComponent<GridBlockedCellsGizmoDrawer>();
-        }
     }
 }

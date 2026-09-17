@@ -2,31 +2,9 @@ using Dragon.Logic;
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(MapWalkabilityPainter))]
-public class MapWalkabilityPainterEditor : Editor
+[CustomEditor(typeof(GridMapEditor))]
+public class GridMapEditorEditor : Editor
 {
-    [MenuItem("Tools/Map/Map Walkability Painter", false, 10)]
-    private static void CreateMapWalkabilityPainter(MenuCommand command)
-    {
-        Transform gridRoot = MapGridGizmoEditorUtility.EnsureMapGridRoot();
-
-        Transform existing = gridRoot.Find(MapWalkabilityPainter.ComponentName);
-        GameObject painterObject = existing != null
-            ? existing.gameObject
-            : new GameObject(MapWalkabilityPainter.ComponentName);
-
-        painterObject.transform.SetParent(gridRoot, false);
-        painterObject.transform.localPosition = Vector3.zero;
-        if (painterObject.GetComponent<MapWalkabilityPainter>() == null)
-        {
-            painterObject.AddComponent<MapWalkabilityPainter>();
-        }
-
-        MapGridGizmoEditorUtility.EnsureMapGridGizmos(gridRoot);
-        Selection.activeGameObject = painterObject;
-        EditorGUIUtility.PingObject(painterObject);
-    }
-
     private SerializedProperty _walkabilityDataProp;
     private SerializedProperty _mapConfigIdProp;
     private SerializedProperty _paintModeProp;
@@ -42,25 +20,25 @@ public class MapWalkabilityPainterEditor : Editor
     {
         serializedObject.Update();
 
-        MapWalkabilityPainter painter = (MapWalkabilityPainter)target;
+        GridMapEditor editor = (GridMapEditor)target;
 
         EditorGUILayout.PropertyField(_walkabilityDataProp);
         EditorGUILayout.PropertyField(_mapConfigIdProp);
 
-        if (painter.WalkabilityData == null)
+        if (editor.WalkabilityData == null)
         {
             EditorGUILayout.HelpBox("请先创建或指定 Walkability Data 资产。", MessageType.Info);
             if (GUILayout.Button("创建 Walkability Data"))
             {
-                MapWalkabilityData data = MapWalkabilityEditorUtility.CreateWalkabilityAsset(painter);
+                MapWalkabilityData data = MapWalkabilityEditorUtility.CreateWalkabilityAsset(editor);
                 _walkabilityDataProp.objectReferenceValue = data;
                 serializedObject.ApplyModifiedProperties();
-                EditorUtility.SetDirty(painter);
+                EditorUtility.SetDirty(editor);
             }
         }
         else
         {
-            EditorGUILayout.LabelField("Blocked Cells", painter.WalkabilityData.BlockedCells.Count.ToString());
+            EditorGUILayout.LabelField("Blocked Cells", editor.WalkabilityData.BlockedCells.Count.ToString());
         }
 
         EditorGUILayout.Space();
@@ -77,19 +55,20 @@ public class MapWalkabilityPainterEditor : Editor
         }
 
         EditorGUILayout.HelpBox(
-            "Gizmo 颜色：MapGridRoot/DiamondGridGizmo（格子线）、GridBlockedCellsGizmo（阻挡/占地）。",
+            "通过 Tools/Map/Create GridMap Editor 创建 MapGridRoot。\n" +
+            "Gizmo 颜色：DiamondGridGizmo（格子线）、GridBlockedCellsGizmo（阻挡/占地）。",
             MessageType.None);
 
         using (new EditorGUILayout.HorizontalScope())
         {
             if (GUILayout.Button("选中 DiamondGridGizmo"))
             {
-                SelectGridGizmo((MapWalkabilityPainter)target, DiamondGridGizmoDrawer.ComponentName);
+                SelectGridGizmo((GridMapEditor)target, DiamondGridGizmoDrawer.ComponentName);
             }
 
             if (GUILayout.Button("选中 GridBlockedCellsGizmo"))
             {
-                SelectGridGizmo((MapWalkabilityPainter)target, GridBlockedCellsGizmoDrawer.ComponentName);
+                SelectGridGizmo((GridMapEditor)target, GridBlockedCellsGizmoDrawer.ComponentName);
             }
         }
 
@@ -98,12 +77,12 @@ public class MapWalkabilityPainterEditor : Editor
         {
             if (GUILayout.Button("清空全部阻挡"))
             {
-                ClearAllBlocked(painter);
+                ClearAllBlocked(editor);
             }
 
-            if (GUILayout.Button("刷新 Scene 视图"))
+            if (GUILayout.Button("刷新地图 Gizmo"))
             {
-                SceneView.RepaintAll();
+                MapWalkabilityEditorUtility.RefreshMapGridGizmos();
             }
         }
 
@@ -112,8 +91,8 @@ public class MapWalkabilityPainterEditor : Editor
 
     private void OnSceneGUI()
     {
-        MapWalkabilityPainter painter = (MapWalkabilityPainter)target;
-        if (!painter.PaintMode || painter.WalkabilityData == null)
+        GridMapEditor editor = (GridMapEditor)target;
+        if (!editor.PaintMode || editor.WalkabilityData == null)
         {
             return;
         }
@@ -124,9 +103,9 @@ public class MapWalkabilityPainterEditor : Editor
             HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
         }
 
-        if (TryPickCell(painter, currentEvent.mousePosition, out Vector2Int hoverCell))
+        if (TryPickCell(editor, currentEvent.mousePosition, out Vector2Int hoverCell))
         {
-            DrawHoverCell(painter, hoverCell, !currentEvent.shift);
+            DrawHoverCell(editor, hoverCell, !currentEvent.shift);
         }
 
         if (currentEvent.alt)
@@ -145,13 +124,13 @@ public class MapWalkabilityPainterEditor : Editor
             return;
         }
 
-        if (!TryPickCell(painter, currentEvent.mousePosition, out Vector2Int cell))
+        if (!TryPickCell(editor, currentEvent.mousePosition, out Vector2Int cell))
         {
             return;
         }
 
         bool shouldBlock = !currentEvent.shift;
-        MapWalkabilityData data = painter.WalkabilityData;
+        MapWalkabilityData data = editor.WalkabilityData;
         bool alreadyBlocked = data.IsBlocked(cell);
         if (shouldBlock == alreadyBlocked)
         {
@@ -167,7 +146,7 @@ public class MapWalkabilityPainterEditor : Editor
         SceneView.RepaintAll();
     }
 
-    private static bool TryPickCell(MapWalkabilityPainter painter, Vector2 guiPosition, out Vector2Int cell)
+    private static bool TryPickCell(GridMapEditor editor, Vector2 guiPosition, out Vector2Int cell)
     {
         cell = default;
         if (!MapWalkabilityEditorUtility.TryGetMouseWorldPosition(guiPosition, out Vector2 worldPoint))
@@ -175,18 +154,18 @@ public class MapWalkabilityPainterEditor : Editor
             return false;
         }
 
-        return painter.TryPickCellFromWorld(worldPoint, out cell);
+        return editor.TryPickCellFromWorld(worldPoint, out cell);
     }
 
-    private static void DrawHoverCell(MapWalkabilityPainter painter, Vector2Int cell, bool willBlock)
+    private static void DrawHoverCell(GridMapEditor editor, Vector2Int cell, bool willBlock)
     {
-        DiamondGridSystem grid = painter.ResolveGrid();
+        DiamondGridSystem grid = editor.ResolveGrid();
         if (grid == null)
         {
             return;
         }
 
-        Vector3 origin = MapGridUtility.GetGridWorldOrigin(painter.transform);
+        Vector3 origin = MapGridUtility.GetGridWorldOrigin(editor.transform);
         Vector2[] corners = new Vector2[4];
         grid.GetCellCorners(cell.x, cell.y, corners);
 
@@ -211,16 +190,16 @@ public class MapWalkabilityPainterEditor : Editor
         Handles.DrawLine(left, top);
     }
 
-    private static void SelectGridGizmo(MapWalkabilityPainter painter, string gizmoName)
+    private static void SelectGridGizmo(GridMapEditor editor, string gizmoName)
     {
-        Transform gridRoot = painter.transform.parent;
+        MapGridRoot gridRoot = editor.GetComponentInParent<MapGridRoot>();
         if (gridRoot == null)
         {
             gridRoot = MapGridGizmoEditorUtility.EnsureMapGridRoot();
         }
 
-        MapGridGizmoEditorUtility.EnsureMapGridGizmos(gridRoot);
-        Transform gizmoTransform = gridRoot.Find(gizmoName);
+        gridRoot?.EnsureStructure();
+        Transform gizmoTransform = gridRoot != null ? gridRoot.transform.Find(gizmoName) : null;
         if (gizmoTransform != null)
         {
             Selection.activeGameObject = gizmoTransform.gameObject;
@@ -228,17 +207,17 @@ public class MapWalkabilityPainterEditor : Editor
         }
     }
 
-    private static void ClearAllBlocked(MapWalkabilityPainter painter)
+    private static void ClearAllBlocked(GridMapEditor editor)
     {
-        if (painter.WalkabilityData == null)
+        if (editor.WalkabilityData == null)
         {
             return;
         }
 
-        Undo.RecordObject(painter.WalkabilityData, "Clear Walkability");
-        painter.WalkabilityData.ClearBlockedCells();
-        painter.WalkabilityData.RebuildCache();
-        EditorUtility.SetDirty(painter.WalkabilityData);
+        Undo.RecordObject(editor.WalkabilityData, "Clear Walkability");
+        editor.WalkabilityData.ClearBlockedCells();
+        editor.WalkabilityData.RebuildCache();
+        EditorUtility.SetDirty(editor.WalkabilityData);
         SceneView.RepaintAll();
     }
 }

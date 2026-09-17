@@ -2,12 +2,13 @@ using Dragon.Logic;
 using UnityEngine;
 
 /// <summary>
-/// 场景内地图不可走区域编辑与预览。编辑模式下在 Scene 视图手动画格。
+/// 格子地图编辑器：阻挡绘制、地图预览，后续可扩展更多编辑功能。
 /// </summary>
 [ExecuteAlways]
-public class MapWalkabilityPainter : MonoBehaviour
+public class GridMapEditor : MonoBehaviour
 {
-    public const string ComponentName = "MapWalkabilityPainter";
+    public const string ComponentName = "GridMapEditor";
+    public const string LegacyComponentName = "MapWalkabilityPainter";
 
     [SerializeField] private MapWalkabilityData _walkabilityData;
     [SerializeField] private int _mapConfigId = 1;
@@ -24,6 +25,27 @@ public class MapWalkabilityPainter : MonoBehaviour
     {
         get => _paintMode;
         set => _paintMode = value;
+    }
+
+    public static GridMapEditor FindUnder(Transform gridRoot)
+    {
+        if (gridRoot == null)
+        {
+            return null;
+        }
+
+        Transform childTransform = gridRoot.Find(ComponentName);
+        if (childTransform == null)
+        {
+            childTransform = gridRoot.Find(LegacyComponentName);
+        }
+
+        if (childTransform != null && childTransform.TryGetComponent(out GridMapEditor editor))
+        {
+            return editor;
+        }
+
+        return gridRoot.GetComponentInChildren<GridMapEditor>(true);
     }
 
     public DiamondGridSystem ResolveGrid()
@@ -51,12 +73,17 @@ public class MapWalkabilityPainter : MonoBehaviour
 
         if (_cachedMapConfigId != mapId)
         {
-            MapData mapData = MapWalkabilityEditorBridge.TryCreateMapData(mapId);
+            MapData mapData = GridMapEditorBridge.TryCreateMapData(mapId);
             _editorPreviewGrid.Init(mapData);
             _cachedMapConfigId = mapId;
         }
 
         return _editorPreviewGrid;
+    }
+
+    public void InvalidateEditorGridCache()
+    {
+        _cachedMapConfigId = -1;
     }
 
     public bool TryPickCellFromWorld(Vector2 world, out Vector2Int cell)
@@ -80,11 +107,11 @@ public class MapWalkabilityPainter : MonoBehaviour
 }
 
 /// <summary>
-/// 供 Editor 程序集调用，避免 MapWalkabilityPainter 直接依赖 UnityEditor。
+/// 供 Editor 程序集调用，避免 GridMapEditor 直接依赖 UnityEditor。
 /// </summary>
-public static class MapWalkabilityEditorBridge
+public static class GridMapEditorBridge
 {
-    public static MapWalkabilityEditorMapLoader LoadMapConfig { get; set; }
+    public static GridMapEditorMapLoader LoadMapConfig { get; set; }
 
     public static MapData TryCreateMapData(int mapConfigId)
     {
@@ -97,4 +124,4 @@ public static class MapWalkabilityEditorBridge
     }
 }
 
-public delegate MapData MapWalkabilityEditorMapLoader(int mapConfigId);
+public delegate MapData GridMapEditorMapLoader(int mapConfigId);

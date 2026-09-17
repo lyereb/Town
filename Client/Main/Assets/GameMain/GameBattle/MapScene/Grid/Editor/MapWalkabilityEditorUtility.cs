@@ -10,7 +10,20 @@ public static class MapWalkabilityEditorUtility
     [InitializeOnLoadMethod]
     private static void RegisterEditorBridge()
     {
-        MapWalkabilityEditorBridge.LoadMapConfig = CreateMapData;
+        GridMapEditorBridge.LoadMapConfig = CreateMapData;
+    }
+
+    public static void RefreshMapGridGizmos()
+    {
+        AssetDatabase.ImportAsset(MapConfigPath, ImportAssetOptions.ForceUpdate);
+
+        GridMapEditor[] editors = UnityEngine.Object.FindObjectsOfType<GridMapEditor>(true);
+        for (int i = 0; i < editors.Length; i++)
+        {
+            editors[i]?.InvalidateEditorGridCache();
+        }
+
+        SceneView.RepaintAll();
     }
 
     public static MapData CreateMapData(int mapConfigId)
@@ -55,7 +68,7 @@ public static class MapWalkabilityEditorUtility
         return null;
     }
 
-    public static MapWalkabilityData CreateWalkabilityAsset(MapWalkabilityPainter painter, string assetName = null)
+    public static MapWalkabilityData CreateWalkabilityAsset(GridMapEditor editor, string assetName = null)
     {
         const string root = "Assets/AddressableAssets/Data";
         const string directory = root + "/MapWalkability";
@@ -70,12 +83,12 @@ public static class MapWalkabilityEditorUtility
         }
 
         string fileName = string.IsNullOrEmpty(assetName)
-            ? $"MapWalkability_{painter.MapConfigId}.asset"
+            ? $"MapWalkability_{editor.MapConfigId}.asset"
             : assetName;
         string assetPath = AssetDatabase.GenerateUniqueAssetPath($"{directory}/{fileName}");
 
         MapWalkabilityData data = ScriptableObject.CreateInstance<MapWalkabilityData>();
-        data.SetMapConfigId(painter.MapConfigId);
+        data.SetMapConfigId(editor.MapConfigId);
         AssetDatabase.CreateAsset(data, assetPath);
         AssetDatabase.SaveAssets();
         return data;
