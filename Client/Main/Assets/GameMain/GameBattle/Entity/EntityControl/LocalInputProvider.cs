@@ -5,8 +5,6 @@ using Dragon.Logic;
 
 public class LocalInputProvider : IInputProvider
 {
-    private const float ManualMoveCancelThresholdSqr = 0.01f;
-
     private Func<Vector2> _readMoveDirection;
     private Func<bool> _readAttackPressed;
 
@@ -23,28 +21,7 @@ public class LocalInputProvider : IInputProvider
             return Vector2.zero;
         }
 
-        Character character = entity as Character;
-
-        Vector2 manualMove = _readMoveDirection != null ? _readMoveDirection() : Vector2.zero;
-        AutoMoveController autoMoveController = MapSceneManager.Instance?.AutoMoveController;
-        if (autoMoveController == null || !autoMoveController.IsActive)
-        {
-            return manualMove;
-        }
-
-        if (manualMove.sqrMagnitude > ManualMoveCancelThresholdSqr)
-        {
-            autoMoveController.Stop();
-            return manualMove;
-        }
-
-        if (character != null)
-        {
-            return autoMoveController.GetMoveDirection(character);
-        }
-
-        autoMoveController.Stop();
-        return manualMove;
+        return _readMoveDirection != null ? _readMoveDirection() : Vector2.zero;
     }
 
     public bool GetAttackInput(Entity entity)

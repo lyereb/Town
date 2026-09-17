@@ -18,8 +18,8 @@ public sealed partial class block : Luban.BeanBase
     public block(JSONNode _buf) 
     {
         { if(!_buf["id"].IsNumber) { throw new SerializationException(); }  Id = _buf["id"]; }
-        { if(!_buf["width"].IsNumber) { throw new SerializationException(); }  Width = _buf["width"]; }
-        { if(!_buf["depth"].IsNumber) { throw new SerializationException(); }  Depth = _buf["depth"]; }
+        { if(!_buf["gridX"].IsNumber) { throw new SerializationException(); }  GridX = _buf["gridX"]; }
+        { if(!_buf["gridY"].IsNumber) { throw new SerializationException(); }  GridY = _buf["gridY"]; }
         { if(!_buf["isRigidBody"].IsBoolean) { throw new SerializationException(); }  IsRigidBody = _buf["isRigidBody"]; }
         { if(!_buf["prefabName"].IsString) { throw new SerializationException(); }  PrefabName = _buf["prefabName"]; }
     }
@@ -34,13 +34,13 @@ public sealed partial class block : Luban.BeanBase
     /// </summary>
     public readonly int Id;
     /// <summary>
-    /// 占用的宽度（x轴）
+    /// 占用x轴格子数
     /// </summary>
-    public readonly float Width;
+    public readonly int GridX;
     /// <summary>
-    /// 占用深度（y轴）
+    /// 占用y轴格子数
     /// </summary>
-    public readonly float Depth;
+    public readonly int GridY;
     /// <summary>
     /// 是否刚体
     /// </summary>
@@ -61,8 +61,8 @@ public sealed partial class block : Luban.BeanBase
     {
         return "{ "
         + "id:" + Id + ","
-        + "width:" + Width + ","
-        + "depth:" + Depth + ","
+        + "gridX:" + GridX + ","
+        + "gridY:" + GridY + ","
         + "isRigidBody:" + IsRigidBody + ","
         + "prefabName:" + PrefabName + ","
         + "}";

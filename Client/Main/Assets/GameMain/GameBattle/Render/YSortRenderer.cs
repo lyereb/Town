@@ -59,6 +59,23 @@ public class YSortRenderer : MonoBehaviour
     }
 
     /// <summary>
+    /// 刷新 Skin 根节点及子节点上的 YSortRenderer（静态物件在位置同步后需调用）。
+    /// </summary>
+    public static void RefreshOn(GameObject root)
+    {
+        if (root == null)
+        {
+            return;
+        }
+
+        YSortRenderer[] sorters = root.GetComponentsInChildren<YSortRenderer>(true);
+        for (int i = 0; i < sorters.Length; i++)
+        {
+            sorters[i]?.ForceRefresh();
+        }
+    }
+
+    /// <summary>
     /// 立即按当前位置刷新排序，例如传送后可手动调用。
     /// </summary>
     public void ForceRefresh()

@@ -44,11 +44,7 @@ namespace Dragon.Logic
 
         public BattleSession BattleSession { get; private set; }
 
-        public BattleNavGrid BattleNavGrid { get; private set; }
-
-        public AutoMoveController AutoMoveController { get; private set; }
-
-        public NpcAutoMoveService NpcAutoMoveService { get; private set; }
+        public DiamondGridSystem DiamondGridSystem { get; private set; }
 
         public Character LocalControlledEntity => BattleSession?.LocalControlledEntity;
 
@@ -134,17 +130,13 @@ namespace Dragon.Logic
             EntityManager?.Clear();
             CameraManager?.Clear();
             Lighting2DManager?.Clear();
-            AutoMoveController?.Clear();
-            NpcAutoMoveService?.Clear();
-
             EntitySpawnner = null;
             EntityManager = null;
             BattleSession = null;
             CameraManager = null;
             Lighting2DManager = null;
-            AutoMoveController = null;
-            NpcAutoMoveService = null;
-            BattleNavGrid = null;
+            DiamondGridSystem = null;
+            ClearDiamondGridGizmo();
             MapData = null;
 
             QuitMapLoadMainMenuAsync().Forget();
@@ -202,6 +194,108 @@ namespace Dragon.Logic
             await SpawnAllEntitiesAfterSceneLoaded();
         }
 
+        private const string MapGridRootName = "MapGridRoot";
+        private const string DiamondGridGizmoName = "DiamondGridGizmo";
+        private const string GridBlockedCellsGizmoName = GridBlockedCellsGizmoDrawer.ComponentName;
+        private const string MapWalkabilityPainterName = "MapWalkabilityPainter";
+
+        private Transform EnsureMapGridRoot()
+        {
+            GameObject rootObject = GameObject.Find(MapGridRootName);
+            if (rootObject == null)
+            {
+                rootObject = new GameObject(MapGridRootName);
+            }
+
+            return rootObject.transform;
+        }
+
+        private void EnsureDiamondGridGizmo()
+        {
+            Transform gridRoot = EnsureMapGridRoot();
+            Transform gizmoTransform = gridRoot.Find(DiamondGridGizmoName);
+            GameObject gizmoObject = gizmoTransform != null
+                ? gizmoTransform.gameObject
+                : new GameObject(DiamondGridGizmoName);
+
+            gizmoObject.transform.SetParent(gridRoot, false);
+            gizmoObject.transform.localPosition = Vector3.zero;
+            gizmoObject.SetActive(true);
+
+            DiamondGridGizmoDrawer drawer = gizmoObject.GetComponent<DiamondGridGizmoDrawer>();
+            if (drawer == null)
+            {
+                drawer = gizmoObject.AddComponent<DiamondGridGizmoDrawer>();
+            }
+
+            drawer.Bind(DiamondGridSystem, MapData);
+            EnsureGridBlockedCellsGizmo(gridRoot);
+        }
+
+        private void EnsureGridBlockedCellsGizmo(Transform gridRoot)
+        {
+            Transform gizmoTransform = gridRoot.Find(GridBlockedCellsGizmoName);
+            GameObject gizmoObject = gizmoTransform != null
+                ? gizmoTransform.gameObject
+                : new GameObject(GridBlockedCellsGizmoName);
+
+            gizmoObject.transform.SetParent(gridRoot, false);
+            gizmoObject.transform.localPosition = Vector3.zero;
+            gizmoObject.SetActive(true);
+
+            GridBlockedCellsGizmoDrawer drawer = gizmoObject.GetComponent<GridBlockedCellsGizmoDrawer>();
+            if (drawer == null)
+            {
+                drawer = gizmoObject.AddComponent<GridBlockedCellsGizmoDrawer>();
+            }
+
+            drawer.Bind(DiamondGridSystem);
+        }
+
+        private static void ClearDiamondGridGizmo()
+        {
+            GameObject gridRoot = GameObject.Find(MapGridRootName);
+            if (gridRoot != null)
+            {
+                Object.Destroy(gridRoot);
+            }
+        }
+
+        private void LoadMapWalkability()
+        {
+            if (DiamondGridSystem == null)
+            {
+                return;
+            }
+
+            MapWalkabilityPainter painter = FindMapWalkabilityPainter();
+            if (painter == null)
+            {
+                return;
+            }
+
+            painter.ApplyWalkabilityToGrid(DiamondGridSystem);
+            Debug.Log(
+                $"[MapSceneManager] Loaded map walkability, blockedCells={painter.WalkabilityData?.BlockedCells.Count ?? 0}");
+        }
+
+        private static MapWalkabilityPainter FindMapWalkabilityPainter()
+        {
+            GameObject gridRoot = GameObject.Find(MapGridRootName);
+            if (gridRoot == null)
+            {
+                return Object.FindObjectOfType<MapWalkabilityPainter>();
+            }
+
+            Transform painterTransform = gridRoot.transform.Find(MapWalkabilityPainterName);
+            if (painterTransform != null)
+            {
+                return painterTransform.GetComponent<MapWalkabilityPainter>();
+            }
+
+            return gridRoot.GetComponentInChildren<MapWalkabilityPainter>(true);
+        }
+
         private async UniTask InitMapManagerAsync()
         {
             GameObject spawnRoot = GameObject.Find("SpawnRoot");
@@ -220,9 +314,10 @@ namespace Dragon.Logic
             EntityManager = new EntityManager();
             EntityManager.Initialize();
 
-            BattleNavGrid = new BattleNavGrid();
-            AutoMoveController = new AutoMoveController(BattleNavGrid);
-            NpcAutoMoveService = new NpcAutoMoveService(BattleNavGrid);
+            DiamondGridSystem = new DiamondGridSystem();
+            DiamondGridSystem.Init(MapData);
+            EnsureDiamondGridGizmo();
+            LoadMapWalkability();
 
             await UniTask.Yield();
 
@@ -260,68 +355,6 @@ namespace Dragon.Logic
             }
 
             EntitySpawnner.OnFinishSpawn();
-            BuildNavigation();
-        }
-
-        private void BuildNavigation()
-        {
-            if (BattleNavGrid == null || EntityManager == null || MapData == null)
-            {
-                return;
-            }
-
-            if (!TryResolveNavigationAgentHalfSize(out float halfWidth, out float halfHeight))
-            {
-                Debug.LogWarning("[MapSceneManager] BuildNavigation skipped, cannot resolve agent half size.");
-                return;
-            }
-
-            BattleNavGrid.Build(EntityManager.StaticBlockers, MapData, halfWidth, halfHeight);
-        }
-
-        private bool TryResolveNavigationAgentHalfSize(out float halfWidth, out float halfHeight)
-        {
-            halfWidth = 0f;
-            halfHeight = 0f;
-
-            Character referenceCharacter = BattleSession?.LocalControlledEntity;
-            if (referenceCharacter?.Data == null)
-            {
-                IReadOnlyList<Entity> entities = EntityManager.Entities;
-                for (int i = 0; i < entities.Count; i++)
-                {
-                    if (entities[i] is Character character && character.Data != null)
-                    {
-                        referenceCharacter = character;
-                        break;
-                    }
-                }
-            }
-
-            if (referenceCharacter?.Data != null &&
-                referenceCharacter.Data.WidthSize > 0f &&
-                referenceCharacter.Data.DepthSize > 0f)
-            {
-                halfWidth = referenceCharacter.Data.WidthSize * 0.5f;
-                halfHeight = referenceCharacter.Data.DepthSize * 0.5f;
-                return true;
-            }
-
-            var playerTable = ConfigManager.Instance?.Tables?.Tbplayer;
-            if (playerTable?.DataList == null || playerTable.DataList.Count == 0)
-            {
-                return false;
-            }
-
-            cfg.entity.dragon.player config = playerTable.DataList[0];
-            if (config == null || config.Width <= 0f || config.Depth <= 0f)
-            {
-                return false;
-            }
-
-            halfWidth = config.Width * 0.5f;
-            halfHeight = config.Depth * 0.5f;
-            return true;
         }
 
         private void RegisterSpawnedCharacters(List<Entity> spawnedEntities)

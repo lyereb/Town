@@ -1,5 +1,6 @@
 using UnityEngine;
 using Dragon.Config;
+using Dragon.Logic;
 using cfg.entity.dragon;
 
 public class Npc : Character
@@ -32,8 +33,11 @@ public class Npc : Character
         }
 
         data.Config = config;
-        data.WidthSize = config.Width;
-        data.DepthSize = config.Depth;
+        data.SetGridFootprint(
+            config.GridX,
+            config.GridY,
+            DiamondGridSystem.DefaultCellWidth,
+            DiamondGridSystem.DefaultCellHeight);
         data.isRigidbody = config.IsRigidBody;
         data.ApplyAttributesFromConfig(config.Attribute);
 

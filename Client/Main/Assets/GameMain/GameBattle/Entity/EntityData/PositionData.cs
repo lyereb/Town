@@ -5,6 +5,7 @@ using UnityEngine;
 public class PositionData
 {
     #region 位置
+    /// <summary>逻辑位置，与渲染根节点一致；占格按 footprint 几何中心计算。</summary>
     public float X { get; private set; }
     public float Y { get; private set; }
     public float Z { get; private set; }

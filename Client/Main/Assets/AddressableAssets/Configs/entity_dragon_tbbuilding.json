@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1001,
+    "displayName": "家-样式1",
+    "desc": "",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_1001",
+    "costs": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000
+    ]
+  },
+  {
+    "id": 1002,
+    "displayName": "家-样式2",
+    "desc": "",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_1002",
+    "costs": []
+  },
+  {
+    "id": 2001,
+    "displayName": "果园",
+    "desc": "资源产出",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_2001",
+    "costs": []
+  },
+  {
+    "id": 2002,
+    "displayName": "养殖场",
+    "desc": "资源产出",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_2002",
+    "costs": []
+  },
+  {
+    "id": 3001,
+    "displayName": "灯塔",
+    "desc": "标志性建筑",
+    "gridX": 4,
+    "gridY": 4,
+    "isRigidBody": true,
+    "prefabName": "Building_3001",
+    "costs": []
+  },
+  {
+    "id": 3002,
+    "displayName": "餐厅",
+    "desc": "自定义摆放",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_3002",
+    "costs": []
+  }
+]

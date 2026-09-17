@@ -44,5 +44,19 @@ public class SpawnPointEditor : Editor
         EditorGUILayout.PropertyField(_configIdProp);
 
         serializedObject.ApplyModifiedProperties();
+
+        SpawnPoint spawnPoint = (SpawnPoint)target;
+        if (SpawnPointConfigEditorUtility.TryGetPrefabName(spawnPoint, out string prefabName))
+        {
+            EditorGUILayout.HelpBox($"Prefab: {prefabName}", MessageType.Info);
+        }
+        else
+        {
+            EditorGUILayout.HelpBox(
+                $"未找到配置: {SpawnPointConfigEditorUtility.DescribeConfigTarget(spawnPoint)}",
+                MessageType.Warning);
+        }
+
+        SpawnPointLabelEditorUtility.RefreshSpawnPointLabel(spawnPoint);
     }
 }

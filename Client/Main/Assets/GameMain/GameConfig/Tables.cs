@@ -18,6 +18,8 @@ public partial class Tables
     public dragon.Tblocalization Tblocalization {get; }
     public dragon.Tbmap Tbmap {get; }
     public entity.dragon.Tbblock Tbblock {get; }
+    public entity.dragon.Tbbuilding Tbbuilding {get; }
+    public entity.dragon.Tbfoundation Tbfoundation {get; }
     public entity.dragon.Tbnpc Tbnpc {get; }
     public entity.dragon.Tbplayer Tbplayer {get; }
 
@@ -27,6 +29,8 @@ public partial class Tables
         Tblocalization = new dragon.Tblocalization(loader("dragon_tblocalization"));
         Tbmap = new dragon.Tbmap(loader("dragon_tbmap"));
         Tbblock = new entity.dragon.Tbblock(loader("entity_dragon_tbblock"));
+        Tbbuilding = new entity.dragon.Tbbuilding(loader("entity_dragon_tbbuilding"));
+        Tbfoundation = new entity.dragon.Tbfoundation(loader("entity_dragon_tbfoundation"));
         Tbnpc = new entity.dragon.Tbnpc(loader("entity_dragon_tbnpc"));
         Tbplayer = new entity.dragon.Tbplayer(loader("entity_dragon_tbplayer"));
         ResolveRef();
@@ -38,6 +42,8 @@ public partial class Tables
         Tblocalization.ResolveRef(this);
         Tbmap.ResolveRef(this);
         Tbblock.ResolveRef(this);
+        Tbbuilding.ResolveRef(this);
+        Tbfoundation.ResolveRef(this);
         Tbnpc.ResolveRef(this);
         Tbplayer.ResolveRef(this);
     }

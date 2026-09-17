@@ -19,8 +19,8 @@ public sealed partial class npc : Luban.BeanBase
     {
         { if(!_buf["id"].IsNumber) { throw new SerializationException(); }  Id = _buf["id"]; }
         { var __json0 = _buf["Attribute"]; if(!__json0.IsArray) { throw new SerializationException(); } Attribute = new System.Collections.Generic.Dictionary<entity.dragon.CharacterAttr, float>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { entity.dragon.CharacterAttr _k0;  { if(!__e0[0].IsNumber) { throw new SerializationException(); }  _k0 = (entity.dragon.CharacterAttr)__e0[0].AsInt; } float _v0;  { if(!__e0[1].IsNumber) { throw new SerializationException(); }  _v0 = __e0[1]; }  Attribute.Add(_k0, _v0); }   }
-        { if(!_buf["width"].IsNumber) { throw new SerializationException(); }  Width = _buf["width"]; }
-        { if(!_buf["depth"].IsNumber) { throw new SerializationException(); }  Depth = _buf["depth"]; }
+        { if(!_buf["gridX"].IsNumber) { throw new SerializationException(); }  GridX = _buf["gridX"]; }
+        { if(!_buf["gridY"].IsNumber) { throw new SerializationException(); }  GridY = _buf["gridY"]; }
         { if(!_buf["isRigidBody"].IsBoolean) { throw new SerializationException(); }  IsRigidBody = _buf["isRigidBody"]; }
         { if(!_buf["prefabName"].IsString) { throw new SerializationException(); }  PrefabName = _buf["prefabName"]; }
     }
@@ -39,13 +39,13 @@ public sealed partial class npc : Luban.BeanBase
     /// </summary>
     public readonly System.Collections.Generic.Dictionary<entity.dragon.CharacterAttr, float> Attribute;
     /// <summary>
-    /// 占用的宽度（x轴）
+    /// 占用x轴格子数
     /// </summary>
-    public readonly float Width;
+    public readonly int GridX;
     /// <summary>
-    /// 占用深度（y轴）
+    /// 占用y轴格子数
     /// </summary>
-    public readonly float Depth;
+    public readonly int GridY;
     /// <summary>
     /// 是否刚体
     /// </summary>
@@ -67,8 +67,8 @@ public sealed partial class npc : Luban.BeanBase
         return "{ "
         + "id:" + Id + ","
         + "Attribute:" + Luban.StringUtil.CollectionToString(Attribute) + ","
-        + "width:" + Width + ","
-        + "depth:" + Depth + ","
+        + "gridX:" + GridX + ","
+        + "gridY:" + GridY + ","
         + "isRigidBody:" + IsRigidBody + ","
         + "prefabName:" + PrefabName + ","
         + "}";

@@ -41,8 +41,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Config
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d37d6b6e33cf464b9cbc91c16239cc6
+    m_Address: Configs/entity_dragon_tbfoundation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7cb491ea36f47f24e9abc2dd195c83d1
+    m_Address: Configs/entity_dragon_tbbuilding
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Config
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7efdbe1d143041443a1c31f70052e648
     m_Address: Configs/dragon_tbitem
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Config
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9310c705f88e474fa3f30b66a44901ca
+    m_Address: Configs/entity_dragon_tbbuilding
     m_ReadOnly: 0
     m_SerializedLabels:
     - Config

@@ -13,6 +13,8 @@ public enum CharacterType
 public enum InteractableType
 {
     Block,
+    Building,
+    Foundation,
 }
 
 /// <summary>

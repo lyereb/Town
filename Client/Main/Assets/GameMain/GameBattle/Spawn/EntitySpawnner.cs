@@ -135,6 +135,10 @@ public class EntitySpawnner
         {
             case InteractableType.Block:
                 return new Block();
+            case InteractableType.Building:
+                return new Building();
+            case InteractableType.Foundation:
+                return new Foundation();
             default:
                 Debug.LogWarning($"EntitySpawnner: unsupported interactableType={interactableType}");
                 return new Interactable();
@@ -154,6 +158,12 @@ public class EntitySpawnner
                 {
                     case InteractableType.Block:
                         context = new BlockInitContext();
+                        break;
+                    case InteractableType.Building:
+                        context = new BuildingInitContext();
+                        break;
+                    case InteractableType.Foundation:
+                        context = new FoundationInitContext();
                         break;
                     default:
                         context = new InteractableInitContext();

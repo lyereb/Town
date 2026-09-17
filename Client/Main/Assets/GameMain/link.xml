@@ -36,6 +36,6 @@
 
     <!-- 战斗地图场景内 MonoBehaviour（非 Addressables；Prefab 组件见 AddressableAssetsData/link.xml） -->
     <type fullname="Dragon.GameUI.TouchSwipeMoveInput" preserve="all" />
-    <type fullname="EntityOccupancyGizmoDrawer" preserve="all" />
+    <type fullname="GridBlockedCellsGizmoDrawer" preserve="all" />
   </assembly>
 </linker>

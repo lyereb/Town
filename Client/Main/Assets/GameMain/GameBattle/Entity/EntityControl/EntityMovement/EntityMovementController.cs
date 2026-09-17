@@ -80,6 +80,7 @@ public class EntityMovementController
         float nextZ = currentLogicPos.z;
         ResolveBlockByRigidbodies(entity, currentLogicPos, ref nextX, ref nextY);
         entity.Data.Position.SetLogicPosition(nextX, nextY, nextZ);
+        MapSceneManager.Instance?.DiamondGridSystem?.UpdateEntityOccupancy(entity);
     }
 
     public void ClearState()

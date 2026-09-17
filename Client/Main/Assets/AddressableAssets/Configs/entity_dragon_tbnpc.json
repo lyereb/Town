@@ -27,8 +27,8 @@
         5
       ]
     ],
-    "width": 0.8,
-    "depth": 0.8,
+    "gridX": 1,
+    "gridY": 1,
     "isRigidBody": false,
     "prefabName": "Npc_001"
   }

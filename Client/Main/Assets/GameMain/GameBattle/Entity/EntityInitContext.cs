@@ -32,3 +32,13 @@ public class BlockInitContext : InteractableInitContext
 {
 
 }
+
+public class BuildingInitContext : InteractableInitContext
+{
+
+}
+
+public class FoundationInitContext : InteractableInitContext
+{
+
+}

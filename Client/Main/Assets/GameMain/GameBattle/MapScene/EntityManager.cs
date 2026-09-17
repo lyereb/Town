@@ -1,22 +1,19 @@
 using System.Collections.Generic;
+using Dragon.Logic;
 using UnityEngine;
 
 public class EntityManager
 {
     private readonly List<Entity> _entities = new List<Entity>();
-    private readonly List<StaticSceneBlocker> _staticBlockers = new List<StaticSceneBlocker>();
     private readonly Dictionary<Entity, GameObject> _entitySkinMap = new Dictionary<Entity, GameObject>();
     private Transform _entityRoot;
 
     public IReadOnlyList<Entity> Entities => _entities;
 
-    public IReadOnlyList<StaticSceneBlocker> StaticBlockers => _staticBlockers;
-
     public void Initialize()
     {
         _entities.Clear();
         _entitySkinMap.Clear();
-        CollectStaticBlockers();
         InitializeEntityRoot();
     }
 
@@ -29,6 +26,7 @@ public class EntityManager
 
         _entities.Add(entity);
         RegisterEntitySkin(entity);
+        MapSceneManager.Instance?.DiamondGridSystem?.RegisterEntity(entity, snapToGrid: true);
     }
 
     public bool ContainsEntity(Entity entity)
@@ -43,6 +41,7 @@ public class EntityManager
             return;
         }
 
+        MapSceneManager.Instance?.DiamondGridSystem?.UnregisterEntity(entity);
         entity.Uninitialize();
         UnregisterAndDestroyEntitySkin(entity);
     }
@@ -62,6 +61,8 @@ public class EntityManager
 
     public void Clear()
     {
+        MapSceneManager.Instance?.DiamondGridSystem?.ClearOccupancy();
+
         for (int i = 0; i < _entities.Count; i++)
         {
             Entity entity = _entities[i];
@@ -76,7 +77,6 @@ public class EntityManager
 
         _entities.Clear();
         _entitySkinMap.Clear();
-        _staticBlockers.Clear();
     }
 
     public void Update(float dt)
@@ -110,43 +110,18 @@ public class EntityManager
         }
 
         skin.transform.position = entity.Data.Position.GetRenderPosition();
+        YSortRenderer.RefreshOn(skin);
     }
 
     public bool IsBlockedByRigidbody(Entity mover, float targetX, float targetY)
     {
-        if (mover == null || mover.Data == null)
+        DiamondGridSystem gridSystem = MapSceneManager.Instance?.DiamondGridSystem;
+        if (gridSystem == null || mover == null)
         {
             return false;
         }
 
-        GetMoverBounds(mover, targetX, targetY, out float moverMinX, out float moverMaxX, out float moverMinY, out float moverMaxY);
-
-        if (IsBlockedByEntityRigidbodies(mover, moverMinX, moverMaxX, moverMinY, moverMaxY))
-        {
-            return true;
-        }
-
-        return IsBlockedByStaticBlockers(moverMinX, moverMaxX, moverMinY, moverMaxY);
-    }
-
-    private void CollectStaticBlockers()
-    {
-        _staticBlockers.Clear();
-
-        GameObject staticBlockRoot = GameObject.Find("StaticBlockRoot");
-        if (staticBlockRoot != null)
-        {
-            staticBlockRoot.GetComponentsInChildren(true, _staticBlockers);
-            return;
-        }
-
-        StaticSceneBlocker[] blockers = Object.FindObjectsOfType<StaticSceneBlocker>();
-        if (blockers == null || blockers.Length == 0)
-        {
-            return;
-        }
-
-        _staticBlockers.AddRange(blockers);
+        return gridSystem.IsMovementBlocked(mover, new Vector2(targetX, targetY));
     }
 
     private void InitializeEntityRoot()
@@ -199,78 +174,5 @@ public class EntityManager
         {
             Object.Destroy(entity.Skin);
         }
-    }
-
-    private static void GetMoverBounds(
-        Entity mover,
-        float targetX,
-        float targetY,
-        out float minX,
-        out float maxX,
-        out float minY,
-        out float maxY)
-    {
-        float moverHalfWidth = Mathf.Max(0f, mover.Data.WidthSize * 0.5f);
-        float moverHalfHeight = Mathf.Max(0f, mover.Data.DepthSize * 0.5f);
-        minX = targetX - moverHalfWidth;
-        maxX = targetX + moverHalfWidth;
-        minY = targetY - moverHalfHeight;
-        maxY = targetY + moverHalfHeight;
-    }
-
-    private bool IsBlockedByEntityRigidbodies(
-        Entity mover,
-        float moverMinX,
-        float moverMaxX,
-        float moverMinY,
-        float moverMaxY)
-    {
-        for (int i = 0; i < _entities.Count; i++)
-        {
-            Entity other = _entities[i];
-            if (other == null || other == mover || other.Data == null || other.Data.Position == null)
-            {
-                continue;
-            }
-
-            if (!other.Data.isRigidbody)
-            {
-                continue;
-            }
-
-            Vector3 otherPos = other.Data.Position.LogicPosition;
-            float otherHalfWidth = Mathf.Max(0f, other.Data.WidthSize * 0.5f);
-            float otherHalfHeight = Mathf.Max(0f, other.Data.DepthSize * 0.5f);
-            float otherMinX = otherPos.x - otherHalfWidth;
-            float otherMaxX = otherPos.x + otherHalfWidth;
-            float otherMinY = otherPos.y - otherHalfHeight;
-            float otherMaxY = otherPos.y + otherHalfHeight;
-
-            if (moverMinX < otherMaxX && moverMaxX > otherMinX && moverMinY < otherMaxY && moverMaxY > otherMinY)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private bool IsBlockedByStaticBlockers(float moverMinX, float moverMaxX, float moverMinY, float moverMaxY)
-    {
-        for (int i = 0; i < _staticBlockers.Count; i++)
-        {
-            StaticSceneBlocker blocker = _staticBlockers[i];
-            if (blocker == null)
-            {
-                continue;
-            }
-
-            if (blocker.Overlaps(moverMinX, moverMaxX, moverMinY, moverMaxY))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

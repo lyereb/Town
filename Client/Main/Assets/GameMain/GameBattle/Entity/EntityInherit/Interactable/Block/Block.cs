@@ -1,5 +1,6 @@
 using UnityEngine;
 using Dragon.Config;
+using Dragon.Logic;
 using cfg.entity.dragon;
 
 public class Block : Interactable
@@ -31,8 +32,11 @@ public class Block : Interactable
             return;
         }
         data.Config = config;
-        data.WidthSize = config.Width;
-        data.DepthSize = config.Depth;
+        data.SetGridFootprint(
+            config.GridX,
+            config.GridY,
+            DiamondGridSystem.DefaultCellWidth,
+            DiamondGridSystem.DefaultCellHeight);
         data.isRigidbody = config.IsRigidBody;
     }
 

@@ -1,8 +1,8 @@
 [
   {
     "id": 1,
-    "width": 1,
-    "depth": 1,
+    "gridX": 1,
+    "gridY": 1,
     "isRigidBody": true,
     "prefabName": ""
   }
