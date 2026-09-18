@@ -59,12 +59,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Config
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9310c705f88e474fa3f30b66a44901ca
-    m_Address: Configs/entity_dragon_tbbuilding
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Config
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d740d3214d9053d47af9bba88cdff8ec
     m_Address: Configs/entity_dragon_tbnpc
     m_ReadOnly: 0
