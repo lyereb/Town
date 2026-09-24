@@ -13,8 +13,8 @@
     "id": 1002,
     "displayName": "家-岛民",
     "desc": "",
-    "gridX": 2,
-    "gridY": 2,
+    "gridX": 3,
+    "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1002",
     "costs": []
@@ -23,8 +23,8 @@
     "id": 1003,
     "displayName": "家-岛民",
     "desc": "",
-    "gridX": 2,
-    "gridY": 2,
+    "gridX": 3,
+    "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1003",
     "costs": []
@@ -33,8 +33,8 @@
     "id": 1004,
     "displayName": "家-岛民",
     "desc": "",
-    "gridX": 2,
-    "gridY": 2,
+    "gridX": 3,
+    "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1004",
     "costs": []
@@ -43,8 +43,8 @@
     "id": 1005,
     "displayName": "家-岛民",
     "desc": "",
-    "gridX": 2,
-    "gridY": 2,
+    "gridX": 3,
+    "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1005",
     "costs": []
