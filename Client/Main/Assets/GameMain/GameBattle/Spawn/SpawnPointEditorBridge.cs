@@ -6,4 +6,6 @@ using System;
 public static class SpawnPointEditorBridge
 {
     public static Action<SpawnPoint> RequestRefreshLabel { get; set; }
+
+    public static Action<HomeAreaSpawnPoint> RequestRefreshHomeAreaLabel { get; set; }
 }

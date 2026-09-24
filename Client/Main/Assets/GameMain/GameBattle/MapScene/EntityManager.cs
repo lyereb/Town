@@ -17,7 +17,7 @@ public class EntityManager
         InitializeEntityRoot();
     }
 
-    public void AddEntity(Entity entity)
+    public void AddEntity(Entity entity, Transform skinParent = null)
     {
         if (entity == null)
         {
@@ -25,7 +25,7 @@ public class EntityManager
         }
 
         _entities.Add(entity);
-        RegisterEntitySkin(entity);
+        RegisterEntitySkin(entity, skinParent);
         MapSceneManager.Instance?.DiamondGridSystem?.RegisterEntity(entity, snapToGrid: true);
     }
 
@@ -46,7 +46,7 @@ public class EntityManager
         UnregisterAndDestroyEntitySkin(entity);
     }
 
-    public void AddEntities(IEnumerable<Entity> entities)
+    public void AddEntities(IEnumerable<Entity> entities, Transform skinParent = null)
     {
         if (entities == null)
         {
@@ -55,7 +55,7 @@ public class EntityManager
 
         foreach (Entity entity in entities)
         {
-            AddEntity(entity);
+            AddEntity(entity, skinParent);
         }
     }
 
@@ -135,19 +135,25 @@ public class EntityManager
         _entityRoot = entityRootObject.transform;
     }
 
-    private void RegisterEntitySkin(Entity entity)
+    private void RegisterEntitySkin(Entity entity, Transform skinParent)
     {
         if (entity == null || entity.Skin == null)
         {
             return;
         }
 
-        if (_entityRoot == null)
+        Transform parent = skinParent;
+        if (parent == null)
         {
-            InitializeEntityRoot();
+            if (_entityRoot == null)
+            {
+                InitializeEntityRoot();
+            }
+
+            parent = _entityRoot;
         }
 
-        entity.Skin.transform.SetParent(_entityRoot, false);
+        entity.Skin.transform.SetParent(parent, false);
         SyncEntitySkinTransform(entity);
         _entitySkinMap[entity] = entity.Skin;
     }

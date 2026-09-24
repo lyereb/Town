@@ -1,33 +1,52 @@
 [
   {
     "id": 1001,
-    "displayName": "家-样式1",
+    "displayName": "家-岛主",
     "desc": "",
-    "gridX": 2,
-    "gridY": 2,
+    "gridX": 3,
+    "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1001",
-    "costs": [
-      100,
-      200,
-      300,
-      400,
-      500,
-      600,
-      700,
-      800,
-      900,
-      1000
-    ]
+    "costs": []
   },
   {
     "id": 1002,
-    "displayName": "家-样式2",
+    "displayName": "家-岛民",
     "desc": "",
     "gridX": 2,
     "gridY": 2,
     "isRigidBody": true,
     "prefabName": "Building_1002",
+    "costs": []
+  },
+  {
+    "id": 1003,
+    "displayName": "家-岛民",
+    "desc": "",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_1003",
+    "costs": []
+  },
+  {
+    "id": 1004,
+    "displayName": "家-岛民",
+    "desc": "",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_1004",
+    "costs": []
+  },
+  {
+    "id": 1005,
+    "displayName": "家-岛民",
+    "desc": "",
+    "gridX": 2,
+    "gridY": 2,
+    "isRigidBody": true,
+    "prefabName": "Building_1005",
     "costs": []
   },
   {
@@ -68,6 +87,26 @@
     "gridY": 2,
     "isRigidBody": true,
     "prefabName": "Building_3002",
+    "costs": []
+  },
+  {
+    "id": 9001,
+    "displayName": "围栏-岛主",
+    "desc": "",
+    "gridX": 7,
+    "gridY": 7,
+    "isRigidBody": false,
+    "prefabName": "Building_9001",
+    "costs": []
+  },
+  {
+    "id": 9002,
+    "displayName": "围栏-岛民",
+    "desc": "",
+    "gridX": 6,
+    "gridY": 6,
+    "isRigidBody": false,
+    "prefabName": "Building_9002",
     "costs": []
   }
 ]

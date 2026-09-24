@@ -16,8 +16,8 @@ public class DiamondGridGizmoDrawer : MonoBehaviour
     private int _maxGridX = FallbackDrawRadius;
     private int _minGridY = -FallbackDrawRadius;
     private int _maxGridY = FallbackDrawRadius;
-    [SerializeField] private Color _gridColor = new Color(0.2f, 0.85f, 1f, 0.1f);
-    [SerializeField] private Color _axisColor = new Color(1f, 0.75f, 0.2f, 0.9f);
+    [SerializeField] private Color _gridColor = new Color(0.2f, 0.85f, 1f, 0.4f);
+    [SerializeField] private Color _axisColor = new Color(1f, 0.75f, 0.2f, 0.7f);
     [SerializeField] private Color _mapBoundsColor = new Color(1f, 0.45f, 0.2f, 0.9f);
     [SerializeField] private float _axisLength = 4f;
 

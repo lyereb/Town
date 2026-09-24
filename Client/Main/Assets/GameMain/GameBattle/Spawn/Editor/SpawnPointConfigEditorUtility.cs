@@ -62,12 +62,21 @@ public static class SpawnPointConfigEditorUtility
             return false;
         }
 
-        switch (spawnPoint.InteractableType)
+        return TryGetInteractablePrefabName(spawnPoint.InteractableType, spawnPoint.ConfigId, out prefabName);
+    }
+
+    public static bool TryGetInteractablePrefabName(
+        InteractableType interactableType,
+        int configId,
+        out string prefabName)
+    {
+        prefabName = null;
+        switch (interactableType)
         {
             case InteractableType.Building:
                 building buildingConfig = FindConfig(
                     BuildingConfigPath,
-                    spawnPoint.ConfigId,
+                    configId,
                     building.Deserializebuilding,
                     config => config.Id);
                 if (buildingConfig == null)
@@ -81,7 +90,7 @@ public static class SpawnPointConfigEditorUtility
             case InteractableType.Block:
                 block blockConfig = FindConfig(
                     BlockConfigPath,
-                    spawnPoint.ConfigId,
+                    configId,
                     block.Deserializeblock,
                     config => config.Id);
                 if (blockConfig == null)
@@ -95,7 +104,7 @@ public static class SpawnPointConfigEditorUtility
             case InteractableType.Foundation:
                 foundation foundationConfig = FindConfig(
                     FoundationConfigPath,
-                    spawnPoint.ConfigId,
+                    configId,
                     foundation.Deserializefoundation,
                     config => config.Id);
                 if (foundationConfig == null)
@@ -165,12 +174,24 @@ public static class SpawnPointConfigEditorUtility
             return false;
         }
 
-        switch (spawnPoint.InteractableType)
+        return TryReadInteractableFootprint(spawnPoint.InteractableType, spawnPoint.ConfigId, out gridX, out gridY);
+    }
+
+    public static bool TryReadInteractableFootprint(
+        InteractableType interactableType,
+        int configId,
+        out int gridX,
+        out int gridY)
+    {
+        gridX = 1;
+        gridY = 1;
+
+        switch (interactableType)
         {
             case InteractableType.Building:
                 building buildingConfig = FindConfig(
                     BuildingConfigPath,
-                    spawnPoint.ConfigId,
+                    configId,
                     building.Deserializebuilding,
                     config => config.Id);
                 if (buildingConfig == null)
@@ -185,7 +206,7 @@ public static class SpawnPointConfigEditorUtility
             case InteractableType.Block:
                 block blockConfig = FindConfig(
                     BlockConfigPath,
-                    spawnPoint.ConfigId,
+                    configId,
                     block.Deserializeblock,
                     config => config.Id);
                 if (blockConfig == null)
@@ -200,7 +221,7 @@ public static class SpawnPointConfigEditorUtility
             case InteractableType.Foundation:
                 foundation foundationConfig = FindConfig(
                     FoundationConfigPath,
-                    spawnPoint.ConfigId,
+                    configId,
                     foundation.Deserializefoundation,
                     config => config.Id);
                 if (foundationConfig == null)

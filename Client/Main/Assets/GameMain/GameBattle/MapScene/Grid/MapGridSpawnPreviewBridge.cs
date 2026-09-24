@@ -12,4 +12,8 @@ public static class MapGridSpawnPreviewBridge
     public static MapGridSpawnPreviewCollector CollectCharacterCellsFromSpawnPoints { get; set; }
 
     public static MapGridSpawnPreviewCollector CollectInteractableCellsFromSpawnPoints { get; set; }
+
+    public static MapGridSpawnPreviewCollector CollectHomeAreaSpawnPointCells { get; set; }
+
+    public static MapGridSpawnPreviewCollector CollectHomeAreaHandlerCells { get; set; }
 }

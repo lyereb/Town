@@ -1,20 +1,11 @@
 [
   {
     "id": 1001,
-    "displayName": "地基2x2",
-    "desc": "地基2x2",
+    "displayName": "生产建筑地基",
+    "desc": "生产建筑地基",
     "gridX": 2,
     "gridY": 2,
     "isRigidBody": false,
-    "prefabName": ""
-  },
-  {
-    "id": 1002,
-    "displayName": "地基3x3",
-    "desc": "地基3x3",
-    "gridX": 3,
-    "gridY": 3,
-    "isRigidBody": false,
-    "prefabName": ""
+    "prefabName": "Foundation_1001"
   }
 ]

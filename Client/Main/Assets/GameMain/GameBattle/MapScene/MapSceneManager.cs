@@ -46,9 +46,13 @@ namespace Dragon.Logic
 
         public DiamondGridSystem DiamondGridSystem { get; private set; }
 
+        public IReadOnlyList<HomeAreaHandler> HomeAreaHandlers => _homeAreaHandlers;
+
         public Character LocalControlledEntity => BattleSession?.LocalControlledEntity;
 
         private bool _isEntityLoaded;
+
+        private readonly List<HomeAreaHandler> _homeAreaHandlers = new List<HomeAreaHandler>();
 
         private AsyncOperationHandle<SceneInstance> _mapSceneHandle;
         private bool _mapSceneHandleValid;
@@ -127,6 +131,7 @@ namespace Dragon.Logic
         {
             _isEntityLoaded = false;
 
+            ClearHomeAreaHandlers();
             EntityManager?.Clear();
             CameraManager?.Clear();
             Lighting2DManager?.Clear();
@@ -262,6 +267,9 @@ namespace Dragon.Logic
             EntityManager.AddEntities(spawnedEntities);
             RegisterSpawnedCharacters(spawnedEntities);
 
+            await SpawnHomeAreaHandlers();
+            SceneObj.ApplyAllBlockedCells(DiamondGridSystem);
+
             await UniTask.Yield();
 
             BattleSession.ResolveLocalControlledEntity();
@@ -273,7 +281,45 @@ namespace Dragon.Logic
             EntitySpawnner.OnFinishSpawn();
         }
 
-        private void RegisterSpawnedCharacters(List<Entity> spawnedEntities)
+        private async UniTask SpawnHomeAreaHandlers()
+        {
+            _homeAreaHandlers.Clear();
+
+            GameObject homeAreaRoot = GameObject.Find(HomeAreaHandler.SceneRootName);
+            if (homeAreaRoot == null)
+            {
+                Debug.LogWarning(
+                    $"[MapSceneManager] GameObject '{HomeAreaHandler.SceneRootName}' not found, skip home area spawn.");
+                return;
+            }
+
+            HomeAreaHandler[] handlers = homeAreaRoot.GetComponentsInChildren<HomeAreaHandler>(true);
+            for (int i = 0; i < handlers.Length; i++)
+            {
+                HomeAreaHandler handler = handlers[i];
+                await handler.SpawnAsync();
+                handler.ApplyBlockedCells(DiamondGridSystem);
+                EntityManager.AddEntities(handler.Entities, handler.transform);
+                RegisterSpawnedCharacters(handler.Entities);
+                _homeAreaHandlers.Add(handler);
+            }
+        }
+
+        private void ClearHomeAreaHandlers()
+        {
+            for (int i = 0; i < _homeAreaHandlers.Count; i++)
+            {
+                if (_homeAreaHandlers[i] != null)
+                {
+                    _homeAreaHandlers[i].Clear();
+                }
+            }
+
+            _homeAreaHandlers.Clear();
+            DiamondGridSystem?.ClearHomeAreaBlockedCells();
+        }
+
+        private void RegisterSpawnedCharacters(IReadOnlyList<Entity> spawnedEntities)
         {
             for (int i = 0; i < spawnedEntities.Count; i++)
             {

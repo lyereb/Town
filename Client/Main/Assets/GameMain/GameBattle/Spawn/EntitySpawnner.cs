@@ -129,6 +129,30 @@ public class EntitySpawnner
         }
     }
 
+    public static async UniTask<Entity> SpawnInteractableAsync(
+        InteractableType interactableType,
+        int configId,
+        Vector3 logicPosition)
+    {
+        Entity entity = CreateInteractableByType(interactableType);
+        if (entity == null)
+        {
+            return null;
+        }
+
+        EntityInitContext context = CreateInteractableInitContext(interactableType);
+        context.SpawnLogicPosition = logicPosition;
+        context.EntityConfigId = configId;
+        if (!await entity.Initialize(context))
+        {
+            Debug.LogError(
+                $"EntitySpawnner.SpawnInteractableAsync fail, interactableType={interactableType}, configId={configId}");
+            return null;
+        }
+
+        return entity;
+    }
+
     private static Entity CreateInteractableByType(InteractableType interactableType)
     {
         switch (interactableType)
@@ -154,21 +178,7 @@ public class EntitySpawnner
                 context = CreateCharacterInitContext(spawnPoint.CharacterType, spawnPoint);
                 break;
             case EntityType.Interactable:
-                switch (spawnPoint.InteractableType)
-                {
-                    case InteractableType.Block:
-                        context = new BlockInitContext();
-                        break;
-                    case InteractableType.Building:
-                        context = new BuildingInitContext();
-                        break;
-                    case InteractableType.Foundation:
-                        context = new FoundationInitContext();
-                        break;
-                    default:
-                        context = new InteractableInitContext();
-                        break;
-                }
+                context = CreateInteractableInitContext(spawnPoint.InteractableType);
                 break;
             default:
                 context = new EntityInitContext();
@@ -178,6 +188,21 @@ public class EntitySpawnner
         context.SpawnLogicPosition = spawnPoint.SpawnLogicPosition;
         context.EntityConfigId = spawnPoint.ConfigId;
         return context;
+    }
+
+    private static EntityInitContext CreateInteractableInitContext(InteractableType interactableType)
+    {
+        switch (interactableType)
+        {
+            case InteractableType.Block:
+                return new BlockInitContext();
+            case InteractableType.Building:
+                return new BuildingInitContext();
+            case InteractableType.Foundation:
+                return new FoundationInitContext();
+            default:
+                return new InteractableInitContext();
+        }
     }
 
     private static CharacterInitContext CreateCharacterInitContext(CharacterType camp, SpawnPoint spawnPoint)

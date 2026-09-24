@@ -36,4 +36,28 @@ public class UIFight : UIBase<UIFightData>
 
         GameCenter.StateManager.ChangeState(GameStateCode.Main);
     }
+
+    /// <summary>切换到全地图镜头（绑定按钮 OnClick）。</summary>
+    public void OnSwitchCameraFullMap()
+    {
+        SetCameraZoomMode(CameraZoomMode.FullMap);
+    }
+
+    /// <summary>切换到 2 倍缩放镜头（绑定按钮 OnClick）。</summary>
+    public void OnSwitchCameraZoom2x()
+    {
+        SetCameraZoomMode(CameraZoomMode.Zoom2x);
+    }
+
+    private static void SetCameraZoomMode(CameraZoomMode mode)
+    {
+        CameraManager cameraManager = GameCenter.MapSceneManager?.CameraManager;
+        if (cameraManager == null)
+        {
+            Debug.LogWarning($"[UIFight] SetCameraZoomMode ignored, CameraManager is null. mode={mode}");
+            return;
+        }
+
+        cameraManager.SetZoomMode(mode);
+    }
 }

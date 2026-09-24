@@ -53,6 +53,7 @@ namespace Dragon.Logic
 
         private readonly Dictionary<Vector2Int, List<Entity>> _cellOccupants = new Dictionary<Vector2Int, List<Entity>>();
         private readonly HashSet<Vector2Int> _staticBlockedCells = new HashSet<Vector2Int>();
+        private readonly HashSet<Vector2Int> _homeAreaBlockedCells = new HashSet<Vector2Int>();
 
         public void Init(MapData mapData = null, float cellWidth = DefaultCellWidth, float cellHeight = DefaultCellHeight)
         {
@@ -277,6 +278,21 @@ namespace Dragon.Logic
             return _staticBlockedCells.Contains(cell);
         }
 
+        public void AddHomeAreaBlockedCell(Vector2Int cell)
+        {
+            _homeAreaBlockedCells.Add(cell);
+        }
+
+        public void ClearHomeAreaBlockedCells()
+        {
+            _homeAreaBlockedCells.Clear();
+        }
+
+        public bool IsHomeAreaBlocked(Vector2Int cell)
+        {
+            return _homeAreaBlockedCells.Contains(cell);
+        }
+
         public IReadOnlyCollection<Vector2Int> StaticBlockedCells => _staticBlockedCells;
 
         public void CollectRigidbodyBlockedCells(List<Vector2Int> results)
@@ -374,7 +390,7 @@ namespace Dragon.Logic
                     return true;
                 }
 
-                if (IsStaticBlocked(cell))
+                if (IsStaticBlocked(cell) || IsHomeAreaBlocked(cell))
                 {
                     return true;
                 }

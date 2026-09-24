@@ -42,6 +42,17 @@ public class GridMapEditorEditor : Editor
         }
 
         EditorGUILayout.Space();
+        bool snapEnabled = EditorGUILayout.Toggle("摆放吸附到格子", MapGridSnapEditorUtility.Enabled);
+        if (snapEnabled != MapGridSnapEditorUtility.Enabled)
+        {
+            MapGridSnapEditorUtility.Enabled = snapEnabled;
+        }
+
+        if (GUILayout.Button("吸附选中物体到格子"))
+        {
+            MapGridSnapEditorUtility.SnapSelection();
+        }
+
         EditorGUILayout.PropertyField(_paintModeProp, new GUIContent("Paint Mode（Scene 手动画格）"));
 
         if (_paintModeProp.boolValue)

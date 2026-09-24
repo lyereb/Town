@@ -35,7 +35,10 @@ public static class MapGridGizmoEditorUtility
         MapGridRoot gridRoot = MapGridRoot.FindExisting();
         if (gridRoot == null
             && Object.FindObjectOfType<GridMapEditor>(true) == null
-            && Object.FindObjectsOfType<SpawnPoint>(true).Length == 0)
+            && Object.FindObjectsOfType<SpawnPoint>(true).Length == 0
+            && Object.FindObjectsOfType<HomeAreaSpawnPoint>(true).Length == 0
+            && Object.FindObjectsOfType<HomeAreaHandler>(true).Length == 0
+            && Object.FindObjectsOfType<SceneObj>(true).Length == 0)
         {
             return;
         }

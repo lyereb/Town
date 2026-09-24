@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// 统一绘制格子阻挡 Gizmo：场景静态阻挡 + isRigidbody Entity 阻挡 + Character 占地。
-/// 编辑模式下 Character / Interactable 占地来自 SpawnPoint + 配置表 gridX/gridY 预览。
+/// 编辑模式下 Character / Interactable 占地来自 SpawnPoint、HomeAreaSpawnPoint + 配置表 gridX/gridY 预览。
 /// </summary>
 [ExecuteAlways]
 public class GridBlockedCellsGizmoDrawer : MonoBehaviour
@@ -20,6 +20,10 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
     [SerializeField] private Color _entityWireColor = new Color(1f, 0.65f, 0.2f, 0.95f);
     [SerializeField] private Color _characterFillColor = new Color(0.2f, 0.75f, 1f, 0.28f);
     [SerializeField] private Color _characterWireColor = new Color(0.25f, 0.85f, 1f, 0.95f);
+    [SerializeField] private Color _homeAreaOtherFillColor = new Color(1f, 0.15f, 0.85f, 0.4f);
+    [SerializeField] private Color _homeAreaOtherWireColor = new Color(1f, 0.2f, 0.95f, 1f);
+    [SerializeField] private Color _homeAreaHandlerFillColor = new Color(1f, 0.92f, 0.15f, 0.28f);
+    [SerializeField] private Color _homeAreaHandlerWireColor = new Color(1f, 0.85f, 0.05f, 0.95f);
 
     private DiamondGridSystem _boundGridSystem;
     private GridMapEditor _cachedEditor;
@@ -89,6 +93,86 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
                     _characterWireColor,
                     _cellCorners);
             }
+        }
+
+        if (!Application.isPlaying)
+        {
+            DrawHomeAreaHandlerCells(origin, grid);
+            DrawHomeAreaBlockedCells(origin, grid);
+            DrawSceneObjBlockedCells(origin, grid);
+            DrawHomeAreaSpawnPointCells(origin, grid);
+        }
+    }
+
+    private void DrawHomeAreaHandlerCells(Vector3 origin, DiamondGridSystem grid)
+    {
+        MapGridSpawnPreviewBridge.CollectHomeAreaHandlerCells?.Invoke(grid, _scratchCells);
+        for (int i = 0; i < _scratchCells.Count; i++)
+        {
+            GridBlockedCellGizmoRenderUtility.DrawBlockedCell(
+                origin,
+                grid,
+                _scratchCells[i],
+                _homeAreaHandlerFillColor,
+                _homeAreaHandlerWireColor,
+                _cellCorners);
+        }
+    }
+
+    private void DrawHomeAreaBlockedCells(Vector3 origin, DiamondGridSystem grid)
+    {
+        _scratchCells.Clear();
+        HomeAreaHandler[] handlers = FindObjectsOfType<HomeAreaHandler>(true);
+        for (int i = 0; i < handlers.Length; i++)
+        {
+            handlers[i].CollectWorldBlockedCells(grid, _scratchCells);
+        }
+
+        for (int i = 0; i < _scratchCells.Count; i++)
+        {
+            GridBlockedCellGizmoRenderUtility.DrawBlockedCell(
+                origin,
+                grid,
+                _scratchCells[i],
+                _staticFillColor,
+                _staticWireColor,
+                _cellCorners);
+        }
+    }
+
+    private void DrawSceneObjBlockedCells(Vector3 origin, DiamondGridSystem grid)
+    {
+        _scratchCells.Clear();
+        SceneObj[] sceneObjects = FindObjectsOfType<SceneObj>(true);
+        for (int i = 0; i < sceneObjects.Length; i++)
+        {
+            sceneObjects[i].CollectBlockedWorldCells(grid, _scratchCells);
+        }
+
+        for (int i = 0; i < _scratchCells.Count; i++)
+        {
+            GridBlockedCellGizmoRenderUtility.DrawBlockedCell(
+                origin,
+                grid,
+                _scratchCells[i],
+                _staticFillColor,
+                _staticWireColor,
+                _cellCorners);
+        }
+    }
+
+    private void DrawHomeAreaSpawnPointCells(Vector3 origin, DiamondGridSystem grid)
+    {
+        MapGridSpawnPreviewBridge.CollectHomeAreaSpawnPointCells?.Invoke(grid, _scratchCells);
+        for (int i = 0; i < _scratchCells.Count; i++)
+        {
+            GridBlockedCellGizmoRenderUtility.DrawBlockedCell(
+                origin,
+                grid,
+                _scratchCells[i],
+                _homeAreaOtherFillColor,
+                _homeAreaOtherWireColor,
+                _cellCorners);
         }
     }
 
