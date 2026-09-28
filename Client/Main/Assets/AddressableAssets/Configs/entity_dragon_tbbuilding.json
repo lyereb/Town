@@ -83,10 +83,30 @@
     "id": 4001,
     "displayName": "餐厅",
     "desc": "自定义摆放",
-    "gridX": 2,
-    "gridY": 2,
+    "gridX": 3,
+    "gridY": 5,
     "isRigidBody": true,
-    "prefabName": "Building_3002",
+    "prefabName": "Building_4001",
+    "costs": []
+  },
+  {
+    "id": 4002,
+    "displayName": "鱼塘",
+    "desc": "自定义摆放",
+    "gridX": 3,
+    "gridY": 5,
+    "isRigidBody": true,
+    "prefabName": "Building_4002",
+    "costs": []
+  },
+  {
+    "id": 4003,
+    "displayName": "公园",
+    "desc": "自定义摆放",
+    "gridX": 5,
+    "gridY": 5,
+    "isRigidBody": true,
+    "prefabName": "Building_4003",
     "costs": []
   },
   {

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5390150316492469216}
   - component: {fileID: 4966917199253373358}
-  - component: {fileID: 63020122336303478}
+  - component: {fileID: 8841203376519022146}
   m_Layer: 0
   m_Name: Building_1002
   m_TagString: Untagged
@@ -42,27 +42,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3066768717773289412}
   m_CullTransparentMesh: 1
---- !u!114 &63020122336303478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066768717773289412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a2b1d8f4e6a9b3c5d7e8f0a1b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _renderer: {fileID: 4282273023378854250}
-  _extraRenderers: []
-  _sortTransform: {fileID: 5390150316492469216}
-  _sortYOffset: 0
-  _captureBaseOrderOnAwake: 1
-  _baseSortingOrder: 0
-  _precision: 100
-  _invertY: 0
-  _static: 1
 --- !u!1 &3357434564206757406
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,3 +126,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8841203376519022146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3066768717773289412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a2b1d8f4e6a9b3c5d7e8f0a1b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _renderer: {fileID: 4282273023378854250}
+  _extraRenderers: []
+  _sortTransform: {fileID: 5390150316492469216}
+  _sortYOffset: 0
+  _captureBaseOrderOnAwake: 1
+  _baseSortingOrder: 0
+  _precision: 100
+  _invertY: 0
+  _static: 1
