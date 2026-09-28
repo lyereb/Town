@@ -48,6 +48,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - Prefab
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83532b851ff6fa049b53918f95f0449a
+    m_Address: Building_3001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a5077d36223da4e448897eb93994c8e7
     m_Address: Foundation_1001
     m_ReadOnly: 0

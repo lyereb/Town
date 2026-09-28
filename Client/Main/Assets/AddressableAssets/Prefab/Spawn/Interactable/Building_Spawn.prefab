@@ -99,7 +99,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Building_1001
+  m_text: Building_3001
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f1079796ed0061e47b40f8b64b63accb, type: 2}
   m_sharedMaterial: {fileID: 9187177803099993455, guid: f1079796ed0061e47b40f8b64b63accb, type: 2}
@@ -180,7 +180,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4427569818971122904}
-  - component: {fileID: 2459085380381825432}
+  - component: {fileID: 8643639763503795242}
   m_Layer: 0
   m_Name: Building_Spawn
   m_TagString: Untagged
@@ -204,7 +204,7 @@ Transform:
   - {fileID: 3297815478340516949}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2459085380381825432
+--- !u!114 &8643639763503795242
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -213,9 +213,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6715654227803708108}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3faa0eac56a2b1745a645c256dd32313, type: 3}
+  m_Script: {fileID: 11500000, guid: 3e3af1800898b0b4292c10261efe1824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _entityType: 1
+  _characterType: 0
   _interactableType: 1
-  _configId: 1001
+  _configId: 3001
   _sortOrder: 0
+  _nameLabel: {fileID: 2322395295407651249}

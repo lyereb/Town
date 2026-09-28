@@ -73,14 +73,14 @@
     "id": 3001,
     "displayName": "灯塔",
     "desc": "标志性建筑",
-    "gridX": 4,
-    "gridY": 4,
+    "gridX": 5,
+    "gridY": 5,
     "isRigidBody": true,
     "prefabName": "Building_3001",
     "costs": []
   },
   {
-    "id": 3002,
+    "id": 4001,
     "displayName": "餐厅",
     "desc": "自定义摆放",
     "gridX": 2,
