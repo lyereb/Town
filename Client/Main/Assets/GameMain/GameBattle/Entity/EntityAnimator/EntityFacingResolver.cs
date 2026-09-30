@@ -14,7 +14,7 @@ public readonly struct EntityFacingResult
 
 public static class EntityFacingResolver
 {
-    // 上/下各 60°，左/右各 120°，以右(0°)为默认朝向
+    // 上/下各 60°，左/右各 120°。侧向素材朝左，左不翻转，右翻转。
     private const float UpCenterAngle = 90f;
     private const float DownCenterAngle = 270f;
     private const float LeftCenterAngle = 180f;
@@ -37,10 +37,10 @@ public static class EntityFacingResolver
 
         if (IsInSector(angle, LeftCenterAngle, SideHalfAngle))
         {
-            return new EntityFacingResult(EntityFacingView.Side, true);
+            return new EntityFacingResult(EntityFacingView.Side, false);
         }
 
-        return new EntityFacingResult(EntityFacingView.Side, false);
+        return new EntityFacingResult(EntityFacingView.Side, true);
     }
 
     private static float NormalizeAngle(float angle)

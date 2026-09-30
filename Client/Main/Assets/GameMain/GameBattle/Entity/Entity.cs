@@ -246,7 +246,7 @@ public partial class Entity : FSMHostBase<EntityStateCode>
     }
 
     /// <summary>
-    /// 根据移动方向更新朝向：上/下/左右三套素材，右为默认，左翻转；360° 划分为上60°、下60°、左右各120°。
+    /// 根据移动方向更新朝向：上/下/左右三套素材，侧向素材朝左，左不翻转、右翻转；360° 划分为上60°、下60°、左右各120°。
     /// </summary>
     public void UpdateVisualFacing(Vector2 direction)
     {

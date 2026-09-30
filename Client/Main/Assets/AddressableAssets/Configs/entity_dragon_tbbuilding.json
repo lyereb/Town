@@ -55,7 +55,7 @@
     "desc": "资源产出",
     "gridX": 2,
     "gridY": 2,
-    "isRigidBody": true,
+    "isRigidBody": false,
     "prefabName": "Building_2001",
     "costs": []
   },
@@ -65,7 +65,7 @@
     "desc": "资源产出",
     "gridX": 2,
     "gridY": 2,
-    "isRigidBody": true,
+    "isRigidBody": false,
     "prefabName": "Building_2002",
     "costs": []
   },
@@ -83,8 +83,8 @@
     "id": 4001,
     "displayName": "餐厅",
     "desc": "自定义摆放",
-    "gridX": 3,
-    "gridY": 5,
+    "gridX": 5,
+    "gridY": 8,
     "isRigidBody": true,
     "prefabName": "Building_4001",
     "costs": []
@@ -93,8 +93,8 @@
     "id": 4002,
     "displayName": "鱼塘",
     "desc": "自定义摆放",
-    "gridX": 3,
-    "gridY": 5,
+    "gridX": 5,
+    "gridY": 8,
     "isRigidBody": true,
     "prefabName": "Building_4002",
     "costs": []
@@ -111,7 +111,7 @@
   },
   {
     "id": 9001,
-    "displayName": "围栏-岛主",
+    "displayName": "居民区域-岛主",
     "desc": "",
     "gridX": 7,
     "gridY": 7,
@@ -121,10 +121,10 @@
   },
   {
     "id": 9002,
-    "displayName": "围栏-岛民",
+    "displayName": "居民区域-岛民",
     "desc": "",
-    "gridX": 6,
-    "gridY": 6,
+    "gridX": 5,
+    "gridY": 5,
     "isRigidBody": false,
     "prefabName": "Building_9002",
     "costs": []
