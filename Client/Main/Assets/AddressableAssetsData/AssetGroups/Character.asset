@@ -17,8 +17,23 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 487818cfb5765824b9a1b4f74a971e1a
   m_SerializeEntries:
+  - m_GUID: 8617257efe5994f41b11738338ed0204
+    m_Address: Player_005
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f2885a50787a2b408e5da23bbffafa4
     m_Address: Player_002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9064fe3d4a29e140adf16f253e87fce
+    m_Address: Player_003
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf15aa3360097a6448028baa300f6256
+    m_Address: Player_007
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
