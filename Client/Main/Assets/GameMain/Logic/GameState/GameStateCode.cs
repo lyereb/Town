@@ -9,8 +9,6 @@
         Init = 0,
         //更新
         Update,
-        //预加载
-        PreLoad,
         //登录状态
         Login,
         //主界面状态
