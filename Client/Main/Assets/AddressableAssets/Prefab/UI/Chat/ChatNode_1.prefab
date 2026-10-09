@@ -103,10 +103,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _iconImage: {fileID: 2994025210172463604}
   _chatBubble: {fileID: 1297281380335503312}
-  _playerRoleIcon: {fileID: 21300000, guid: f88ba47f1c1659e4d925b59bb940860a, type: 3}
-  _enemyRoleIcon: {fileID: 21300000, guid: 12788cdfcc8175347a1ee8bc6abe99c0, type: 3}
-  _ghostRoleIcon: {fileID: 21300000, guid: ce0fcc9c0635698448466f7544c45783, type: 3}
   _userNameColor: {r: 0.29, g: 0.56, b: 0.89, a: 1}
+  _showLocalSenderName: 0
+  _localUserNameColor: {r: 0.2, g: 0.75, b: 0.35, a: 1}
 --- !u!1 &3009045190832687327
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,7 +401,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ce0fcc9c0635698448466f7544c45783, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fc73ba56d1110b04f9464102b4aeecc8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

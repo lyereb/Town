@@ -86,30 +86,6 @@ public class UIFight : UIBase<UIFightData>
         UnregisterChatEvents();
     }
 
-    /// <summary>返回登录（绑定按钮 OnClick，方法名保持 OnBackToLobby）。</summary>
-    public void OnBackToLobby()
-    {
-        if (GameCenter.StateManager == null)
-        {
-            Debug.LogWarning("[UIFight] OnBackToLobby ignored, StateManager is null.");
-            return;
-        }
-
-        GameCenter.StateManager.ChangeState(GameStateCode.Login);
-    }
-
-    /// <summary>切换到全地图镜头（绑定按钮 OnClick）。</summary>
-    public void OnSwitchCameraFullMap()
-    {
-        SetCameraZoomMode(CameraZoomMode.FullMap);
-    }
-
-    /// <summary>切换到 2 倍缩放镜头（绑定按钮 OnClick）。</summary>
-    public void OnSwitchCameraZoom2x()
-    {
-        SetCameraZoomMode(CameraZoomMode.Zoom2x);
-    }
-
     /// <summary>
     /// 显示聊天模块（绑定外部「显示聊天」按钮 OnClick）。
     /// </summary>
@@ -169,18 +145,6 @@ public class UIFight : UIBase<UIFightData>
     public void OnCloseEmoji()
     {
         HideEmojiPanel(animated: true);
-    }
-
-    private static void SetCameraZoomMode(CameraZoomMode mode)
-    {
-        CameraManager cameraManager = GameCenter.MapSceneManager?.CameraManager;
-        if (cameraManager == null)
-        {
-            Debug.LogWarning($"[UIFight] SetCameraZoomMode ignored, CameraManager is null. mode={mode}");
-            return;
-        }
-
-        cameraManager.SetZoomMode(mode);
     }
 
     private void EnsureEmojiSetup()
