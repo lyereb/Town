@@ -25,6 +25,8 @@ public class Interactable : Entity
         
     }
 
+    public InteractableType InteractableType => GetInteractableType();
+
     protected override EntityType GetEntityType()
     {
         return EntityType.Interactable;
