@@ -14,6 +14,7 @@ namespace cfg
 {
 public partial class Tables
 {
+    public dragon.Tbemoji Tbemoji {get; }
     public dragon.Tbitem Tbitem {get; }
     public dragon.Tblocalization Tblocalization {get; }
     public dragon.Tbmap Tbmap {get; }
@@ -25,6 +26,7 @@ public partial class Tables
 
     public Tables(System.Func<string, JSONNode> loader)
     {
+        Tbemoji = new dragon.Tbemoji(loader("dragon_tbemoji"));
         Tbitem = new dragon.Tbitem(loader("dragon_tbitem"));
         Tblocalization = new dragon.Tblocalization(loader("dragon_tblocalization"));
         Tbmap = new dragon.Tbmap(loader("dragon_tbmap"));
@@ -38,6 +40,7 @@ public partial class Tables
     
     private void ResolveRef()
     {
+        Tbemoji.ResolveRef(this);
         Tbitem.ResolveRef(this);
         Tblocalization.ResolveRef(this);
         Tbmap.ResolveRef(this);

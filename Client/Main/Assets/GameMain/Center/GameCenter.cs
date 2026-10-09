@@ -30,6 +30,7 @@ namespace Dragon.Library
         public static DanmakuManager DanmakuManager = null;
         public static UIQueueManager UIQueueManager = null;
         public static JSBManager JSBManager = null;
+        public static UserSessionManager UserSessionManager = null;
         public static GMPanelManager GMPanelManager = null;
         public static HttpService GameHttpService = null;
         #endregion
@@ -40,6 +41,7 @@ namespace Dragon.Library
         public static AudioManager AudioManager = null;
         public static MapSceneManager MapSceneManager = null;
         public static TutorialManager TutorialManager = null;
+        public static ChatRoomManager ChatRoomManager = null;
         #endregion
 
         #region //初始化以及卸载处理
@@ -138,6 +140,9 @@ namespace Dragon.Library
             ToastManager = ToastManager.Instance;
             DanmakuManager = DanmakuManager.Instance;
             UIQueueManager = UIQueueManager.Instance;
+            UserSessionManager = UserSessionManager.Instance;
+            UserSessionManager.Init();
+            JSBManager.Instance.Init();
             JSBManager.Instance.RegisterGlobalHandlers();
             JSBManager = JSBManager.Instance;
             GMPanelManager = GMPanelManager.Instance;
@@ -182,6 +187,7 @@ namespace Dragon.Library
             EventManager.ClearAllEvent();
             InputManager.Shutdown();
             ResourceManager.ClearAll();
+            UserSessionManager?.Clear();
             JSBManager.ClearHandlers();
             GameHttpService?.ClearApiToken();
             GMPanelManager?.Shutdown();
@@ -197,6 +203,7 @@ namespace Dragon.Library
             AudioManager = AudioManager.Instance;
             MapSceneManager = MapSceneManager.Instance;
             TutorialManager = TutorialManager.Instance;
+            ChatRoomManager = ChatRoomManager.Instance;
             Debug.Log("NeLogicSystem Finished!!");
         }
 
@@ -208,6 +215,7 @@ namespace Dragon.Library
             LocalSettingManager.Init();
             MapSceneManager.Init();
             TutorialManager.Init();
+            ChatRoomManager.Init();
             Debug.Log("GameCenter End LogicInitialize!");
         }
 
@@ -270,6 +278,7 @@ namespace Dragon.Library
 
         private static void LogicUninitialize()
         {
+            ChatRoomManager.Clear();
             AudioManager.Shutdown();
             LocalSettingManager.Clear();
             MapSceneManager.Clear();

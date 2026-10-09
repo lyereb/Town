@@ -14556,6 +14556,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5096500693985313303, guid: ec40050df04f52740b9e7eb4fca396f9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6715654227803708108, guid: ec40050df04f52740b9e7eb4fca396f9, type: 3}
       propertyPath: m_Name
       value: Building_Spawn

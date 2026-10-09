@@ -22,7 +22,6 @@ namespace Dragon.Library
             var go = new GameObject(RootName);
             _instance = go.AddComponent<JSBridgeRootScript>();
             DontDestroyOnLoad(go);
-            _manager.Init();
         }
 
         private void OnDestroy()

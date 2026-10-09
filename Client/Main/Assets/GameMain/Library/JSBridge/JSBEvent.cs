@@ -6,5 +6,13 @@ namespace Dragon.Library
     /// </summary>
     public static class JSBEvent
     {
+        /// <summary>玩家坐标同步（上传 / 下发）。</summary>
+        public const string PlayerCoord = "player_coord";
+        
+        /// <summary>聊天室消息（上传 / 广播）。</summary>
+        public const string ChatMessage = "game_chat_message";
+
+        /// <summary>聊天室表情（上传 / 广播）。</summary>
+        public const string ChatEmoji = "game_chat_emoji";
     }
 }
