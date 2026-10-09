@@ -219,20 +219,6 @@ namespace Dragon.Library
             Debug.Log("GameCenter End LogicInitialize!");
         }
 
-        /// <summary>
-        /// 强制进入 Main 状态。
-        /// </summary>
-        public static void ForceEnterMainState()
-        {
-            if (!IsInitialized || StateManager == null)
-            {
-                Debug.LogWarning("[GameCenter] ForceEnterMainState ignored, game is not initialized.");
-                return;
-            }
-
-            StateManager.ChangeState(GameStateCode.Main);
-        }
-
         public static void OnBackgroundEnter()
         {
             if (!_isInitialized)

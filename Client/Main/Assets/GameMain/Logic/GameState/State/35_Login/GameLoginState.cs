@@ -1,7 +1,10 @@
-﻿namespace Dragon.Logic
+﻿using Dragon.GameInput;
+using Dragon.GameUI;
+
+namespace Dragon.Logic
 {
     /// <summary>
-    /// 登录状态
+    /// 登录状态。本游戏没有大厅，初始化完成后进入这里。
     /// </summary>
     public class GameLoginState : GameStateBase
     {
@@ -22,6 +25,8 @@
 
         protected override void OnEnter(object data)
         {
+            InputManager.Instance.SetInputContext(InputManager.InputContextState.Menu);
+            _ = GameUIManager.Instance.OpenMainUI<UILogin, UILoginData>("main_login", new UILoginData());
         }
 
         protected override void OnExit()

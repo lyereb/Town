@@ -16,7 +16,7 @@ namespace Dragon.Logic
 
         protected override void OnEnter(object data)
         {
-            GameCenter.ForceEnterMainState();
+            ChangeToState(GameStateCode.Login);
         }
 
         protected override void OnExit()

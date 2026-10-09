@@ -86,7 +86,7 @@ public class UIFight : UIBase<UIFightData>
         UnregisterChatEvents();
     }
 
-    /// <summary>返回大厅（绑定按钮 OnClick）。</summary>
+    /// <summary>返回登录（绑定按钮 OnClick，方法名保持 OnBackToLobby）。</summary>
     public void OnBackToLobby()
     {
         if (GameCenter.StateManager == null)
@@ -95,7 +95,7 @@ public class UIFight : UIBase<UIFightData>
             return;
         }
 
-        GameCenter.StateManager.ChangeState(GameStateCode.Main);
+        GameCenter.StateManager.ChangeState(GameStateCode.Login);
     }
 
     /// <summary>切换到全地图镜头（绑定按钮 OnClick）。</summary>
