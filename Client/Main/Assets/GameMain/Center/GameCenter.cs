@@ -177,7 +177,9 @@ namespace Dragon.Library
             LogicInitialize();
             _isInitialized = true;
             ResetGameSpeedRate();
-            StateManager.ChangeState(GameStateCode.Init);
+
+            //进入登录状态
+            StateManager.ChangeState(GameStateCode.Login);
             Debug.Log("GameCenter End CoreInitialize!");
         }
 
