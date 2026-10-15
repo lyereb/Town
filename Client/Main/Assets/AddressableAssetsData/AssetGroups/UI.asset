@@ -29,6 +29,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a736c21f5da5ea4e9af20f2eb4d6558
+    m_Address: popup_menu
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5454f809cc57bc0458af27cb0199bb1d
     m_Address: main_loading
     m_ReadOnly: 0
@@ -45,12 +50,6 @@ MonoBehaviour:
     m_Address: main_login
     m_ReadOnly: 0
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a769a8fefd73c2d45a466c978ed903bc
-    m_Address: popup_big_timer
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - UI
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: de42ce5b85dce3d42b4db885964267eb
     m_Address: main_fight

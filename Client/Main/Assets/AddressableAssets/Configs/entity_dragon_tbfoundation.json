@@ -6,6 +6,10 @@
     "gridX": 2,
     "gridY": 2,
     "isRigidBody": false,
-    "prefabName": "Foundation_1001"
+    "prefabName": "Foundation_1001",
+    "buildingList": [
+      2001,
+      2002
+    ]
   }
 ]

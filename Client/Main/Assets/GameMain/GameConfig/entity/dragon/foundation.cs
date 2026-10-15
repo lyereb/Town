@@ -24,6 +24,7 @@ public sealed partial class foundation : Luban.BeanBase
         { if(!_buf["gridY"].IsNumber) { throw new SerializationException(); }  GridY = _buf["gridY"]; }
         { if(!_buf["isRigidBody"].IsBoolean) { throw new SerializationException(); }  IsRigidBody = _buf["isRigidBody"]; }
         { if(!_buf["prefabName"].IsString) { throw new SerializationException(); }  PrefabName = _buf["prefabName"]; }
+        { var __json0 = _buf["buildingList"]; if(!__json0.IsArray) { throw new SerializationException(); } BuildingList = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  BuildingList.Add(__v0); }   }
     }
 
     public static foundation Deserializefoundation(JSONNode _buf)
@@ -59,6 +60,10 @@ public sealed partial class foundation : Luban.BeanBase
     /// 资源名称
     /// </summary>
     public readonly string PrefabName;
+    /// <summary>
+    /// 可以建造的建筑id
+    /// </summary>
+    public readonly System.Collections.Generic.List<int> BuildingList;
    
     public const int __ID__ = -902144477;
     public override int GetTypeId() => __ID__;
@@ -77,6 +82,7 @@ public sealed partial class foundation : Luban.BeanBase
         + "gridY:" + GridY + ","
         + "isRigidBody:" + IsRigidBody + ","
         + "prefabName:" + PrefabName + ","
+        + "buildingList:" + Luban.StringUtil.CollectionToString(BuildingList) + ","
         + "}";
     }
 }

@@ -9597,7 +9597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68233c7733cf62e4e9ad450ed378577a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _gridColor: {r: 0.2, g: 0.85, b: 1, a: 0.39215687}
+  _gridColor: {r: 0.2, g: 0.85, b: 1, a: 0.078431375}
   _axisColor: {r: 1, g: 0.75, b: 0.2, a: 0.5882353}
   _mapBoundsColor: {r: 1, g: 0.45, b: 0.2, a: 0.78431374}
   _axisLength: 20
