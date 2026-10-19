@@ -21,6 +21,8 @@ public sealed partial class map : Luban.BeanBase
         { if(!_buf["sceneName"].IsString) { throw new SerializationException(); }  SceneName = _buf["sceneName"]; }
         { if(!_buf["mapBoundX"].IsObject) { throw new SerializationException(); }  MapBoundX = global::cfg.vector2.Deserializevector2(_buf["mapBoundX"]);  }
         { if(!_buf["mapBoundY"].IsObject) { throw new SerializationException(); }  MapBoundY = global::cfg.vector2.Deserializevector2(_buf["mapBoundY"]);  }
+        { if(!_buf["displayName"].IsString) { throw new SerializationException(); }  DisplayName = _buf["displayName"]; }
+        { if(!_buf["spriteName"].IsString) { throw new SerializationException(); }  SpriteName = _buf["spriteName"]; }
     }
 
     public static map Deserializemap(JSONNode _buf)
@@ -44,6 +46,14 @@ public sealed partial class map : Luban.BeanBase
     /// 地图上下边界
     /// </summary>
     public readonly vector2 MapBoundY;
+    /// <summary>
+    /// 地图名称
+    /// </summary>
+    public readonly string DisplayName;
+    /// <summary>
+    /// 缩略图资源名称
+    /// </summary>
+    public readonly string SpriteName;
    
     public const int __ID__ = -609481983;
     public override int GetTypeId() => __ID__;
@@ -59,6 +69,8 @@ public sealed partial class map : Luban.BeanBase
         + "sceneName:" + SceneName + ","
         + "mapBoundX:" + MapBoundX + ","
         + "mapBoundY:" + MapBoundY + ","
+        + "displayName:" + DisplayName + ","
+        + "spriteName:" + SpriteName + ","
         + "}";
     }
 }

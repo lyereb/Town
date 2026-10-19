@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3091997865087226283}
   - component: {fileID: 5694595652986795766}
-  - component: {fileID: 9081967038352990041}
   m_Layer: 5
   m_Name: popup_menu
   m_TagString: Untagged
@@ -47,20 +46,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1057068760942338591}
   m_CullTransparentMesh: 1
---- !u!114 &9081967038352990041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1057068760942338591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9ae601557389b34aa55f5ec118046f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  terminalText: {fileID: 0}
-  terminalInput: {fileID: 0}
 --- !u!1 &1371812490368419019
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +134,7 @@ GameObject:
   - component: {fileID: 4603888531502915750}
   - component: {fileID: 7407865406169379630}
   - component: {fileID: 8102401274642287997}
+  - component: {fileID: 7747793394012111869}
   m_Layer: 5
   m_Name: Frame
   m_TagString: Untagged
@@ -227,6 +213,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &7747793394012111869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2411193729796250199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 802bcff7b6498704f824db9d313af675, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _effectType: 1
+  _duration: 0.25
+  _playOnEnable: 1
+  _exitEffectType: 0
+  _exitDuration: 0.1
+  _useUnscaledTime: 1
+  _useDefaultSfx: 0
+  _enableSfxAddress: 
+  _disableSfxAddress: 
+  _sfxVolume: 1
 --- !u!1 &4592040327687886956
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,7 +16,72 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 6556d13c0af802c4eae490ae0a37260a
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 030ebae1d22af994bbc3baa5b6fa0ccc
+    m_Address: Sprite_Building_1001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 04c8f848235ab2c42bc797b4ff04d5ff
+    m_Address: Sprite_Building_2001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c2f8986adf5cdb459607fdf408be79e
+    m_Address: Sprite_Building_4002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1577f40ec702bf340bc3931d9b4d3d72
+    m_Address: Sprite_Building_1005
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 414f504e289575a4a9a05272aa7ad711
+    m_Address: Sprite_Building_1003
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4be585f27293ffa499fab32eeb51bd61
+    m_Address: Sprite_Building_1004
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 567d8be92655c0f469a599b15437e77b
+    m_Address: sprite_map_001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 634bab5c363697347992f42754fea82a
+    m_Address: Sprite_Building_3001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9778ad723e46af84397de54fd09af6a1
+    m_Address: Sprite_Building_4001
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bbf6f1a363d3afc429a1b4321d40b04e
+    m_Address: Sprite_Building_1002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc51f222c6376514bb2308babca8e8a4
+    m_Address: sprite_map_002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4a3b232679fff24cba6e202fa7f419a
+    m_Address: Sprite_Building_2002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd39f600860fadb4eba30c6e3b197d1b
+    m_Address: Sprite_Building_4003
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 2b5d540c8d897c64cba2737b3f17c535, type: 2}
   m_SchemaSet:

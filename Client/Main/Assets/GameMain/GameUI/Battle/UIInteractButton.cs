@@ -120,12 +120,26 @@ public class UIInteractButton : MonoBehaviour
 
     private void OnBuild()
     {
-        Debug.Log("[UIInteractButton] Build");
+        UIInteractButtonPrompt prompt = GetComponentInParent<UIInteractButtonPrompt>();
+        if (prompt == null)
+        {
+            Debug.LogWarning("[UIInteractButton] UIInteractButtonPrompt is missing.");
+            return;
+        }
+
+        prompt.OpenBuildingList();
     }
 
     private void OnOpenDetail()
     {
-        Debug.Log("[UIInteractButton] OpenDetail");
+        UIInteractButtonPrompt prompt = GetComponentInParent<UIInteractButtonPrompt>();
+        if (prompt == null)
+        {
+            Debug.LogWarning("[UIInteractButton] UIInteractButtonPrompt is missing.");
+            return;
+        }
+
+        prompt.OpenBuildingDetail();
     }
 
     private void OnHarvest()

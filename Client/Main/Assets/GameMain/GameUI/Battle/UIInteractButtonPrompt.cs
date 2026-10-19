@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Dragon.Config;
+using Dragon.Library;
 using Dragon.Logic;
 using UnityEngine;
 
@@ -85,14 +87,86 @@ public class UIInteractButtonPrompt : MonoBehaviour
 
     /// <summary>
     /// 决定当前靠近的交互物要显示哪些按钮。
-    /// 测试阶段随机取 3 个。正式规则写在这里，按玩家信息和 <see cref="Interactable.InteractableType"/> 填充 <paramref name="results"/>。
+    /// 按玩家信息和 <see cref="Interactable.InteractableType"/> 填充 <paramref name="results"/>。
+    /// 尚未写规则的类型仍走测试随机按钮。
     /// </summary>
     protected virtual void CollectButtonTypes(
         Character player,
         Interactable interactable,
         List<InteractButtonType> results)
     {
+        if (interactable.InteractableType == InteractableType.Foundation)
+        {
+            results.Add(InteractButtonType.Build);
+            return;
+        }
+
+        if (interactable.InteractableType == InteractableType.Building)
+        {
+            if (CanInteractWithBuilding(interactable))
+            {
+                results.Add(InteractButtonType.OpenDetail);
+            }
+
+            return;
+        }
+
         CollectTestButtonTypes(results);
+    }
+
+    public void OpenBuildingList()
+    {
+        var buildingIds = new List<int>();
+        if (_currentInteractable is Foundation foundation)
+        {
+            CollectFoundationBuildingIds(foundation, buildingIds);
+        }
+
+        GameCenter.PopupManager.OpenPopup(
+            PopupBuildingList.PopupAddress,
+            new PopupBuildingListData { buildingIds = buildingIds });
+    }
+
+    private static void CollectFoundationBuildingIds(Foundation foundation, List<int> results)
+    {
+        if (foundation.Data?.Config == null)
+        {
+            Debug.LogWarning("[UIInteractButtonPrompt] Foundation config is missing.");
+            return;
+        }
+
+        int foundationId = foundation.Data.Config.Id;
+        cfg.entity.dragon.foundation config = ConfigManager.Instance.Tables.Tbfoundation.GetOrDefault(foundationId);
+        if (config?.BuildingList == null)
+        {
+            Debug.LogWarning($"[UIInteractButtonPrompt] Foundation building list is missing. id={foundationId}");
+            return;
+        }
+
+        for (int i = 0; i < config.BuildingList.Count; i++)
+        {
+            results.Add(config.BuildingList[i]);
+        }
+    }
+
+    private static bool CanInteractWithBuilding(Interactable interactable)
+    {
+        return interactable is Building building
+            && building.Data?.Config != null
+            && building.Data.Config.CanInteract;
+    }
+
+    public void OpenBuildingDetail()
+    {
+        if (_currentInteractable is not Building building || building.Data?.Config == null)
+        {
+            Debug.LogWarning("[UIInteractButtonPrompt] Building config is missing.");
+            return;
+        }
+
+        GameCenter.PopupManager.OpenPopup(
+            PopupBuildingDetail.PopupAddress,
+            new PopupBuildingDetailData { buildingId = building.Data.Config.Id });
     }
 
     private void CollectTestButtonTypes(List<InteractButtonType> results)
@@ -136,6 +210,11 @@ public class UIInteractButtonPrompt : MonoBehaviour
         for (int i = 0; i < entities.Count; i++)
         {
             if (entities[i] is not Interactable interactable || interactable.IsDead || interactable.Data == null)
+            {
+                continue;
+            }
+
+            if (interactable.InteractableType == InteractableType.Building && !CanInteractWithBuilding(interactable))
             {
                 continue;
             }

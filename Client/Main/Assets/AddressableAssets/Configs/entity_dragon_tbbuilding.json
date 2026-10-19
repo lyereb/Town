@@ -7,7 +7,9 @@
     "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1001",
-    "costs": []
+    "spriteName": "Sprite_Building_1001",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 1002,
@@ -17,7 +19,9 @@
     "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1002",
-    "costs": []
+    "spriteName": "Sprite_Building_1002",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 1003,
@@ -27,7 +31,9 @@
     "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1003",
-    "costs": []
+    "spriteName": "Sprite_Building_1003",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 1004,
@@ -37,7 +43,9 @@
     "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1004",
-    "costs": []
+    "spriteName": "Sprite_Building_1004",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 1005,
@@ -47,7 +55,9 @@
     "gridY": 3,
     "isRigidBody": true,
     "prefabName": "Building_1005",
-    "costs": []
+    "spriteName": "Sprite_Building_1005",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 2001,
@@ -57,7 +67,9 @@
     "gridY": 2,
     "isRigidBody": false,
     "prefabName": "Building_2001",
-    "costs": []
+    "spriteName": "Sprite_Building_2001",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 2002,
@@ -67,7 +79,9 @@
     "gridY": 2,
     "isRigidBody": false,
     "prefabName": "Building_2002",
-    "costs": []
+    "spriteName": "Sprite_Building_2002",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 3001,
@@ -77,7 +91,9 @@
     "gridY": 5,
     "isRigidBody": true,
     "prefabName": "Building_3001",
-    "costs": []
+    "spriteName": "Sprite_Building_3001",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 4001,
@@ -87,7 +103,9 @@
     "gridY": 8,
     "isRigidBody": true,
     "prefabName": "Building_4001",
-    "costs": []
+    "spriteName": "Sprite_Building_4001",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 4002,
@@ -97,7 +115,9 @@
     "gridY": 8,
     "isRigidBody": true,
     "prefabName": "Building_4002",
-    "costs": []
+    "spriteName": "Sprite_Building_4002",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 4003,
@@ -107,7 +127,9 @@
     "gridY": 5,
     "isRigidBody": true,
     "prefabName": "Building_4003",
-    "costs": []
+    "spriteName": "Sprite_Building_4003",
+    "costs": [],
+    "canInteract": true
   },
   {
     "id": 9001,
@@ -117,7 +139,9 @@
     "gridY": 7,
     "isRigidBody": false,
     "prefabName": "Building_9001",
-    "costs": []
+    "spriteName": "",
+    "costs": [],
+    "canInteract": false
   },
   {
     "id": 9002,
@@ -127,6 +151,8 @@
     "gridY": 5,
     "isRigidBody": false,
     "prefabName": "Building_9002",
-    "costs": []
+    "spriteName": "",
+    "costs": [],
+    "canInteract": false
   }
 ]

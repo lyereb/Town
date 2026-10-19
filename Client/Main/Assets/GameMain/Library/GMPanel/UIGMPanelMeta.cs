@@ -33,5 +33,12 @@ namespace Dragon.Library
 
             Debug.Log("[Debug] PlayerPrefs cleared.");
         }
+
+        /// <summary>调试：打开选择地图弹窗。</summary>
+        public void OnOpenSelectMap()
+        {
+            GameCenter.PopupManager.OpenPopup(PopupSelectMap.PopupAddress, new PopupSelectMapData());
+            GameCenter.GMPanelManager.CloseGMPanel();
+        }
     }
 }

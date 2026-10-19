@@ -9,7 +9,9 @@
     "mapBoundY": {
       "x": -40,
       "y": 40
-    }
+    },
+    "displayName": "哇咔岛",
+    "spriteName": "sprite_map_001"
   },
   {
     "id": 2,
@@ -21,6 +23,8 @@
     "mapBoundY": {
       "x": -40,
       "y": 40
-    }
+    },
+    "displayName": "爱心岛",
+    "spriteName": "sprite_map_002"
   }
 ]

@@ -63,6 +63,24 @@ MonoBehaviour:
     m_SerializedLabels:
     - UI
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0fc8677fadfa5524f88a66d3ec94208a
+    m_Address: popup_buildling_list
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eea9eaa1ea7fee148b17e450bb0d9eca
+    m_Address: popup_buildling_detail
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5aef9e943fbe6a4ea4b847bb7c94e77
+    m_Address: popup_select_map
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UI
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 2b5d540c8d897c64cba2737b3f17c535, type: 2}
   m_SchemaSet:
