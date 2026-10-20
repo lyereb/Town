@@ -10,4 +10,6 @@ public enum EntityStateCode
     Jump,  // 跳跃
     Attack, // 攻击
     Death, // 死亡
+    BuildingNormal, // 建筑普通
+    BuildingConstructing, // 建筑建造中
 }

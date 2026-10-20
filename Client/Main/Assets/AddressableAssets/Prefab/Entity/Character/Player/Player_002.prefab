@@ -120,7 +120,7 @@ Transform:
   - {fileID: 3210078227530023213}
   - {fileID: 4791765023422296454}
   - {fileID: 7904256794559442470}
-  - {fileID: 2039659729196835408}
+  - {fileID: 3720335959493722841}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!222 &4966917199253373358
@@ -567,7 +567,7 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6243543321685494010, guid: e6ddac7726c4b69419cad43ec2db6a1b, type: 3}
   m_PrefabInstance: {fileID: 1502585395926907260}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1689342574687613041
+--- !u!1001 &4079938489699586296
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -601,11 +601,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_LocalPosition.x
@@ -641,7 +641,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 2.3
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -655,29 +655,49 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2120834446962535346, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-      propertyPath: m_SortingLayer
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 2486537357595265099, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_Name
-      value: Emoji
+      value: ChatBubble
       objectReference: {fileID: 0}
-    - target: {fileID: 2486537357595265099, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 6927016808171075469, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4079245445354183008, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-      propertyPath: m_SortingLayer
-      value: 4
+    - target: {fileID: 6927016808171075469, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927016808171075469, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6927016808171075469, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7968246479048220856, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7968246479048220856, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7968246479048220856, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7968246479048220856, guid: 5736ae97340c19545b81b08597a54234, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5736ae97340c19545b81b08597a54234, type: 3}
---- !u!224 &2039659729196835408 stripped
+--- !u!224 &3720335959493722841 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-  m_PrefabInstance: {fileID: 1689342574687613041}
+  m_PrefabInstance: {fileID: 4079938489699586296}
   m_PrefabAsset: {fileID: 0}

@@ -213,6 +213,32 @@ public class HomeAreaHandler : MonoBehaviour
         // TODO: 按 Level 或用户数据替换 HomeAreaSpawnPoint 对应的 Entity。
     }
 
+    public bool ContainsEntity(Entity entity)
+    {
+        return entity != null && _entities.Contains(entity);
+    }
+
+    public void ReplaceEntity(Entity previous, Entity next)
+    {
+        int index = previous != null ? _entities.IndexOf(previous) : -1;
+        if (index >= 0)
+        {
+            if (next == null)
+            {
+                _entities.RemoveAt(index);
+                return;
+            }
+
+            _entities[index] = next;
+            return;
+        }
+
+        if (next != null)
+        {
+            _entities.Add(next);
+        }
+    }
+
     public void Clear()
     {
         _entities.Clear();

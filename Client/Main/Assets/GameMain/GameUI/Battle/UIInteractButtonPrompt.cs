@@ -117,14 +117,19 @@ public class UIInteractButtonPrompt : MonoBehaviour
     public void OpenBuildingList()
     {
         var buildingIds = new List<int>();
-        if (_currentInteractable is Foundation foundation)
+        Foundation foundation = _currentInteractable as Foundation;
+        if (foundation != null)
         {
             CollectFoundationBuildingIds(foundation, buildingIds);
         }
 
         GameCenter.PopupManager.OpenPopup(
             PopupBuildingList.PopupAddress,
-            new PopupBuildingListData { buildingIds = buildingIds });
+            new PopupBuildingListData
+            {
+                buildingIds = buildingIds,
+                foundation = foundation,
+            });
     }
 
     private static void CollectFoundationBuildingIds(Foundation foundation, List<int> results)

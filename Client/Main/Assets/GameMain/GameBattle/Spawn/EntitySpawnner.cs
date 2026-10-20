@@ -153,6 +153,35 @@ public class EntitySpawnner
         return entity;
     }
 
+    public static async UniTask<Building> SpawnBuildingAsync(
+        int configId,
+        Vector3 logicPosition,
+        bool isConstructing,
+        float constructRemainingTime,
+        bool resolveRemainingFromServer = false)
+    {
+        Building building = new Building();
+        BuildingInitContext context = new BuildingInitContext();
+        context.SpawnLogicPosition = logicPosition;
+        context.EntityConfigId = configId;
+        context.IsConstructing = isConstructing;
+        context.ConstructRemainingTime = constructRemainingTime;
+        context.ResolveRemainingFromServer = resolveRemainingFromServer;
+        if (!await building.Initialize(context))
+        {
+            building.Uninitialize();
+            if (building.Skin != null)
+            {
+                UnityEngine.Object.Destroy(building.Skin);
+            }
+
+            Debug.LogError($"EntitySpawnner.SpawnBuildingAsync fail, configId={configId}");
+            return null;
+        }
+
+        return building;
+    }
+
     private static Entity CreateInteractableByType(InteractableType interactableType)
     {
         switch (interactableType)

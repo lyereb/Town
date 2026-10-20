@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class PopupBuildingListData : PopupBaseData
 {
     public List<int> buildingIds = new List<int>();
+    public Foundation foundation;
 }
 
 /// <summary>
@@ -18,29 +20,32 @@ public class PopupBuildingList : PopupBase<PopupBuildingListData>
 
     private readonly List<PopupBuildingListSlot> _slots = new List<PopupBuildingListSlot>();
     private PopupBuildingListSlot _selectedSlot;
+    private Foundation _foundation;
 
     protected override void OnOpen(PopupBuildingListData data)
     {
         RebuildSlots(data != null ? data.buildingIds : null);
+        _foundation = data?.foundation;
     }
 
     protected override void OnClose()
     {
         ClearSlots();
+        _foundation = null;
     }
 
     public void OnConfirm()
     {
-        if (_selectedSlot == null)
+        Foundation foundation = _foundation;
+        int buildingId = _selectedSlot != null ? _selectedSlot.BuildingId : 0;
+        Close();
+        if (foundation == null || buildingId <= 0)
         {
             Debug.Log("[PopupBuildingList] Confirm, no building selected.");
-        }
-        else
-        {
-            Debug.Log($"[PopupBuildingList] Confirm buildingId={_selectedSlot.BuildingId}");
+            return;
         }
 
-        Close();
+        BuildingConstruction.BuildAsync(foundation, buildingId).Forget();
     }
 
     private void RebuildSlots(IReadOnlyList<int> buildingIds)

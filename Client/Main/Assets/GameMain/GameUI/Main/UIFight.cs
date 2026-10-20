@@ -103,6 +103,20 @@ public class UIFight : UIBase<UIFightData>
     }
 
     /// <summary>
+    /// 打开菜单（绑定菜单按钮 OnClick）。
+    /// </summary>
+    public void OnOpenMenu()
+    {
+        if (GameCenter.PopupManager == null)
+        {
+            Debug.LogWarning("[UIFight] OnOpenMenu ignored, PopupManager is null.");
+            return;
+        }
+
+        GameCenter.PopupManager.OpenPopup(PopupMenu.PopupAddress, new PopupMenuData());
+    }
+
+    /// <summary>
     /// 打开/关闭表情框（绑定 ShowEmoji 按钮 OnClick）。
     /// </summary>
     public void OnEmoji()

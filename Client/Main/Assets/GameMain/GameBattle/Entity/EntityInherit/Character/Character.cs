@@ -6,6 +6,9 @@ public class Character : Entity, IAttackable
 {
     public new CharacterData Data => GetData<CharacterData>();
 
+    private EntityCharacterChat _characterChat;
+    private bool _characterChatEventsRegistered;
+
     public int EntityInstanceId => Data?.EntityInstanceId ?? 0;
 
     public int OwnerPlayerId => Data?.OwnerPlayerId ?? -1;
@@ -87,6 +90,8 @@ public class Character : Entity, IAttackable
     protected override bool OnInitAfter()
     {
         ApplyCharacterNameTag();
+        BindCharacterChat();
+        RegisterCharacterChatEvents();
         if (Authority == ControlAuthority.LocalHuman)
         {
             ShowLocalMarkerArrowTemporarily();
@@ -95,6 +100,13 @@ public class Character : Entity, IAttackable
         SetVisualFacing(EntityFacingView.Down);
         ChangeToState(EntityStateCode.Idle);
         return true;
+    }
+
+    protected override bool OnUnInitBefore()
+    {
+        UnregisterCharacterChatEvents();
+        _characterChat = null;
+        return base.OnUnInitBefore();
     }
 
     private void ApplyCharacterNameTag()
@@ -135,6 +147,98 @@ public class Character : Entity, IAttackable
     private EntityLocalMarkerArrow GetLocalMarkerArrow()
     {
         return Skin != null ? Skin.GetComponentInChildren<EntityLocalMarkerArrow>(true) : null;
+    }
+
+    private void BindCharacterChat()
+    {
+        _characterChat = Skin != null ? Skin.GetComponentInChildren<EntityCharacterChat>(true) : null;
+    }
+
+    private void RegisterCharacterChatEvents()
+    {
+        if (_characterChatEventsRegistered || _characterChat == null)
+        {
+            return;
+        }
+
+        EventManager.Instance.Register(UIEventDefine.EID_CHAT_MESSAGE_SENT, OnCharacterChatMessageSent);
+        EventManager.Instance.Register(UIEventDefine.EID_CHAT_MESSAGE_RECEIVED, OnCharacterChatMessageReceived);
+        EventManager.Instance.Register(BattleEventDefine.EID_BATTLE_PLAYER_EMOTE, OnCharacterChatEmoji);
+        _characterChatEventsRegistered = true;
+    }
+
+    private void UnregisterCharacterChatEvents()
+    {
+        if (!_characterChatEventsRegistered)
+        {
+            return;
+        }
+
+        EventManager.Instance.UnRegister(UIEventDefine.EID_CHAT_MESSAGE_SENT, OnCharacterChatMessageSent);
+        EventManager.Instance.UnRegister(UIEventDefine.EID_CHAT_MESSAGE_RECEIVED, OnCharacterChatMessageReceived);
+        EventManager.Instance.UnRegister(BattleEventDefine.EID_BATTLE_PLAYER_EMOTE, OnCharacterChatEmoji);
+        _characterChatEventsRegistered = false;
+    }
+
+    private void OnCharacterChatMessageSent(object param, object sender)
+    {
+        if (param is not ChatMessageEventParam message || !IsLocalChatOwner(message.IsLocalSender))
+        {
+            return;
+        }
+
+        _characterChat?.ShowChat(message.Content);
+    }
+
+    private void OnCharacterChatMessageReceived(object param, object sender)
+    {
+        if (param is not ChatMessageEventParam message
+            || message.IsLocalSender
+            || !IsRemoteChatOwner(message.UserId))
+        {
+            return;
+        }
+
+        _characterChat?.ShowChat(message.Content);
+    }
+
+    private void OnCharacterChatEmoji(object param, object sender)
+    {
+        if (param is not ChatEmojiEventParam emoji || !IsChatOwner(emoji.UserId, emoji.IsLocalSender))
+        {
+            return;
+        }
+
+        _characterChat?.ShowEmoji(GetChatBubbleName(), emoji.EmojiId);
+    }
+
+    private string GetChatBubbleName()
+    {
+        if (Authority == ControlAuthority.LocalHuman)
+        {
+            string userName = UserSessionManager.Instance.Session?.UserName;
+            if (!string.IsNullOrWhiteSpace(userName))
+            {
+                return StringUtils.FormatPlayerNameForDisplay(userName.Trim());
+            }
+        }
+
+        return GetDisplayName();
+    }
+
+    private bool IsChatOwner(long userId, bool isLocalSender)
+    {
+        return isLocalSender ? IsLocalChatOwner(true) : IsRemoteChatOwner(userId);
+    }
+
+    private bool IsLocalChatOwner(bool isLocalSender)
+    {
+        return isLocalSender && Authority == ControlAuthority.LocalHuman;
+    }
+
+    private bool IsRemoteChatOwner(long userId)
+    {
+        return userId > 0 && userId <= int.MaxValue && OwnerPlayerId == (int)userId;
     }
 
     protected override void OnUpdate(float dt)

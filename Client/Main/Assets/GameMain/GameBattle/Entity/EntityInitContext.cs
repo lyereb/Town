@@ -35,7 +35,9 @@ public class BlockInitContext : InteractableInitContext
 
 public class BuildingInitContext : InteractableInitContext
 {
-
+    public bool IsConstructing;
+    public float ConstructRemainingTime;
+    public bool ResolveRemainingFromServer;
 }
 
 public class FoundationInitContext : InteractableInitContext

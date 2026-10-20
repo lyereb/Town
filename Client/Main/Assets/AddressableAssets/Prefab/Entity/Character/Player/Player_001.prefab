@@ -594,11 +594,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_LocalPosition.x
@@ -634,7 +634,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 2.3
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 810528810150695457, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -648,21 +648,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2120834446962535346, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-      propertyPath: m_SortingLayer
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 2486537357595265099, guid: 5736ae97340c19545b81b08597a54234, type: 3}
       propertyPath: m_Name
-      value: Emoji
-      objectReference: {fileID: 0}
-    - target: {fileID: 2486537357595265099, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4079245445354183008, guid: 5736ae97340c19545b81b08597a54234, type: 3}
-      propertyPath: m_SortingLayer
-      value: 4
+      value: ChatBubble
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
