@@ -5,7 +5,10 @@ using UnityEngine;
 /// </summary>
 public class BuildingConstructingState : EntityStateBase
 {
+    private const float SampleInterval = 1f;
+
     private readonly BuildingConstructTimer _timer = new BuildingConstructTimer();
+    private float _nextSampleRealtime;
 
     protected override int OnStateId()
     {
@@ -27,6 +30,7 @@ public class BuildingConstructingState : EntityStateBase
         }
 
         Restart(remaining);
+        _nextSampleRealtime = Time.realtimeSinceStartup + SampleInterval;
     }
 
     public void Restart(float remaining)
@@ -51,7 +55,13 @@ public class BuildingConstructingState : EntityStateBase
             return;
         }
 
-        if (!_timer.Tick(dt))
+        if (Time.realtimeSinceStartup < _nextSampleRealtime)
+        {
+            return;
+        }
+
+        _nextSampleRealtime = Time.realtimeSinceStartup + SampleInterval;
+        if (!_timer.Tick())
         {
             building.Data.ConstructRemainingTime = _timer.Remaining;
             return;

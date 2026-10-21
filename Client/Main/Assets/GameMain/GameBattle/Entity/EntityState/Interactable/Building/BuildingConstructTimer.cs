@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// 建造倒计时。只计算本次游戏过程中的剩余时间，不写入存档。
+/// 建造倒计时。按真实时间计算本次游戏过程中的剩余时间，不写入存档。
 /// </summary>
 public class BuildingConstructTimer
 {
@@ -9,10 +9,13 @@ public class BuildingConstructTimer
 
     public bool IsRunning { get; private set; }
 
+    private float _endRealtime;
+
     public void Start(float remaining)
     {
         Remaining = Mathf.Max(0f, remaining);
         IsRunning = Remaining > 0f;
+        _endRealtime = Time.realtimeSinceStartup + Remaining;
     }
 
     public void Stop()
@@ -21,14 +24,14 @@ public class BuildingConstructTimer
     }
 
     /// <summary>返回 true 表示剩余时间已经走完。</summary>
-    public bool Tick(float dt)
+    public bool Tick()
     {
-        if (!IsRunning || dt <= 0f)
+        if (!IsRunning)
         {
             return false;
         }
 
-        Remaining = Mathf.Max(0f, Remaining - dt);
+        Remaining = Mathf.Max(0f, _endRealtime - Time.realtimeSinceStartup);
         if (Remaining > 0f)
         {
             return false;

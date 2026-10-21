@@ -158,7 +158,8 @@ public class UIInteractButtonPrompt : MonoBehaviour
     {
         return interactable is Building building
             && building.Data?.Config != null
-            && building.Data.Config.CanInteract;
+            && building.Data.Config.CanInteract
+            && !building.IsCurrentState(EntityStateCode.BuildingConstructing);
     }
 
     public void OpenBuildingDetail()
