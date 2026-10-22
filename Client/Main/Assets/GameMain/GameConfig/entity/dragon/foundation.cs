@@ -25,6 +25,7 @@ public sealed partial class foundation : Luban.BeanBase
         { if(!_buf["isRigidBody"].IsBoolean) { throw new SerializationException(); }  IsRigidBody = _buf["isRigidBody"]; }
         { if(!_buf["prefabName"].IsString) { throw new SerializationException(); }  PrefabName = _buf["prefabName"]; }
         { var __json0 = _buf["buildingList"]; if(!__json0.IsArray) { throw new SerializationException(); } BuildingList = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  BuildingList.Add(__v0); }   }
+        { if(!_buf["interactButtonHeight"].IsNumber) { throw new SerializationException(); }  InteractButtonHeight = _buf["interactButtonHeight"]; }
     }
 
     public static foundation Deserializefoundation(JSONNode _buf)
@@ -64,6 +65,10 @@ public sealed partial class foundation : Luban.BeanBase
     /// 可以建造的建筑id
     /// </summary>
     public readonly System.Collections.Generic.List<int> BuildingList;
+    /// <summary>
+    /// 交互按钮高度
+    /// </summary>
+    public readonly int InteractButtonHeight;
    
     public const int __ID__ = -902144477;
     public override int GetTypeId() => __ID__;
@@ -83,6 +88,7 @@ public sealed partial class foundation : Luban.BeanBase
         + "isRigidBody:" + IsRigidBody + ","
         + "prefabName:" + PrefabName + ","
         + "buildingList:" + Luban.StringUtil.CollectionToString(BuildingList) + ","
+        + "interactButtonHeight:" + InteractButtonHeight + ","
         + "}";
     }
 }

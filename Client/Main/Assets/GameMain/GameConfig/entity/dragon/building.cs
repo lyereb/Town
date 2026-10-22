@@ -29,6 +29,7 @@ public sealed partial class building : Luban.BeanBase
         { if(!_buf["consSpriteName"].IsString) { throw new SerializationException(); }  ConsSpriteName = _buf["consSpriteName"]; }
         { if(!_buf["maxLevel"].IsNumber) { throw new SerializationException(); }  MaxLevel = _buf["maxLevel"]; }
         { var __json0 = _buf["costs"]; if(!__json0.IsArray) { throw new SerializationException(); } Costs = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  Costs.Add(__v0); }   }
+        { if(!_buf["interactButtonHeight"].IsNumber) { throw new SerializationException(); }  InteractButtonHeight = _buf["interactButtonHeight"]; }
     }
 
     public static building Deserializebuilding(JSONNode _buf)
@@ -84,6 +85,10 @@ public sealed partial class building : Luban.BeanBase
     /// 升级消耗贝壳
     /// </summary>
     public readonly System.Collections.Generic.List<int> Costs;
+    /// <summary>
+    /// 交互按钮高度
+    /// </summary>
+    public readonly int InteractButtonHeight;
    
     public const int __ID__ = -2086402012;
     public override int GetTypeId() => __ID__;
@@ -107,6 +112,7 @@ public sealed partial class building : Luban.BeanBase
         + "consSpriteName:" + ConsSpriteName + ","
         + "maxLevel:" + MaxLevel + ","
         + "costs:" + Luban.StringUtil.CollectionToString(Costs) + ","
+        + "interactButtonHeight:" + InteractButtonHeight + ","
         + "}";
     }
 }

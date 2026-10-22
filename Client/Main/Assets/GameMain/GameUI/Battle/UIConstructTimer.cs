@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// 建造倒计时界面。和交互按钮挂在同一层，按建筑生成计时器并跟随头顶。
+/// 建造倒计时界面。和交互按钮挂在同一层，按建筑生成计时器，高度读建筑表的 InteractButtonHeight。
 /// </summary>
 [DisallowMultipleComponent]
 public class UIConstructTimer : MonoBehaviour
@@ -12,7 +12,7 @@ public class UIConstructTimer : MonoBehaviour
     [SerializeField] private GameObject _timerPrefab;
 
     [Header("头顶")]
-    [Tooltip("计时器底部相对建筑头顶的额外间距，单位是界面本地坐标。")]
+    [Tooltip("计时器底部相对表里 InteractButtonHeight 所定位置的额外间距，单位是界面本地坐标。")]
     [SerializeField] private float _headPadding = 12f;
 
     private readonly Dictionary<Building, TimerView> _views = new Dictionary<Building, TimerView>();
@@ -23,7 +23,6 @@ public class UIConstructTimer : MonoBehaviour
     {
         public RectTransform Rect;
         public TMP_Text Text;
-        public Renderer[] HeadRenderers;
         public int ShownSeconds = -1;
     }
 
@@ -95,9 +94,6 @@ public class UIConstructTimer : MonoBehaviour
         {
             Rect = instance.transform as RectTransform,
             Text = instance.GetComponentInChildren<TMP_Text>(true),
-            HeadRenderers = building.Skin != null
-                ? building.Skin.GetComponentsInChildren<Renderer>(false)
-                : System.Array.Empty<Renderer>(),
         };
     }
 
@@ -126,7 +122,7 @@ public class UIConstructTimer : MonoBehaviour
 
             RefreshText(view, building.Data != null ? building.Data.ConstructRemainingTime : 0f);
             bool visible = worldCamera != null
-                && TryGetHeadWorldPosition(building, view.HeadRenderers, out Vector3 headWorldPosition)
+                && TryGetHeadWorldPosition(building, out Vector3 headWorldPosition)
                 && TryPlace(parentRect, view.Rect, worldCamera, uiCamera, headWorldPosition);
             view.Rect.gameObject.SetActive(visible);
         }
@@ -192,10 +188,7 @@ public class UIConstructTimer : MonoBehaviour
             && building.IsCurrentState(EntityStateCode.BuildingConstructing);
     }
 
-    private static bool TryGetHeadWorldPosition(
-        Building building,
-        Renderer[] headRenderers,
-        out Vector3 headWorldPosition)
+    private static bool TryGetHeadWorldPosition(Building building, out Vector3 headWorldPosition)
     {
         headWorldPosition = building?.Data?.Position?.GetRenderPosition() ?? Vector3.zero;
         if (building?.Data?.Position == null)
@@ -203,35 +196,10 @@ public class UIConstructTimer : MonoBehaviour
             return false;
         }
 
-        bool hasBounds = false;
-        Bounds bounds = default;
-        if (headRenderers != null)
-        {
-            for (int i = 0; i < headRenderers.Length; i++)
-            {
-                Renderer renderer = headRenderers[i];
-                if (renderer == null || !renderer.enabled)
-                {
-                    continue;
-                }
-
-                if (!hasBounds)
-                {
-                    bounds = renderer.bounds;
-                    hasBounds = true;
-                }
-                else
-                {
-                    bounds.Encapsulate(renderer.bounds);
-                }
-            }
-        }
-
-        if (hasBounds)
-        {
-            headWorldPosition = new Vector3(bounds.center.x, bounds.max.y, headWorldPosition.z);
-        }
-
+        float cellHeight = MapSceneManager.Instance?.DiamondGridSystem?.CellHeight
+            ?? DiamondGridSystem.DefaultCellHeight;
+        int gridOffset = building.Data.Config?.InteractButtonHeight ?? 0;
+        headWorldPosition.y += Mathf.Max(0, gridOffset) * cellHeight;
         return true;
     }
 

@@ -20,7 +20,7 @@ public class UIInteractButtonPrompt : MonoBehaviour
     [SerializeField] private int _maxGridDistance = 1;
 
     [Header("头顶")]
-    [Tooltip("按钮行底部相对交互物头顶的额外间距，单位是界面本地坐标。")]
+    [Tooltip("按钮行底部相对表里 InteractButtonHeight 所定位置的额外间距，单位是界面本地坐标。")]
     [SerializeField] private float _headPadding = 12f;
 
     private static readonly InteractButtonType[] AllButtonTypes =
@@ -28,7 +28,6 @@ public class UIInteractButtonPrompt : MonoBehaviour
 
     private readonly List<InteractButtonType> _buttonTypes = new List<InteractButtonType>(TestButtonCount);
     private readonly InteractButtonType[] _shuffleBuffer = new InteractButtonType[AllButtonTypes.Length];
-    private Renderer[] _headRenderers = System.Array.Empty<Renderer>();
     private Interactable _currentInteractable;
     private bool _missingListWarned;
 
@@ -73,7 +72,6 @@ public class UIInteractButtonPrompt : MonoBehaviour
         if (target != _currentInteractable)
         {
             _currentInteractable = target;
-            CacheHeadRenderers(target);
             _buttonTypes.Clear();
             CollectButtonTypes(player, target, _buttonTypes);
             _buttonList.Show(_buttonTypes);
@@ -335,14 +333,6 @@ public class UIInteractButtonPrompt : MonoBehaviour
         listRect.anchoredPosition = localPoint - parentCenter + new Vector2(0f, lift);
     }
 
-    private void CacheHeadRenderers(Interactable interactable)
-    {
-        GameObject skin = interactable?.Skin;
-        _headRenderers = skin != null
-            ? skin.GetComponentsInChildren<Renderer>(false)
-            : System.Array.Empty<Renderer>();
-    }
-
     private bool TryGetHeadWorldPosition(Interactable interactable, out Vector3 headWorldPosition)
     {
         headWorldPosition = interactable?.Data?.Position.GetRenderPosition() ?? Vector3.zero;
@@ -351,34 +341,25 @@ public class UIInteractButtonPrompt : MonoBehaviour
             return false;
         }
 
-        bool hasBounds = false;
-        Bounds bounds = default;
-        for (int i = 0; i < _headRenderers.Length; i++)
-        {
-            Renderer renderer = _headRenderers[i];
-            if (renderer == null || !renderer.enabled)
-            {
-                continue;
-            }
-
-            if (!hasBounds)
-            {
-                bounds = renderer.bounds;
-                hasBounds = true;
-            }
-            else
-            {
-                bounds.Encapsulate(renderer.bounds);
-            }
-        }
-
-        if (!hasBounds)
-        {
-            return true;
-        }
-
-        headWorldPosition = new Vector3(bounds.center.x, bounds.max.y, headWorldPosition.z);
+        float cellHeight = MapSceneManager.Instance?.DiamondGridSystem?.CellHeight
+            ?? DiamondGridSystem.DefaultCellHeight;
+        headWorldPosition.y += Mathf.Max(0, GetInteractButtonHeight(interactable)) * cellHeight;
         return true;
+    }
+
+    private static int GetInteractButtonHeight(Interactable interactable)
+    {
+        if (interactable is Building building)
+        {
+            return building.Data?.Config?.InteractButtonHeight ?? 0;
+        }
+
+        if (interactable is Foundation foundation)
+        {
+            return foundation.Data?.Config?.InteractButtonHeight ?? 0;
+        }
+
+        return 0;
     }
 
     private static float GetRowHeight(RectTransform listRect)
@@ -415,7 +396,6 @@ public class UIInteractButtonPrompt : MonoBehaviour
         }
 
         _currentInteractable = null;
-        _headRenderers = System.Array.Empty<Renderer>();
         _buttonList.Hide();
     }
 }

@@ -11,7 +11,8 @@
     "spriteName": "Sprite_Building_1001",
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 1002,
@@ -25,7 +26,8 @@
     "spriteName": "Sprite_Building_1002",
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 1003,
@@ -39,7 +41,8 @@
     "spriteName": "Sprite_Building_1003",
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 1004,
@@ -53,7 +56,8 @@
     "spriteName": "Sprite_Building_1004",
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 1005,
@@ -67,7 +71,8 @@
     "spriteName": "Sprite_Building_1005",
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 2001,
@@ -81,7 +86,8 @@
     "spriteName": "Sprite_Building_2001",
     "consSpriteName": "Sprite_Constructing_2x1",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 1
   },
   {
     "id": 2002,
@@ -95,7 +101,8 @@
     "spriteName": "Sprite_Building_2002",
     "consSpriteName": "Sprite_Constructing_2x1",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 1
   },
   {
     "id": 3001,
@@ -109,7 +116,8 @@
     "spriteName": "Sprite_Building_3001",
     "consSpriteName": "",
     "maxLevel": 10,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 4
   },
   {
     "id": 4001,
@@ -123,7 +131,8 @@
     "spriteName": "Sprite_Building_4001",
     "consSpriteName": "",
     "maxLevel": 1,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 4002,
@@ -137,7 +146,8 @@
     "spriteName": "Sprite_Building_4002",
     "consSpriteName": "",
     "maxLevel": 1,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 4003,
@@ -151,7 +161,8 @@
     "spriteName": "Sprite_Building_4003",
     "consSpriteName": "",
     "maxLevel": 1,
-    "costs": []
+    "costs": [],
+    "interactButtonHeight": 3
   },
   {
     "id": 9001,
@@ -164,8 +175,9 @@
     "prefabName": "Building_9001",
     "spriteName": "",
     "consSpriteName": "",
-    "maxLevel": 0,
-    "costs": []
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0
   },
   {
     "id": 9002,
@@ -178,7 +190,8 @@
     "prefabName": "Building_9002",
     "spriteName": "",
     "consSpriteName": "",
-    "maxLevel": 0,
-    "costs": []
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0
   }
 ]
