@@ -4,6 +4,12 @@ public class BuildingData : InteractableData
 {
     public building Config;
 
+    /// <summary>当前等级。新建筑从 1 级开始。</summary>
+    public int Level = 1;
+
+    /// <summary>为 true 时，本次建造结束会把等级加 1。</summary>
+    public bool IsUpgrading;
+
     /// <summary>当前是否处于建造中。</summary>
     public bool IsConstructing;
 

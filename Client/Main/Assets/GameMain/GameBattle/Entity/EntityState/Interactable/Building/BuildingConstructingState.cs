@@ -31,6 +31,10 @@ public class BuildingConstructingState : EntityStateBase
 
         Restart(remaining);
         _nextSampleRealtime = Time.realtimeSinceStartup + SampleInterval;
+        if (Host is Building constructingBuilding)
+        {
+            constructingBuilding.ShowConstructSprite();
+        }
     }
 
     public void Restart(float remaining)
@@ -46,6 +50,10 @@ public class BuildingConstructingState : EntityStateBase
     protected override void OnExit()
     {
         _timer.Stop();
+        if (Host is Building building)
+        {
+            building.RestoreBuiltSprite();
+        }
     }
 
     protected override void OnUpdate(float dt)
@@ -68,7 +76,7 @@ public class BuildingConstructingState : EntityStateBase
         }
 
         building.Data.ConstructRemainingTime = 0f;
-        building.EnterNormalState();
+        building.CompleteConstruction();
     }
 
     protected override void OnTimeOut()

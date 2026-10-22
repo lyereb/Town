@@ -10,8 +10,6 @@ using UnityEngine;
 public class HomeAreaHandler : MonoBehaviour
 {
     public const string SceneRootName = "HomeAreaRoot";
-    public const int MinLevel = 1;
-    public const int MaxLevel = 10;
 
     [SerializeField] private int _gridX = 1;
     [SerializeField] private int _gridY = 1;
@@ -155,26 +153,6 @@ public class HomeAreaHandler : MonoBehaviour
         }
     }
 
-    public int Level { get; private set; } = MinLevel;
-
-    public bool Upgrade()
-    {
-        return SetLevel(Level + 1);
-    }
-
-    public bool SetLevel(int level)
-    {
-        int clampedLevel = Mathf.Clamp(level, MinLevel, MaxLevel);
-        if (clampedLevel == Level)
-        {
-            return false;
-        }
-
-        Level = clampedLevel;
-        SyncHomeAreaState();
-        return true;
-    }
-
     public async UniTask SpawnAsync()
     {
         _entities.Clear();
@@ -201,16 +179,6 @@ public class HomeAreaHandler : MonoBehaviour
         }
 
         HideSpawnPoints(spawnPoints);
-        SyncHomeAreaState();
-    }
-
-    /// <summary>
-    /// 按当前 Level 同步家园表现与实体。
-    /// </summary>
-    private void SyncHomeAreaState()
-    {
-        // TODO: 按 Level 显隐预制体里的装饰物。
-        // TODO: 按 Level 或用户数据替换 HomeAreaSpawnPoint 对应的 Entity。
     }
 
     public bool ContainsEntity(Entity entity)

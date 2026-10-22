@@ -6,10 +6,12 @@
     "gridX": 3,
     "gridY": 3,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_1001",
     "spriteName": "Sprite_Building_1001",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x2",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 1002,
@@ -18,10 +20,12 @@
     "gridX": 3,
     "gridY": 3,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_1002",
     "spriteName": "Sprite_Building_1002",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x2",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 1003,
@@ -30,10 +34,12 @@
     "gridX": 3,
     "gridY": 3,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_1003",
     "spriteName": "Sprite_Building_1003",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x2",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 1004,
@@ -42,10 +48,12 @@
     "gridX": 3,
     "gridY": 3,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_1004",
     "spriteName": "Sprite_Building_1004",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x2",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 1005,
@@ -54,10 +62,12 @@
     "gridX": 3,
     "gridY": 3,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_1005",
     "spriteName": "Sprite_Building_1005",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x2",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 2001,
@@ -66,10 +76,12 @@
     "gridX": 2,
     "gridY": 2,
     "isRigidBody": false,
+    "canInteract": true,
     "prefabName": "Building_2001",
     "spriteName": "Sprite_Building_2001",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x1",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 2002,
@@ -78,10 +90,12 @@
     "gridX": 2,
     "gridY": 2,
     "isRigidBody": false,
+    "canInteract": true,
     "prefabName": "Building_2002",
     "spriteName": "Sprite_Building_2002",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "Sprite_Constructing_2x1",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 3001,
@@ -90,10 +104,12 @@
     "gridX": 5,
     "gridY": 5,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_3001",
     "spriteName": "Sprite_Building_3001",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "",
+    "maxLevel": 10,
+    "costs": []
   },
   {
     "id": 4001,
@@ -102,10 +118,12 @@
     "gridX": 5,
     "gridY": 8,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_4001",
     "spriteName": "Sprite_Building_4001",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": []
   },
   {
     "id": 4002,
@@ -114,10 +132,12 @@
     "gridX": 5,
     "gridY": 8,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_4002",
     "spriteName": "Sprite_Building_4002",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": []
   },
   {
     "id": 4003,
@@ -126,10 +146,12 @@
     "gridX": 5,
     "gridY": 5,
     "isRigidBody": true,
+    "canInteract": true,
     "prefabName": "Building_4003",
     "spriteName": "Sprite_Building_4003",
-    "costs": [],
-    "canInteract": true
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": []
   },
   {
     "id": 9001,
@@ -138,10 +160,12 @@
     "gridX": 7,
     "gridY": 7,
     "isRigidBody": false,
+    "canInteract": false,
     "prefabName": "Building_9001",
     "spriteName": "",
-    "costs": [],
-    "canInteract": false
+    "consSpriteName": "",
+    "maxLevel": 0,
+    "costs": []
   },
   {
     "id": 9002,
@@ -150,9 +174,11 @@
     "gridX": 5,
     "gridY": 5,
     "isRigidBody": false,
+    "canInteract": false,
     "prefabName": "Building_9002",
     "spriteName": "",
-    "costs": [],
-    "canInteract": false
+    "consSpriteName": "",
+    "maxLevel": 0,
+    "costs": []
   }
 ]

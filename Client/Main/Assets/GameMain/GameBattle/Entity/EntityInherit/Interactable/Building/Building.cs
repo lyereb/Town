@@ -1,6 +1,7 @@
 using UnityEngine;
 using Dragon.Config;
 using Dragon.Logic;
+using Dragon.Resource;
 using cfg.entity.dragon;
 using Cysharp.Threading.Tasks;
 
@@ -9,6 +10,9 @@ public class Building : Interactable
     public new BuildingData Data => GetData<BuildingData>();
 
     private string _stateBeforeChange = "null";
+    private SpriteRenderer _skinRenderer;
+    private Sprite _builtSprite;
+    private int _constructSpriteVersion;
 
     protected override EntityData CreateEntityData(EntityInitContext context)
     {
@@ -41,6 +45,8 @@ public class Building : Interactable
             DiamondGridSystem.DefaultCellWidth,
             DiamondGridSystem.DefaultCellHeight);
         data.isRigidbody = config.IsRigidBody;
+        data.Level = 1;
+        data.IsUpgrading = false;
         data.IsConstructing = context.IsConstructing;
         data.ConstructRemainingTime = Mathf.Max(0f, context.ConstructRemainingTime);
         data.ResolveRemainingFromServer = context.ResolveRemainingFromServer;
@@ -105,12 +111,122 @@ public class Building : Interactable
         ChangeToState(EntityStateCode.BuildingConstructing);
     }
 
+    public void BeginUpgrade(float remainingSeconds)
+    {
+        if (Data == null)
+        {
+            return;
+        }
+
+        Data.IsUpgrading = true;
+        Data.ConstructRemainingTime = Mathf.Max(0f, remainingSeconds);
+        if (Data.ConstructRemainingTime <= 0f)
+        {
+            CompleteConstruction();
+            return;
+        }
+
+        Data.IsConstructing = true;
+        EnterConstructingState();
+    }
+
+    public void CompleteConstruction()
+    {
+        if (Data != null)
+        {
+            if (Data.IsUpgrading)
+            {
+                Data.IsUpgrading = false;
+                int maxLevel = Data.Config != null ? Data.Config.MaxLevel : int.MaxValue;
+                if (Data.Level < maxLevel)
+                {
+                    Data.Level++;
+                }
+
+                Debug.Log($"[Building] upgrade complete, id={Data.Config?.Id}, level={Data.Level}");
+            }
+
+            Data.IsConstructing = false;
+            Data.ConstructRemainingTime = 0f;
+        }
+
+        if (!IsCurrentState(EntityStateCode.BuildingNormal))
+        {
+            EnterNormalState();
+        }
+    }
+
     public void RestartConstructTimer()
     {
         if (FSM.GetState((int)EntityStateCode.BuildingConstructing) is BuildingConstructingState state)
         {
             state.Restart(Data != null ? Data.ConstructRemainingTime : 0f);
         }
+    }
+
+    public void ShowConstructSprite()
+    {
+        if (!TryCacheSkinRenderer())
+        {
+            return;
+        }
+
+        string spriteName = Data?.Config?.ConsSpriteName;
+        if (string.IsNullOrEmpty(spriteName))
+        {
+            Debug.LogWarning($"[Building] Construct sprite is empty. id={Data?.Config?.Id}");
+            return;
+        }
+
+        int version = ++_constructSpriteVersion;
+        ResourceManager.Instance.LoadAsync<Sprite>(
+            spriteName,
+            sprite =>
+            {
+                if (version != _constructSpriteVersion || sprite == null || _skinRenderer == null
+                    || !IsCurrentState(EntityStateCode.BuildingConstructing))
+                {
+                    return;
+                }
+
+                _skinRenderer.sprite = sprite;
+            },
+            exception =>
+            {
+                Debug.LogError($"[Building] Load construct sprite failed: {exception.Message}");
+            });
+    }
+
+    public void RestoreBuiltSprite()
+    {
+        _constructSpriteVersion++;
+        if (_skinRenderer != null && _builtSprite != null)
+        {
+            _skinRenderer.sprite = _builtSprite;
+        }
+    }
+
+    private bool TryCacheSkinRenderer()
+    {
+        if (_skinRenderer != null)
+        {
+            return true;
+        }
+
+        if (Skin == null)
+        {
+            return false;
+        }
+
+        _skinRenderer = Skin.GetComponentInChildren<SpriteRenderer>(true);
+        if (_skinRenderer == null)
+        {
+            Debug.LogWarning("[Building] Skin SpriteRenderer is missing.");
+            return false;
+        }
+
+        _builtSprite = _skinRenderer.sprite;
+        return true;
     }
 
     private void EnterStateFromData()

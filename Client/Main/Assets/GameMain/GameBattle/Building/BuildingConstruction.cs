@@ -88,7 +88,7 @@ public static class BuildingConstruction
         building.Data.ConstructRemainingTime = remaining;
         if (remaining <= 0f)
         {
-            building.EnterNormalState();
+            building.CompleteConstruction();
             return;
         }
 

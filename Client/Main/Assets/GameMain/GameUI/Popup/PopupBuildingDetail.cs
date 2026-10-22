@@ -1,4 +1,5 @@
 using cfg.entity.dragon;
+using Cysharp.Threading.Tasks;
 using Dragon.Config;
 using Dragon.Resource;
 using TMPro;
@@ -8,6 +9,7 @@ using UnityEngine.UI;
 public class PopupBuildingDetailData : PopupBaseData
 {
     public int buildingId;
+    public Building building;
 }
 
 /// <summary>
@@ -18,15 +20,51 @@ public class PopupBuildingDetail : PopupBase<PopupBuildingDetailData>
     public const string PopupAddress = "popup_buildling_detail";
 
     [SerializeField] private TextMeshProUGUI _nameText;
+    [SerializeField] private TextMeshProUGUI _levelText;
     [SerializeField] private Image _icon;
 
     public int BuildingId { get; private set; }
 
+    private Building _building;
+
     protected override void OnOpen(PopupBuildingDetailData data)
     {
+        _building = data?.building;
         int buildingId = data != null ? data.buildingId : 0;
         BuildingId = buildingId;
         ApplyConfig(buildingId);
+        ApplyLevel();
+    }
+
+    public void OnUpgrade()
+    {
+        UpgradeAsync().Forget();
+    }
+
+    private async UniTaskVoid UpgradeAsync()
+    {
+        if (_building?.Data?.Config == null)
+        {
+            Debug.LogWarning("[PopupBuildingDetail] Upgrade ignored, building is missing.");
+            return;
+        }
+
+        if (_building.Data.IsUpgrading || _building.IsCurrentState(EntityStateCode.BuildingConstructing))
+        {
+            Debug.LogWarning($"[PopupBuildingDetail] Upgrade ignored, building is constructing. id={BuildingId}");
+            return;
+        }
+
+        if (_building.Data.Level >= _building.Data.Config.MaxLevel)
+        {
+            Debug.LogWarning($"[PopupBuildingDetail] Upgrade ignored, building is max level. id={BuildingId}");
+            return;
+        }
+
+        _building.Data.IsUpgrading = true;
+        float remaining = Mathf.Max(0f, await BuildingConstruction.RequestConstructRemainingTime(BuildingId));
+        _building.BeginUpgrade(remaining);
+        Close();
     }
 
     private void ApplyConfig(int buildingId)
@@ -65,5 +103,17 @@ public class PopupBuildingDetail : PopupBase<PopupBuildingDetailData>
         }
 
         SpriteLoader.Instance.SetImage(_icon, config.SpriteName);
+    }
+
+    private void ApplyLevel()
+    {
+        if (_levelText == null)
+        {
+            Debug.LogWarning($"[PopupBuildingDetail] Level text is not assigned. id={BuildingId}");
+            return;
+        }
+
+        int level = _building?.Data != null ? _building.Data.Level : 0;
+        _levelText.text = level > 0 ? $"等级{level}" : string.Empty;
     }
 }

@@ -172,7 +172,11 @@ public class UIInteractButtonPrompt : MonoBehaviour
 
         GameCenter.PopupManager.OpenPopup(
             PopupBuildingDetail.PopupAddress,
-            new PopupBuildingDetailData { buildingId = building.Data.Config.Id });
+            new PopupBuildingDetailData
+            {
+                buildingId = building.Data.Config.Id,
+                building = building,
+            });
     }
 
     private void CollectTestButtonTypes(List<InteractButtonType> results)

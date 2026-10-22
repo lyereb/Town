@@ -23,10 +23,12 @@ public sealed partial class building : Luban.BeanBase
         { if(!_buf["gridX"].IsNumber) { throw new SerializationException(); }  GridX = _buf["gridX"]; }
         { if(!_buf["gridY"].IsNumber) { throw new SerializationException(); }  GridY = _buf["gridY"]; }
         { if(!_buf["isRigidBody"].IsBoolean) { throw new SerializationException(); }  IsRigidBody = _buf["isRigidBody"]; }
+        { if(!_buf["canInteract"].IsBoolean) { throw new SerializationException(); }  CanInteract = _buf["canInteract"]; }
         { if(!_buf["prefabName"].IsString) { throw new SerializationException(); }  PrefabName = _buf["prefabName"]; }
         { if(!_buf["spriteName"].IsString) { throw new SerializationException(); }  SpriteName = _buf["spriteName"]; }
+        { if(!_buf["consSpriteName"].IsString) { throw new SerializationException(); }  ConsSpriteName = _buf["consSpriteName"]; }
+        { if(!_buf["maxLevel"].IsNumber) { throw new SerializationException(); }  MaxLevel = _buf["maxLevel"]; }
         { var __json0 = _buf["costs"]; if(!__json0.IsArray) { throw new SerializationException(); } Costs = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  Costs.Add(__v0); }   }
-        { if(!_buf["canInteract"].IsBoolean) { throw new SerializationException(); }  CanInteract = _buf["canInteract"]; }
     }
 
     public static building Deserializebuilding(JSONNode _buf)
@@ -59,21 +61,29 @@ public sealed partial class building : Luban.BeanBase
     /// </summary>
     public readonly bool IsRigidBody;
     /// <summary>
+    /// 是否可以交互
+    /// </summary>
+    public readonly bool CanInteract;
+    /// <summary>
     /// 资源名称
     /// </summary>
     public readonly string PrefabName;
     /// <summary>
-    /// 资源名称
+    /// 图片资源名称
     /// </summary>
     public readonly string SpriteName;
+    /// <summary>
+    /// 建造中图片资源名称
+    /// </summary>
+    public readonly string ConsSpriteName;
+    /// <summary>
+    /// 最大等级
+    /// </summary>
+    public readonly int MaxLevel;
     /// <summary>
     /// 升级消耗贝壳
     /// </summary>
     public readonly System.Collections.Generic.List<int> Costs;
-    /// <summary>
-    /// 是否可以交互
-    /// </summary>
-    public readonly bool CanInteract;
    
     public const int __ID__ = -2086402012;
     public override int GetTypeId() => __ID__;
@@ -91,10 +101,12 @@ public sealed partial class building : Luban.BeanBase
         + "gridX:" + GridX + ","
         + "gridY:" + GridY + ","
         + "isRigidBody:" + IsRigidBody + ","
+        + "canInteract:" + CanInteract + ","
         + "prefabName:" + PrefabName + ","
         + "spriteName:" + SpriteName + ","
+        + "consSpriteName:" + ConsSpriteName + ","
+        + "maxLevel:" + MaxLevel + ","
         + "costs:" + Luban.StringUtil.CollectionToString(Costs) + ","
-        + "canInteract:" + CanInteract + ","
         + "}";
     }
 }
