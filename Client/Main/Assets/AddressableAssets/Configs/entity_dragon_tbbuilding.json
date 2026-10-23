@@ -12,7 +12,8 @@
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 3
+    "interactButtonHeight": 3,
+    "isCustomBuilding": false
   },
   {
     "id": 1002,
@@ -27,7 +28,8 @@
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 3
+    "interactButtonHeight": 3,
+    "isCustomBuilding": false
   },
   {
     "id": 1003,
@@ -42,7 +44,8 @@
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 3
+    "interactButtonHeight": 3,
+    "isCustomBuilding": false
   },
   {
     "id": 1004,
@@ -57,7 +60,8 @@
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 3
+    "interactButtonHeight": 3,
+    "isCustomBuilding": false
   },
   {
     "id": 1005,
@@ -72,7 +76,8 @@
     "consSpriteName": "Sprite_Constructing_2x2",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 3
+    "interactButtonHeight": 3,
+    "isCustomBuilding": false
   },
   {
     "id": 2001,
@@ -87,7 +92,8 @@
     "consSpriteName": "Sprite_Constructing_2x1",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 1
+    "interactButtonHeight": 1,
+    "isCustomBuilding": false
   },
   {
     "id": 2002,
@@ -102,7 +108,8 @@
     "consSpriteName": "Sprite_Constructing_2x1",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 1
+    "interactButtonHeight": 1,
+    "isCustomBuilding": false
   },
   {
     "id": 3001,
@@ -117,52 +124,8 @@
     "consSpriteName": "",
     "maxLevel": 10,
     "costs": [],
-    "interactButtonHeight": 4
-  },
-  {
-    "id": 4001,
-    "displayName": "餐厅",
-    "desc": "自定义摆放",
-    "gridX": 5,
-    "gridY": 8,
-    "isRigidBody": true,
-    "canInteract": true,
-    "prefabName": "Building_4001",
-    "spriteName": "Sprite_Building_4001",
-    "consSpriteName": "",
-    "maxLevel": 1,
-    "costs": [],
-    "interactButtonHeight": 3
-  },
-  {
-    "id": 4002,
-    "displayName": "鱼塘",
-    "desc": "自定义摆放",
-    "gridX": 5,
-    "gridY": 8,
-    "isRigidBody": true,
-    "canInteract": true,
-    "prefabName": "Building_4002",
-    "spriteName": "Sprite_Building_4002",
-    "consSpriteName": "",
-    "maxLevel": 1,
-    "costs": [],
-    "interactButtonHeight": 3
-  },
-  {
-    "id": 4003,
-    "displayName": "公园",
-    "desc": "自定义摆放",
-    "gridX": 5,
-    "gridY": 5,
-    "isRigidBody": true,
-    "canInteract": true,
-    "prefabName": "Building_4003",
-    "spriteName": "Sprite_Building_4003",
-    "consSpriteName": "",
-    "maxLevel": 1,
-    "costs": [],
-    "interactButtonHeight": 3
+    "interactButtonHeight": 4,
+    "isCustomBuilding": false
   },
   {
     "id": 9001,
@@ -177,7 +140,8 @@
     "consSpriteName": "",
     "maxLevel": 1,
     "costs": [],
-    "interactButtonHeight": 0
+    "interactButtonHeight": 0,
+    "isCustomBuilding": false
   },
   {
     "id": 9002,
@@ -192,6 +156,231 @@
     "consSpriteName": "",
     "maxLevel": 1,
     "costs": [],
-    "interactButtonHeight": 0
+    "interactButtonHeight": 0,
+    "isCustomBuilding": false
+  },
+  {
+    "id": 4001,
+    "displayName": "餐厅",
+    "desc": "自定义摆放",
+    "gridX": 5,
+    "gridY": 8,
+    "isRigidBody": true,
+    "canInteract": true,
+    "prefabName": "Building_4001",
+    "spriteName": "Sprite_Building_4001",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 3,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 4002,
+    "displayName": "鱼塘",
+    "desc": "自定义摆放",
+    "gridX": 5,
+    "gridY": 8,
+    "isRigidBody": true,
+    "canInteract": true,
+    "prefabName": "Building_4002",
+    "spriteName": "Sprite_Building_4002",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 3,
+    "isCustomBuilding": false
+  },
+  {
+    "id": 4003,
+    "displayName": "公园",
+    "desc": "自定义摆放",
+    "gridX": 5,
+    "gridY": 5,
+    "isRigidBody": true,
+    "canInteract": true,
+    "prefabName": "Building_4003",
+    "spriteName": "Sprite_Building_4003",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 3,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5001,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5001",
+    "spriteName": "Road_C",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5002,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5002",
+    "spriteName": "Road_L1",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5003,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5003",
+    "spriteName": "Road_L2",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5004,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5004",
+    "spriteName": "Road_L3",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5005,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5005",
+    "spriteName": "Road_L4",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5006,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5006",
+    "spriteName": "Road_S1",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5007,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5007",
+    "spriteName": "Road_S2",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5008,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5008",
+    "spriteName": "Road_T1",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5009,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5009",
+    "spriteName": "Road_T2",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5010,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5010",
+    "spriteName": "Road_T3",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
+  },
+  {
+    "id": 5011,
+    "displayName": "道路",
+    "desc": "自定义装饰",
+    "gridX": 1,
+    "gridY": 1,
+    "isRigidBody": false,
+    "canInteract": false,
+    "prefabName": "Building_5011",
+    "spriteName": "Road_T4",
+    "consSpriteName": "",
+    "maxLevel": 1,
+    "costs": [],
+    "interactButtonHeight": 0,
+    "isCustomBuilding": true
   }
 ]

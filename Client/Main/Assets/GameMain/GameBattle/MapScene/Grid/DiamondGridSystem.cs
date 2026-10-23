@@ -53,6 +53,7 @@ namespace Dragon.Logic
 
         private readonly Dictionary<Vector2Int, List<Entity>> _cellOccupants = new Dictionary<Vector2Int, List<Entity>>();
         private readonly HashSet<Vector2Int> _staticBlockedCells = new HashSet<Vector2Int>();
+        private readonly HashSet<Vector2Int> _customPlacementCells = new HashSet<Vector2Int>();
         private readonly HashSet<Vector2Int> _homeAreaBlockedCells = new HashSet<Vector2Int>();
 
         public void Init(MapData mapData = null, float cellWidth = DefaultCellWidth, float cellHeight = DefaultCellHeight)
@@ -252,9 +253,16 @@ namespace Dragon.Logic
             _cellOccupants.Clear();
         }
 
+        /// <summary>已加载地图数据时，自定义摆放只能落在画出的区域内。</summary>
+        public bool RestrictsCustomPlacement { get; private set; }
+
+        public IReadOnlyCollection<Vector2Int> CustomPlacementCells => _customPlacementCells;
+
         public void LoadWalkability(MapWalkabilityData walkabilityData)
         {
             _staticBlockedCells.Clear();
+            _customPlacementCells.Clear();
+            RestrictsCustomPlacement = walkabilityData != null;
             if (walkabilityData == null)
             {
                 return;
@@ -266,6 +274,17 @@ namespace Dragon.Logic
             {
                 _staticBlockedCells.Add(blockedCells[i]);
             }
+
+            IReadOnlyList<Vector2Int> placementCells = walkabilityData.CustomPlacementCells;
+            for (int i = 0; i < placementCells.Count; i++)
+            {
+                _customPlacementCells.Add(placementCells[i]);
+            }
+        }
+
+        public bool IsCustomPlacementCell(Vector2Int cell)
+        {
+            return _customPlacementCells.Contains(cell);
         }
 
         public void ClearStaticBlockedCells()
@@ -420,6 +439,26 @@ namespace Dragon.Logic
                 }
 
                 if (occupant.Data.isRigidbody)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool IsOccupiedByCustomBuilding(Vector2Int cell)
+        {
+            if (!_cellOccupants.TryGetValue(cell, out List<Entity> occupants))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < occupants.Count; i++)
+            {
+                if (occupants[i] is Building building
+                    && building.Data?.Config != null
+                    && building.Data.Config.IsCustomBuilding)
                 {
                     return true;
                 }

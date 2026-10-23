@@ -46,6 +46,8 @@ namespace Dragon.Logic
 
         public DiamondGridSystem DiamondGridSystem { get; private set; }
 
+        public CustomBuildingPlacementSession CustomBuildingPlacementSession { get; private set; }
+
         public IReadOnlyList<HomeAreaHandler> HomeAreaHandlers => _homeAreaHandlers;
 
         public Character LocalControlledEntity => BattleSession?.LocalControlledEntity;
@@ -67,12 +69,14 @@ namespace Dragon.Logic
 
         public void Init()
         {
+            CustomBuildingPlacementSession = new CustomBuildingPlacementSession();
             Debug.Log("[MapSceneManager] Init");
         }
 
         public void Clear()
         {
             _isEntityLoaded = false;
+            CustomBuildingPlacementSession?.Stop();
             CameraManager?.Clear();
             Lighting2DManager?.Clear();
             Debug.Log("[MapSceneManager] Clear");
@@ -80,6 +84,7 @@ namespace Dragon.Logic
 
         public void Update(float deltaTime)
         {
+            CustomBuildingPlacementSession?.Tick();
             if (!_isEntityLoaded || EntityManager == null)
             {
                 return;
@@ -130,6 +135,7 @@ namespace Dragon.Logic
         public void QuitMap()
         {
             _isEntityLoaded = false;
+            CustomBuildingPlacementSession?.Stop();
 
             ClearHomeAreaHandlers();
             EntityManager?.Clear();

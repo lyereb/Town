@@ -6,12 +6,16 @@ public class MapWalkabilityData : ScriptableObject
 {
     [SerializeField] private int _mapConfigId;
     [SerializeField] private List<Vector2Int> _blockedCells = new List<Vector2Int>();
+    [SerializeField] private List<Vector2Int> _customPlacementCells = new List<Vector2Int>();
 
     private HashSet<Vector2Int> _blockedSet;
+    private HashSet<Vector2Int> _customPlacementSet;
 
     public int MapConfigId => _mapConfigId;
 
     public IReadOnlyList<Vector2Int> BlockedCells => _blockedCells;
+
+    public IReadOnlyList<Vector2Int> CustomPlacementCells => _customPlacementCells;
 
     public void SetMapConfigId(int mapConfigId)
     {
@@ -32,6 +36,20 @@ public class MapWalkabilityData : ScriptableObject
         for (int i = 0; i < _blockedCells.Count; i++)
         {
             _blockedSet.Add(_blockedCells[i]);
+        }
+
+        if (_customPlacementSet == null)
+        {
+            _customPlacementSet = new HashSet<Vector2Int>();
+        }
+        else
+        {
+            _customPlacementSet.Clear();
+        }
+
+        for (int i = 0; i < _customPlacementCells.Count; i++)
+        {
+            _customPlacementSet.Add(_customPlacementCells[i]);
         }
     }
 
@@ -89,5 +107,56 @@ public class MapWalkabilityData : ScriptableObject
     {
         _blockedCells.Clear();
         _blockedSet?.Clear();
+    }
+
+    public bool IsCustomPlacementCell(Vector2Int cell)
+    {
+        if (_customPlacementSet == null)
+        {
+            RebuildCache();
+        }
+
+        return _customPlacementSet.Contains(cell);
+    }
+
+    public void SetCustomPlacementCell(Vector2Int cell, bool allowed)
+    {
+        if (allowed)
+        {
+            if (_customPlacementSet == null)
+            {
+                RebuildCache();
+            }
+
+            if (_customPlacementSet.Add(cell))
+            {
+                _customPlacementCells.Add(cell);
+            }
+
+            return;
+        }
+
+        if (_customPlacementSet == null)
+        {
+            RebuildCache();
+        }
+
+        if (_customPlacementSet.Remove(cell))
+        {
+            for (int i = _customPlacementCells.Count - 1; i >= 0; i--)
+            {
+                if (_customPlacementCells[i] == cell)
+                {
+                    _customPlacementCells.RemoveAt(i);
+                    break;
+                }
+            }
+        }
+    }
+
+    public void ClearCustomPlacementCells()
+    {
+        _customPlacementCells.Clear();
+        _customPlacementSet?.Clear();
     }
 }

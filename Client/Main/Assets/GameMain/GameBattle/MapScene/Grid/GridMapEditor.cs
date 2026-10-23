@@ -2,7 +2,7 @@ using Dragon.Logic;
 using UnityEngine;
 
 /// <summary>
-/// 格子地图编辑器：阻挡绘制、地图预览，后续可扩展更多编辑功能。
+/// 格子地图编辑器：行走阻挡和自定义摆放区域的绘制。
 /// </summary>
 [ExecuteAlways]
 public class GridMapEditor : MonoBehaviour
@@ -12,7 +12,7 @@ public class GridMapEditor : MonoBehaviour
 
     [SerializeField] private MapWalkabilityData _walkabilityData;
     [SerializeField] private int _mapConfigId = 1;
-    [SerializeField] private bool _paintMode;
+    [SerializeField] private GridPaintMode _gridPaintMode = GridPaintMode.None;
 
     private DiamondGridSystem _editorPreviewGrid;
     private int _cachedMapConfigId = -1;
@@ -21,10 +21,10 @@ public class GridMapEditor : MonoBehaviour
     public int MapConfigId => _walkabilityData != null && _walkabilityData.MapConfigId > 0
         ? _walkabilityData.MapConfigId
         : _mapConfigId;
-    public bool PaintMode
+    public GridPaintMode GridPaintMode
     {
-        get => _paintMode;
-        set => _paintMode = value;
+        get => _gridPaintMode;
+        set => _gridPaintMode = value;
     }
 
     public static GridMapEditor FindUnder(Transform gridRoot)
@@ -125,3 +125,10 @@ public static class GridMapEditorBridge
 }
 
 public delegate MapData GridMapEditorMapLoader(int mapConfigId);
+
+public enum GridPaintMode
+{
+    None = 0,
+    WalkBlocked = 1,
+    CustomPlacement = 2,
+}

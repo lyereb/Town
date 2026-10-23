@@ -12,10 +12,13 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
     public const string ComponentName = "GridBlockedCellsGizmo";
 
     [SerializeField] private bool _drawStaticBlocked = true;
+    [SerializeField] private bool _drawCustomPlacement = true;
     [SerializeField] private bool _drawEntityBlocked = true;
     [SerializeField] private bool _drawCharacterOccupied = true;
     [SerializeField] private Color _staticFillColor = new Color(1f, 0.2f, 0.15f, 0.28f);
     [SerializeField] private Color _staticWireColor = new Color(1f, 0.3f, 0.2f, 0.95f);
+    [SerializeField] private Color _customPlacementFillColor = new Color(0.04f, 0.16f, 0.72f, 0.5f);
+    [SerializeField] private Color _customPlacementWireColor = new Color(0.02f, 0.12f, 0.55f, 1f);
     [SerializeField] private Color _entityFillColor = new Color(1f, 0.55f, 0.15f, 0.28f);
     [SerializeField] private Color _entityWireColor = new Color(1f, 0.65f, 0.2f, 0.95f);
     [SerializeField] private Color _characterFillColor = new Color(0.2f, 0.75f, 1f, 0.28f);
@@ -49,6 +52,21 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
         }
 
         Vector3 origin = MapGridUtility.GetGridWorldOrigin(transform);
+
+        if (_drawCustomPlacement)
+        {
+            CollectCustomPlacementCells(grid, _scratchCells);
+            for (int i = 0; i < _scratchCells.Count; i++)
+            {
+                GridBlockedCellGizmoRenderUtility.DrawBlockedCell(
+                    origin,
+                    grid,
+                    _scratchCells[i],
+                    _customPlacementFillColor,
+                    _customPlacementWireColor,
+                    _cellCorners);
+            }
+        }
 
         if (_drawStaticBlocked)
         {
@@ -221,6 +239,34 @@ public class GridBlockedCellsGizmoDrawer : MonoBehaviour
         for (int i = 0; i < blockedCells.Count; i++)
         {
             results.Add(blockedCells[i]);
+        }
+    }
+
+    private void CollectCustomPlacementCells(DiamondGridSystem grid, List<Vector2Int> results)
+    {
+        results.Clear();
+
+        IReadOnlyCollection<Vector2Int> placementCells = grid.CustomPlacementCells;
+        if (placementCells != null && placementCells.Count > 0)
+        {
+            foreach (Vector2Int cell in placementCells)
+            {
+                results.Add(cell);
+            }
+
+            return;
+        }
+
+        GridMapEditor editor = FindGridMapEditor();
+        if (editor?.WalkabilityData == null)
+        {
+            return;
+        }
+
+        IReadOnlyList<Vector2Int> cells = editor.WalkabilityData.CustomPlacementCells;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            results.Add(cells[i]);
         }
     }
 

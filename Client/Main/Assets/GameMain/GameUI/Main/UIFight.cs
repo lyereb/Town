@@ -117,6 +117,32 @@ public class UIFight : UIBase<UIFightData>
     }
 
     /// <summary>
+    /// 打开自定义建造界面（绑定按钮 OnClick）。从 main_fight 切到 main_custom。
+    /// </summary>
+    public void OnOpenCustomBuild()
+    {
+        OpenCustomBuildAsync().Forget();
+    }
+
+    private async UniTaskVoid OpenCustomBuildAsync()
+    {
+        await GameUIManager.Instance.OpenMainUI<UICustom, UICustomData>(UICustom.UIAddress, new UICustomData());
+    }
+
+    /// <summary>
+    /// 打开出行界面（绑定按钮 OnClick）。从 main_fight 切到 main_voyage。
+    /// </summary>
+    public void OnOpenVoyage()
+    {
+        OpenVoyageAsync().Forget();
+    }
+
+    private async UniTaskVoid OpenVoyageAsync()
+    {
+        await GameUIManager.Instance.OpenMainUI<UIVoyage, UIVoyageData>(UIVoyage.UIAddress, new UIVoyageData());
+    }
+
+    /// <summary>
     /// 打开/关闭表情框（绑定 ShowEmoji 按钮 OnClick）。
     /// </summary>
     public void OnEmoji()

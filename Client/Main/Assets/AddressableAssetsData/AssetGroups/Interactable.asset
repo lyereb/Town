@@ -17,40 +17,71 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 934f689019d4aa54094b8042414ae0a6
   m_SerializeEntries:
+  - m_GUID: e5d8e427604a25142b193fe33e8cf433
+    m_Address: CustomBuilding
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1eb228e470c1d8140b9dcb6a2fecfba2
     m_Address: Building_2001
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3524f5e261b1b5446a1d8e19d9142e23
     m_Address: Building_1003
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4f661e071a13adf479d878529941c789
     m_Address: Building_9001
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 51f53a69d3f84b746b86df87f138a95b
+    m_Address: Building_5008
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52414ddc0d939a74caee291ad99dbfc0
+    m_Address: Building_5007
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a9b71f9db11c344b8d664eec852cb1e
+    m_Address: Building_5005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 673c43f3d7ec5154e984a24d0429cce7
     m_Address: Building_4001
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 76e994bc83cc5a042840f2d8deb25169
     m_Address: Building_1004
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78a4248eafb6657449dbd9b9f6c7d2c4
     m_Address: Building_4002
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7aeb23468ac5d994491d94bb33874a6e
     m_Address: Building_2002
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 822d0fa6e7484a743931d296f21d0953
     m_Address: Building_1001
@@ -61,32 +92,86 @@ MonoBehaviour:
   - m_GUID: 83532b851ff6fa049b53918f95f0449a
     m_Address: Building_3001
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8475351865dba3f4db3fbadcb783ca28
+    m_Address: Building_5003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8672444a3ae29ba49a173e3d1425b719
+    m_Address: Building_5001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 936c491e82363b244bfa103e92e73524
+    m_Address: Building_5011
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a5077d36223da4e448897eb93994c8e7
     m_Address: Foundation_1001
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a990569931abd3e428293e38c8357ee3
+    m_Address: Building_5002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0c57fd43c863b7429dd4074c0a40e3f
+    m_Address: Building_5006
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b3adc2dcf7fda264ebb262b59e3d2223
     m_Address: Building_4003
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e47c5ba93a9cdd7469eef75a08c377ed
     m_Address: Building_1002
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e607f6dad4b773f4c84e1cb6e6b01a8a
     m_Address: Building_9002
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f2cbb16ffc64a9e4c92a2a7942f29ebd
     m_Address: Building_1005
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7225fcf1471f5e4596ca31f60aee009
+    m_Address: Building_5010
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc97c854a65bfea4aa6fa1bb305dbce1
+    m_Address: Building_5004
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fcc0e5da9b088a44db2882f87f77e348
+    m_Address: Building_5009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Prefab
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 2b5d540c8d897c64cba2737b3f17c535, type: 2}

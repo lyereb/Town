@@ -7,13 +7,13 @@ public class GridMapEditorEditor : Editor
 {
     private SerializedProperty _walkabilityDataProp;
     private SerializedProperty _mapConfigIdProp;
-    private SerializedProperty _paintModeProp;
+    private SerializedProperty _gridPaintModeProp;
 
     private void OnEnable()
     {
         _walkabilityDataProp = serializedObject.FindProperty("_walkabilityData");
         _mapConfigIdProp = serializedObject.FindProperty("_mapConfigId");
-        _paintModeProp = serializedObject.FindProperty("_paintMode");
+        _gridPaintModeProp = serializedObject.FindProperty("_gridPaintMode");
     }
 
     public override void OnInspectorGUI()
@@ -38,7 +38,8 @@ public class GridMapEditorEditor : Editor
         }
         else
         {
-            EditorGUILayout.LabelField("Blocked Cells", editor.WalkabilityData.BlockedCells.Count.ToString());
+            EditorGUILayout.LabelField("行走阻挡", editor.WalkabilityData.BlockedCells.Count.ToString());
+            EditorGUILayout.LabelField("可摆放区域", editor.WalkabilityData.CustomPlacementCells.Count.ToString());
         }
 
         EditorGUILayout.Space();
@@ -53,21 +54,20 @@ public class GridMapEditorEditor : Editor
             MapGridSnapEditorUtility.SnapSelection();
         }
 
-        EditorGUILayout.PropertyField(_paintModeProp, new GUIContent("Paint Mode（Scene 手动画格）"));
-
-        if (_paintModeProp.boolValue)
+        string[] paintModeLabels = { "关闭", "行走阻挡", "可摆放区域" };
+        int paintModeIndex = Mathf.Clamp(_gridPaintModeProp.enumValueIndex, 0, paintModeLabels.Length - 1);
+        int nextPaintMode = EditorGUILayout.Popup("绘制模式", paintModeIndex, paintModeLabels);
+        if (nextPaintMode != paintModeIndex)
         {
-            EditorGUILayout.HelpBox(
-                "在 Scene 视图中：\n" +
-                "• 左键点击/拖拽：标记不可走\n" +
-                "• Shift + 左键：擦除\n" +
-                "• 需保持当前对象选中",
-                MessageType.None);
+            _gridPaintModeProp.enumValueIndex = nextPaintMode;
         }
+
+        GridPaintMode paintMode = (GridPaintMode)nextPaintMode;
+        EditorGUILayout.HelpBox(GetPaintModeHelp(paintMode), MessageType.None);
 
         EditorGUILayout.HelpBox(
             "通过 Tools/Map/Create GridMap Editor 创建 MapGridRoot。\n" +
-            "Gizmo 颜色：DiamondGridGizmo（格子线）、GridBlockedCellsGizmo（阻挡/占地）。",
+            "Gizmo：红格是行走阻挡，蓝格是可自定义摆放区域。",
             MessageType.None);
 
         using (new EditorGUILayout.HorizontalScope())
@@ -86,15 +86,20 @@ public class GridMapEditorEditor : Editor
         EditorGUILayout.Space();
         using (new EditorGUILayout.HorizontalScope())
         {
-            if (GUILayout.Button("清空全部阻挡"))
+            if (GUILayout.Button("清空行走阻挡"))
             {
-                ClearAllBlocked(editor);
+                ClearWalkBlocked(editor);
             }
 
-            if (GUILayout.Button("刷新地图 Gizmo"))
+            if (GUILayout.Button("清空摆放区域"))
             {
-                MapWalkabilityEditorUtility.RefreshMapGridGizmos();
+                ClearCustomPlacement(editor);
             }
+        }
+
+        if (GUILayout.Button("刷新地图 Gizmo"))
+        {
+            MapWalkabilityEditorUtility.RefreshMapGridGizmos();
         }
 
         serializedObject.ApplyModifiedProperties();
@@ -103,7 +108,7 @@ public class GridMapEditorEditor : Editor
     private void OnSceneGUI()
     {
         GridMapEditor editor = (GridMapEditor)target;
-        if (!editor.PaintMode || editor.WalkabilityData == null)
+        if (editor.GridPaintMode == GridPaintMode.None || editor.WalkabilityData == null)
         {
             return;
         }
@@ -114,9 +119,10 @@ public class GridMapEditorEditor : Editor
             HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
         }
 
+        bool painting = !currentEvent.shift;
         if (TryPickCell(editor, currentEvent.mousePosition, out Vector2Int hoverCell))
         {
-            DrawHoverCell(editor, hoverCell, !currentEvent.shift);
+            DrawHoverCell(editor, hoverCell, painting);
         }
 
         if (currentEvent.alt)
@@ -140,21 +146,56 @@ public class GridMapEditorEditor : Editor
             return;
         }
 
-        bool shouldBlock = !currentEvent.shift;
-        MapWalkabilityData data = editor.WalkabilityData;
-        bool alreadyBlocked = data.IsBlocked(cell);
-        if (shouldBlock == alreadyBlocked)
+        if (!PaintCell(editor, cell, painting))
         {
             currentEvent.Use();
             return;
         }
 
-        Undo.RecordObject(data, shouldBlock ? "Paint Blocked Cell" : "Erase Blocked Cell");
-        data.SetBlocked(cell, shouldBlock);
-        data.RebuildCache();
-        EditorUtility.SetDirty(data);
         currentEvent.Use();
         SceneView.RepaintAll();
+    }
+
+    private static string GetPaintModeHelp(GridPaintMode paintMode)
+    {
+        switch (paintMode)
+        {
+            case GridPaintMode.WalkBlocked:
+                return "行走阻挡：左键点击或拖拽标记不可走，Shift + 左键擦除。需保持当前对象选中。";
+            case GridPaintMode.CustomPlacement:
+                return "可摆放区域：左键点击或拖拽标记可以自定义摆放，Shift + 左键擦除。需保持当前对象选中。";
+            default:
+                return "绘制已关闭。切换绘制模式后，在 Scene 视图里涂格子。";
+        }
+    }
+
+    private static bool PaintCell(GridMapEditor editor, Vector2Int cell, bool painting)
+    {
+        MapWalkabilityData data = editor.WalkabilityData;
+        if (editor.GridPaintMode == GridPaintMode.WalkBlocked)
+        {
+            if (data.IsBlocked(cell) == painting)
+            {
+                return false;
+            }
+
+            Undo.RecordObject(data, painting ? "Paint Blocked Cell" : "Erase Blocked Cell");
+            data.SetBlocked(cell, painting);
+        }
+        else
+        {
+            if (data.IsCustomPlacementCell(cell) == painting)
+            {
+                return false;
+            }
+
+            Undo.RecordObject(data, painting ? "Paint Custom Placement Cell" : "Erase Custom Placement Cell");
+            data.SetCustomPlacementCell(cell, painting);
+        }
+
+        data.RebuildCache();
+        EditorUtility.SetDirty(data);
+        return true;
     }
 
     private static bool TryPickCell(GridMapEditor editor, Vector2 guiPosition, out Vector2Int cell)
@@ -168,7 +209,7 @@ public class GridMapEditorEditor : Editor
         return editor.TryPickCellFromWorld(worldPoint, out cell);
     }
 
-    private static void DrawHoverCell(GridMapEditor editor, Vector2Int cell, bool willBlock)
+    private static void DrawHoverCell(GridMapEditor editor, Vector2Int cell, bool willPaint)
     {
         DiamondGridSystem grid = editor.ResolveGrid();
         if (grid == null)
@@ -185,12 +226,27 @@ public class GridMapEditorEditor : Editor
         Vector3 bottom = origin + (Vector3)corners[2];
         Vector3 left = origin + (Vector3)corners[3];
 
-        Color fillColor = willBlock
-            ? new Color(1f, 0.85f, 0.2f, 0.22f)
-            : new Color(0.2f, 0.9f, 1f, 0.22f);
-        Color wireColor = willBlock
-            ? new Color(1f, 0.85f, 0.2f, 0.95f)
-            : new Color(0.2f, 0.9f, 1f, 0.95f);
+        bool customPlacement = editor.GridPaintMode == GridPaintMode.CustomPlacement;
+        Color fillColor;
+        Color wireColor;
+        if (customPlacement)
+        {
+            fillColor = willPaint
+                ? new Color(0.04f, 0.16f, 0.72f, 0.5f)
+                : new Color(0.2f, 0.9f, 1f, 0.22f);
+            wireColor = willPaint
+                ? new Color(0.02f, 0.12f, 0.55f, 1f)
+                : new Color(0.2f, 0.9f, 1f, 0.95f);
+        }
+        else
+        {
+            fillColor = willPaint
+                ? new Color(1f, 0.85f, 0.2f, 0.22f)
+                : new Color(0.2f, 0.9f, 1f, 0.22f);
+            wireColor = willPaint
+                ? new Color(1f, 0.85f, 0.2f, 0.95f)
+                : new Color(0.2f, 0.9f, 1f, 0.95f);
+        }
 
         Handles.color = fillColor;
         Handles.DrawAAConvexPolygon(top, right, bottom, left);
@@ -218,7 +274,7 @@ public class GridMapEditorEditor : Editor
         }
     }
 
-    private static void ClearAllBlocked(GridMapEditor editor)
+    private static void ClearWalkBlocked(GridMapEditor editor)
     {
         if (editor.WalkabilityData == null)
         {
@@ -227,6 +283,20 @@ public class GridMapEditorEditor : Editor
 
         Undo.RecordObject(editor.WalkabilityData, "Clear Walkability");
         editor.WalkabilityData.ClearBlockedCells();
+        editor.WalkabilityData.RebuildCache();
+        EditorUtility.SetDirty(editor.WalkabilityData);
+        SceneView.RepaintAll();
+    }
+
+    private static void ClearCustomPlacement(GridMapEditor editor)
+    {
+        if (editor.WalkabilityData == null)
+        {
+            return;
+        }
+
+        Undo.RecordObject(editor.WalkabilityData, "Clear Custom Placement");
+        editor.WalkabilityData.ClearCustomPlacementCells();
         editor.WalkabilityData.RebuildCache();
         EditorUtility.SetDirty(editor.WalkabilityData);
         SceneView.RepaintAll();
