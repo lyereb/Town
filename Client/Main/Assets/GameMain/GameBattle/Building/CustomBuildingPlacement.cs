@@ -61,6 +61,11 @@ public class CustomBuildingPlacement : MonoBehaviour
             _cellPrefab.gameObject.SetActive(false);
         }
 
+        if (_buildingRenderer != null)
+        {
+            _buildingRenderer.enabled = false;
+        }
+
         EnsureEventCamera();
     }
 
@@ -361,13 +366,31 @@ public class CustomBuildingPlacement : MonoBehaviour
         Color color = _buildingRenderer.color;
         color.a = Mathf.Clamp01(_previewAlpha);
         _buildingRenderer.color = color;
+        _buildingRenderer.enabled = false;
         if (string.IsNullOrEmpty(config.SpriteName))
         {
             Debug.LogWarning($"[CustomBuildingPlacement] Sprite name is empty. id={config.Id}");
             return;
         }
 
-        SpriteLoader.Instance.SetSpriteRenderer(_buildingRenderer, config.SpriteName);
+        int buildingId = config.Id;
+        string spriteName = config.SpriteName;
+        ResourceManager.Instance.LoadAsync<Sprite>(
+            spriteName,
+            sprite =>
+            {
+                if (_buildingRenderer == null || BuildingId != buildingId)
+                {
+                    return;
+                }
+
+                _buildingRenderer.sprite = sprite;
+                _buildingRenderer.enabled = sprite != null;
+            },
+            exception =>
+            {
+                Debug.LogError($"[CustomBuildingPlacement] Load sprite failed. id={buildingId}, error={exception.Message}");
+            });
     }
 
     private bool ContainsWorldPoint(Vector2 world)

@@ -74,6 +74,8 @@ public partial class Entity : FSMHostBase<EntityStateCode>
                 return false;
             }
 
+            // 先藏起来，等登记到场景并写上坐标后再显示，避免在原点闪一帧。
+            Skin.SetActive(false);
             BindSkinComponents();
             SetupController();
 

@@ -154,8 +154,9 @@ public class EntityManager
         }
 
         entity.Skin.transform.SetParent(parent, false);
-        SyncEntitySkinTransform(entity);
         _entitySkinMap[entity] = entity.Skin;
+        SyncEntitySkinTransform(entity);
+        entity.Skin.SetActive(true);
     }
 
     private void UnregisterAndDestroyEntitySkin(Entity entity)
