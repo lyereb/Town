@@ -113,7 +113,26 @@ public class CustomBuildingPlacement : MonoBehaviour
         ApplyAnchor(grid, grid.GetAnchorFromWorld(new Vector2(worldPosition.x, worldPosition.y), _gridX, _gridY));
     }
 
-    /// <summary>确认摆放（绑定确认按钮 OnClick）。清理预览，并由外部记录结果。</summary>
+    /// <summary>长按已经按住时，预览生成后直接接着拖，不必再点一次。</summary>
+    public void GrabHeldPointer()
+    {
+        if (!_active || _dragging || !TryGetHeldPointer(out int pointerId, out Vector2 screen))
+        {
+            return;
+        }
+
+        if (IsPointerOverButtons(screen) || !TryScreenToWorld(screen, out Vector2 world))
+        {
+            return;
+        }
+
+        _dragging = true;
+        _pointerId = pointerId;
+        _grabOffset = world - (Vector2)transform.position;
+        IsDragging = true;
+    }
+
+    /// <summary>确认摆放（绑定确认按钮 OnClick）。由外部决定生成建筑或留下预览。</summary>
     public void OnConfirm()
     {
         if (!_active)
@@ -122,7 +141,6 @@ public class CustomBuildingPlacement : MonoBehaviour
         }
 
         Confirmed?.Invoke(this);
-        Destroy(gameObject);
     }
 
     /// <summary>取消摆放（绑定取消按钮 OnClick）。</summary>
@@ -414,6 +432,40 @@ public class CustomBuildingPlacement : MonoBehaviour
             ? canvas.worldCamera
             : null;
         return RectTransformUtility.RectangleContainsScreenPoint(rect, screenPoint, uiCamera);
+    }
+
+    private static bool TryGetHeldPointer(out int pointerId, out Vector2 screen)
+    {
+        if (Input.touchCount > 0)
+        {
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                Touch touch = Input.GetTouch(i);
+                if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+                {
+                    continue;
+                }
+
+                pointerId = touch.fingerId;
+                screen = touch.position;
+                return true;
+            }
+
+            pointerId = -1;
+            screen = default;
+            return false;
+        }
+
+        if (Input.GetMouseButton(0))
+        {
+            pointerId = -1;
+            screen = Input.mousePosition;
+            return true;
+        }
+
+        pointerId = -1;
+        screen = default;
+        return false;
     }
 
     private bool TryReadPointer(out int pointerId, out Vector2 screen, out bool pressed, out bool released)

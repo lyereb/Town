@@ -52,6 +52,11 @@ namespace Dragon.Logic
 
         public Character LocalControlledEntity => BattleSession?.LocalControlledEntity;
 
+        private readonly SceneEntityPointer _sceneEntityPointer = new SceneEntityPointer();
+
+        private CustomPlacementAreaView _customPlacementArea;
+        private bool _showCustomPlacementArea;
+
         private bool _isEntityLoaded;
 
         private readonly List<HomeAreaHandler> _homeAreaHandlers = new List<HomeAreaHandler>();
@@ -77,6 +82,7 @@ namespace Dragon.Logic
         {
             _isEntityLoaded = false;
             CustomBuildingPlacementSession?.Stop();
+            _sceneEntityPointer.Cancel();
             CameraManager?.Clear();
             Lighting2DManager?.Clear();
             Debug.Log("[MapSceneManager] Clear");
@@ -85,6 +91,8 @@ namespace Dragon.Logic
         public void Update(float deltaTime)
         {
             CustomBuildingPlacementSession?.Tick();
+            SyncCustomPlacementArea();
+            TickSceneEntityPointer();
             if (!_isEntityLoaded || EntityManager == null)
             {
                 return;
@@ -112,6 +120,46 @@ namespace Dragon.Logic
             LoadSceneAndSpawnInternalAsync(sceneId, localNetworkPlayerId, loadSceneMode).Forget();
         }
 
+        private void TickSceneEntityPointer()
+        {
+            if (CustomBuildingPlacementSession != null && CustomBuildingPlacementSession.IsActive)
+            {
+                _sceneEntityPointer.Cancel();
+                return;
+            }
+
+            _sceneEntityPointer.Tick(DiamondGridSystem);
+        }
+
+        public void SetCustomPlacementAreaVisible(bool visible)
+        {
+            _showCustomPlacementArea = visible;
+            _customPlacementArea?.SetVisible(visible);
+        }
+
+        public void TryBeginMoveCustomBuilding(Entity entity)
+        {
+            if (!_showCustomPlacementArea || CustomBuildingPlacementSession == null || CustomBuildingPlacementSession.IsActive)
+            {
+                return;
+            }
+
+            if (entity is not Building building
+                || building.IsDead
+                || building.Data?.Config == null
+                || !building.Data.Config.IsCustomBuilding)
+            {
+                return;
+            }
+
+            CustomBuildingPlacementSession.BeginMove(building);
+        }
+
+        private void SyncCustomPlacementArea()
+        {
+            _customPlacementArea?.SetVisible(_showCustomPlacementArea);
+        }
+
         public bool SetLocalControlledEntity(Character character)
         {
             if (BattleSession == null)
@@ -136,6 +184,7 @@ namespace Dragon.Logic
         {
             _isEntityLoaded = false;
             CustomBuildingPlacementSession?.Stop();
+            _sceneEntityPointer.Cancel();
 
             ClearHomeAreaHandlers();
             EntityManager?.Clear();
@@ -147,6 +196,8 @@ namespace Dragon.Logic
             CameraManager = null;
             Lighting2DManager = null;
             DiamondGridSystem = null;
+            _showCustomPlacementArea = false;
+            _customPlacementArea = null;
             ClearMapGridRoot();
             MapData = null;
 
@@ -215,6 +266,8 @@ namespace Dragon.Logic
 
             gridRoot.BindRuntimeGrid(DiamondGridSystem, MapData);
             gridRoot.ApplyWalkability(DiamondGridSystem);
+            _customPlacementArea = CustomPlacementAreaView.Ensure(gridRoot.transform);
+            _customPlacementArea.Rebuild(DiamondGridSystem);
             Debug.Log(
                 $"[MapSceneManager] Loaded map walkability, blockedCells={gridRoot.GridMapEditor?.WalkabilityData?.BlockedCells.Count ?? 0}");
         }

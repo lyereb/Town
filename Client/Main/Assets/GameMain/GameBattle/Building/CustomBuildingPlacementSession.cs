@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using Dragon.Library;
 using Dragon.Logic;
 using Dragon.Resource;
 using UnityEngine;
@@ -6,20 +8,27 @@ using UnityEngine.EventSystems;
 
 /// <summary>
 /// 自定义建造的摆放过程。由 <see cref="MapSceneManager"/> 持有并每帧驱动。
-/// 商店选中建筑后生成预览，确认时打日志并清掉，取消或点到其他界面也清掉。
+/// 商店选中建筑后生成预览。长按已有自定义建筑时先藏起原建筑再生成预览。
+/// 确认时能放就落成建筑，不能放就提示并留下预览。取消、点到其他界面或离开自定义界面时清掉预览；若是在移动旧建筑，则把它放回原位。
 /// </summary>
 public class CustomBuildingPlacementSession
 {
     public const string PrefabAddress = "CustomBuilding";
 
     private const string EntityRootName = "EntityRoot";
+    private const string InvalidPlacementMessage = "这里不能摆放";
 
     private readonly List<RaycastResult> _raycastResults = new List<RaycastResult>();
 
     private CustomBuildingPlacement _placement;
+    private Building _movingBuilding;
+    private Vector3 _spawnWorldPosition;
+    private bool _continueHeldDrag;
     private int _requestVersion;
     private bool _waiting;
     private bool _ignoreUntilRelease;
+
+    public bool IsActive => _waiting || _placement != null;
 
     public void Begin(int buildingId)
     {
@@ -30,37 +39,25 @@ public class CustomBuildingPlacementSession
         }
 
         StopActive();
-        int version = _requestVersion;
-        _waiting = true;
-        _ignoreUntilRelease = true;
-        ResourceManager.Instance.LoadAsync<GameObject>(
-            PrefabAddress,
-            prefab =>
-            {
-                if (version != _requestVersion)
-                {
-                    return;
-                }
+        _continueHeldDrag = false;
+        BeginAt(buildingId, GetSpawnWorldPosition());
+    }
 
-                _waiting = false;
-                if (prefab == null)
-                {
-                    Debug.LogError($"[CustomBuildingPlacement] Prefab is missing. address={PrefabAddress}");
-                    return;
-                }
+    public void BeginMove(Building building)
+    {
+        if (building?.Data?.Config == null || building.IsDead || !building.Data.Config.IsCustomBuilding)
+        {
+            Debug.LogWarning("[CustomBuildingPlacement] BeginMove ignored, building cannot be moved.");
+            return;
+        }
 
-                Spawn(prefab, buildingId);
-            },
-            exception =>
-            {
-                if (version != _requestVersion)
-                {
-                    return;
-                }
-
-                _waiting = false;
-                Debug.LogError($"[CustomBuildingPlacement] Load fail. address={PrefabAddress}, error={exception.Message}");
-            });
+        int buildingId = building.Data.Config.Id;
+        Vector3 logicPosition = building.Data.Position.LogicPosition;
+        StopActive();
+        _movingBuilding = building;
+        Lift(building);
+        _continueHeldDrag = true;
+        BeginAt(buildingId, logicPosition);
     }
 
     public void Stop()
@@ -110,13 +107,18 @@ public class CustomBuildingPlacementSession
         {
             Debug.LogError("[CustomBuildingPlacement] Prefab has no CustomBuildingPlacement.");
             Object.Destroy(instance);
+            RestoreMovingBuilding();
             return;
         }
 
         _placement = placement;
         placement.Confirmed += OnConfirmed;
         placement.Canceled += OnCanceled;
-        placement.Begin(buildingId, GetSpawnWorldPosition());
+        placement.Begin(buildingId, _spawnWorldPosition);
+        if (_continueHeldDrag)
+        {
+            placement.GrabHeldPointer();
+        }
     }
 
     private void OnConfirmed(CustomBuildingPlacement placement)
@@ -126,18 +128,160 @@ public class CustomBuildingPlacementSession
             return;
         }
 
-        Debug.Log(
-            $"[CustomBuildingPlacement] Confirm buildingId={placement.BuildingId}, " +
-            $"logicPosition={placement.LogicPosition}, anchor={placement.Anchor}, canPlace={placement.CanPlace}");
-        _placement = null;
+        if (!placement.CanPlace)
+        {
+            if (GameCenter.ToastManager == null)
+            {
+                Debug.LogWarning("[CustomBuildingPlacement] ToastManager is missing.");
+                return;
+            }
+
+            GameCenter.ToastManager.Show(InvalidPlacementMessage);
+            return;
+        }
+
+        int buildingId = placement.BuildingId;
+        Vector3 logicPosition = placement.LogicPosition;
+        bool moving = _movingBuilding != null;
+        Detach(placement);
+        Object.Destroy(placement.gameObject);
+        if (moving)
+        {
+            PlaceMovingBuilding(logicPosition);
+            return;
+        }
+
+        PlaceBuildingAsync(buildingId, logicPosition).Forget();
+    }
+
+    private async UniTaskVoid PlaceBuildingAsync(int buildingId, Vector3 logicPosition)
+    {
+        Building building = await EntitySpawnner.SpawnBuildingAsync(buildingId, logicPosition, false, 0f);
+        if (building == null)
+        {
+            Debug.LogError($"[CustomBuildingPlacement] Spawn fail, buildingId={buildingId}");
+            return;
+        }
+
+        EntityManager entityManager = MapSceneManager.Instance?.EntityManager;
+        if (entityManager == null)
+        {
+            building.Uninitialize();
+            if (building.Skin != null)
+            {
+                Object.Destroy(building.Skin);
+            }
+
+            Debug.LogWarning("[CustomBuildingPlacement] EntityManager is missing.");
+            return;
+        }
+
+        entityManager.AddEntity(building);
+    }
+
+    private void Detach(CustomBuildingPlacement placement)
+    {
+        placement.Confirmed -= OnConfirmed;
+        placement.Canceled -= OnCanceled;
+        if (_placement == placement)
+        {
+            _placement = null;
+        }
     }
 
     private void OnCanceled(CustomBuildingPlacement placement)
     {
-        if (placement == _placement)
+        if (placement != _placement)
         {
-            _placement = null;
+            return;
         }
+
+        _placement = null;
+        RestoreMovingBuilding();
+    }
+
+    private void BeginAt(int buildingId, Vector3 worldPosition)
+    {
+        if (buildingId <= 0)
+        {
+            RestoreMovingBuilding();
+            return;
+        }
+
+        _spawnWorldPosition = worldPosition;
+        int version = _requestVersion;
+        _waiting = true;
+        _ignoreUntilRelease = true;
+        ResourceManager.Instance.LoadAsync<GameObject>(
+            PrefabAddress,
+            prefab =>
+            {
+                if (version != _requestVersion)
+                {
+                    return;
+                }
+
+                _waiting = false;
+                if (prefab == null)
+                {
+                    Debug.LogError($"[CustomBuildingPlacement] Prefab is missing. address={PrefabAddress}");
+                    RestoreMovingBuilding();
+                    return;
+                }
+
+                Spawn(prefab, buildingId);
+            },
+            exception =>
+            {
+                if (version != _requestVersion)
+                {
+                    return;
+                }
+
+                _waiting = false;
+                Debug.LogError($"[CustomBuildingPlacement] Load fail. address={PrefabAddress}, error={exception.Message}");
+                RestoreMovingBuilding();
+            });
+    }
+
+    private static void Lift(Building building)
+    {
+        MapSceneManager.Instance?.DiamondGridSystem?.UnregisterEntity(building);
+        building.SetSkinVisible(false);
+    }
+
+    private void PlaceMovingBuilding(Vector3 logicPosition)
+    {
+        Building building = _movingBuilding;
+        _movingBuilding = null;
+        if (building?.Data?.Position == null)
+        {
+            return;
+        }
+
+        Vector3 position = logicPosition;
+        position.z = building.Data.Position.LogicPosition.z;
+        building.Data.Position.SetLogicPosition(position);
+        ShowBuilding(building);
+    }
+
+    private void RestoreMovingBuilding()
+    {
+        Building building = _movingBuilding;
+        _movingBuilding = null;
+        if (building == null)
+        {
+            return;
+        }
+
+        ShowBuilding(building);
+    }
+
+    private static void ShowBuilding(Building building)
+    {
+        building.SetSkinVisible(true);
+        MapSceneManager.Instance?.DiamondGridSystem?.RegisterEntity(building, true);
+        MapSceneManager.Instance?.EntityManager?.SyncEntitySkinTransform(building);
     }
 
     private bool IsOtherUi(Vector2 screen)
@@ -167,6 +311,8 @@ public class CustomBuildingPlacementSession
     {
         _requestVersion++;
         _waiting = false;
+        _continueHeldDrag = false;
+        RestoreMovingBuilding();
         if (_placement == null)
         {
             return;

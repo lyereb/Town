@@ -467,6 +467,24 @@ namespace Dragon.Logic
             return false;
         }
 
+        public void CollectOccupants(Vector2Int cell, List<Entity> results)
+        {
+            results.Clear();
+            if (!_cellOccupants.TryGetValue(cell, out List<Entity> occupants))
+            {
+                return;
+            }
+
+            for (int i = 0; i < occupants.Count; i++)
+            {
+                Entity occupant = occupants[i];
+                if (occupant != null)
+                {
+                    results.Add(occupant);
+                }
+            }
+        }
+
         /// <summary>
         /// 根据 LogicPosition（footprint 几何中心）反算锚点。
         /// </summary>

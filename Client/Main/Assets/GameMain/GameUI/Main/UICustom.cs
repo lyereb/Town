@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Dragon.GameUI;
 using Dragon.Library;
+using Dragon.Logic;
 using UnityEngine;
 
 public class UICustomData : UIBaseData
@@ -20,10 +21,13 @@ public class UICustom : UIBase<UICustomData>
 
     protected override void Show(UICustomData data)
     {
+        MapSceneManager.Instance.SetCustomPlacementAreaVisible(true);
     }
 
     public override void Hide()
     {
+        MapSceneManager.Instance.CustomBuildingPlacementSession?.Stop();
+        MapSceneManager.Instance.SetCustomPlacementAreaVisible(false);
     }
 
     /// <summary>打开建造商店（绑定商店按钮 OnClick）。</summary>
