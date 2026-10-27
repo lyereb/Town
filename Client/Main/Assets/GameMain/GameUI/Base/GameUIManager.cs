@@ -38,6 +38,8 @@ namespace Dragon.GameUI
         private readonly Dictionary<string, UIBase> _singleUICache = new Dictionary<string, UIBase>();
         private string _currentMainUIName;
 
+        public string CurrentMainUIName => _currentMainUIName;
+
         public async UniTask OpenMainUI<T, TData>(string uiName, TData data)
             where T : UIBase<TData>
             where TData : UIBaseData

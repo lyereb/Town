@@ -23,6 +23,7 @@ public sealed partial class foundation : Luban.BeanBase
         { if(!_buf["gridX"].IsNumber) { throw new SerializationException(); }  GridX = _buf["gridX"]; }
         { if(!_buf["gridY"].IsNumber) { throw new SerializationException(); }  GridY = _buf["gridY"]; }
         { if(!_buf["isRigidBody"].IsBoolean) { throw new SerializationException(); }  IsRigidBody = _buf["isRigidBody"]; }
+        { if(!_buf["canInteract"].IsBoolean) { throw new SerializationException(); }  CanInteract = _buf["canInteract"]; }
         { if(!_buf["prefabName"].IsString) { throw new SerializationException(); }  PrefabName = _buf["prefabName"]; }
         { var __json0 = _buf["buildingList"]; if(!__json0.IsArray) { throw new SerializationException(); } BuildingList = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  BuildingList.Add(__v0); }   }
         { if(!_buf["interactButtonHeight"].IsNumber) { throw new SerializationException(); }  InteractButtonHeight = _buf["interactButtonHeight"]; }
@@ -58,6 +59,10 @@ public sealed partial class foundation : Luban.BeanBase
     /// </summary>
     public readonly bool IsRigidBody;
     /// <summary>
+    /// 是否可以交互
+    /// </summary>
+    public readonly bool CanInteract;
+    /// <summary>
     /// 资源名称
     /// </summary>
     public readonly string PrefabName;
@@ -86,6 +91,7 @@ public sealed partial class foundation : Luban.BeanBase
         + "gridX:" + GridX + ","
         + "gridY:" + GridY + ","
         + "isRigidBody:" + IsRigidBody + ","
+        + "canInteract:" + CanInteract + ","
         + "prefabName:" + PrefabName + ","
         + "buildingList:" + Luban.StringUtil.CollectionToString(BuildingList) + ","
         + "interactButtonHeight:" + InteractButtonHeight + ","

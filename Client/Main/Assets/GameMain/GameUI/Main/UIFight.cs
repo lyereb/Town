@@ -13,6 +13,8 @@ public class UIFightData : UIBaseData
 
 public class UIFight : UIBase<UIFightData>
 {
+    public const string UIAddress = "main_fight";
+
     private const int MaxMiniMessageCount = 2;
 
     [SerializeField] private UIChatRoom _chatRoomPanel;

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5390150316492469216}
   - component: {fileID: 4966917199253373358}
-  - component: {fileID: -7429170681086562831}
   m_Layer: 0
   m_Name: Building_5008
   m_TagString: Untagged
@@ -42,21 +41,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3066768717773289412}
   m_CullTransparentMesh: 1
---- !u!114 &-7429170681086562831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066768717773289412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86a40f5216af2304a8377a1a267abc24, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _gridX: 1
-  _gridY: 1
-  _isBlocked: 0
 --- !u!1 &3357434564206757406
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@
     "gridX": 2,
     "gridY": 2,
     "isRigidBody": false,
+    "canInteract": true,
     "prefabName": "Foundation_1001",
     "buildingList": [
       2001,

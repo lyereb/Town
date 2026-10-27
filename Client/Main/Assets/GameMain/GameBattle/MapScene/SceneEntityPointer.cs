@@ -4,13 +4,19 @@ using UnityEngine.EventSystems;
 
 namespace Dragon.Logic
 {
+    public enum ScenePointerGesture
+    {
+        Press,
+        LongPress,
+    }
+
     /// <summary>
     /// 场景实体点选。不使用碰撞体，把屏幕点转成菱形格子，再查格子占用。
-    /// 短按和长按点到实体时打日志。自定义界面里长按自定义建筑会进入移动摆放。
+    /// 只负责识别按下和长按，并把这一格上的实体交给 <see cref="MapSceneManager"/> 按当前界面处理。
     /// </summary>
     public class SceneEntityPointer
     {
-        private const float LongPressSeconds = 0.3f;
+        public const float LongPressSeconds = 0.3f;
         private const float DragThreshold = 25f;
         private const string SceneCatcherName = "TouchSwipeMoveInput";
 
@@ -37,6 +43,7 @@ namespace Dragon.Logic
                 if (TryGetPointerDown(out int pointerId, out Vector2 screen) && !IsBlockedByUi(screen))
                 {
                     Begin(pointerId, screen);
+                    Dispatch(grid, ScenePointerGesture.Press, screen);
                 }
 
                 return;
@@ -50,16 +57,16 @@ namespace Dragon.Logic
 
             if ((currentScreen - _pressScreen).sqrMagnitude >= DragThreshold * DragThreshold)
             {
+                if (!_moved)
+                {
+                    MapSceneManager.Instance?.CancelCustomLongPressIndicator();
+                }
+
                 _moved = true;
             }
 
             if (released)
             {
-                if (!_moved && !_longPressFired)
-                {
-                    Dispatch(grid, "Click", _pressScreen);
-                }
-
                 Cancel();
                 return;
             }
@@ -67,12 +74,17 @@ namespace Dragon.Logic
             if (!_moved && !_longPressFired && Time.unscaledTime - _pressTime >= LongPressSeconds)
             {
                 _longPressFired = true;
-                Dispatch(grid, "LongPress", _pressScreen);
+                Dispatch(grid, ScenePointerGesture.LongPress, _pressScreen);
             }
         }
 
         public void Cancel()
         {
+            if (_tracking && !_longPressFired)
+            {
+                MapSceneManager.Instance?.CancelCustomLongPressIndicator();
+            }
+
             _tracking = false;
             _pointerId = -1;
             _moved = false;
@@ -89,7 +101,7 @@ namespace Dragon.Logic
             _longPressFired = false;
         }
 
-        private void Dispatch(DiamondGridSystem grid, string gesture, Vector2 screen)
+        private void Dispatch(DiamondGridSystem grid, ScenePointerGesture gesture, Vector2 screen)
         {
             if (!TryScreenToWorld(screen, out Vector2 world))
             {
@@ -97,41 +109,33 @@ namespace Dragon.Logic
             }
 
             Vector2Int cell = grid.WorldToNearestCell(world);
-            Entity entity = PickOccupant(grid, cell);
-            if (entity == null)
+            CollectOccupants(grid, cell);
+            Entity handled = MapSceneManager.Instance?.HandleScenePointer(gesture, _occupants, screen);
+            if (handled == null)
             {
                 return;
             }
 
-            Debug.Log($"[SceneEntityPointer] {gesture} {Describe(entity)} cell=({cell.x}, {cell.y})");
-            if (gesture == "LongPress")
-            {
-                MapSceneManager.Instance?.TryBeginMoveCustomBuilding(entity);
-            }
+            Debug.Log($"[SceneEntityPointer] {gesture} {Describe(handled)} cell=({cell.x}, {cell.y})");
         }
 
-        private Entity PickOccupant(DiamondGridSystem grid, Vector2Int cell)
+        private void CollectOccupants(DiamondGridSystem grid, Vector2Int cell)
         {
             grid.CollectOccupants(cell, _occupants);
-            Entity best = null;
-            int bestOrder = int.MinValue;
-            for (int i = 0; i < _occupants.Count; i++)
+            for (int i = _occupants.Count - 1; i >= 0; i--)
             {
-                Entity occupant = _occupants[i];
-                if (occupant == null || occupant.IsDead)
+                if (_occupants[i] == null || _occupants[i].IsDead)
                 {
-                    continue;
-                }
-
-                int order = GetSortingOrder(occupant);
-                if (best == null || order >= bestOrder)
-                {
-                    best = occupant;
-                    bestOrder = order;
+                    _occupants.RemoveAt(i);
                 }
             }
 
-            return best;
+            _occupants.Sort(CompareFrontToBack);
+        }
+
+        private static int CompareFrontToBack(Entity left, Entity right)
+        {
+            return GetSortingOrder(right).CompareTo(GetSortingOrder(left));
         }
 
         private static int GetSortingOrder(Entity entity)

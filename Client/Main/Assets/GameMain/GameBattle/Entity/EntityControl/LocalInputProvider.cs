@@ -21,7 +21,20 @@ public class LocalInputProvider : IInputProvider
             return Vector2.zero;
         }
 
-        return _readMoveDirection != null ? _readMoveDirection() : Vector2.zero;
+        Vector2 stick = _readMoveDirection != null ? _readMoveDirection() : Vector2.zero;
+        CharacterPathMove pathMove = MapSceneManager.Instance?.CharacterPathMove;
+        if (stick.sqrMagnitude > 0.0001f)
+        {
+            pathMove?.Cancel();
+            return stick;
+        }
+
+        if (entity is Character character && pathMove != null)
+        {
+            return pathMove.GetMoveInput(character);
+        }
+
+        return Vector2.zero;
     }
 
     public bool GetAttackInput(Entity entity)

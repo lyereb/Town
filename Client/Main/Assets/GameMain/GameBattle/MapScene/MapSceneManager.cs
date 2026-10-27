@@ -5,6 +5,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
 using Dragon.Config;
+using Dragon.GameUI;
 using cfg.dragon;
 using Cysharp.Threading.Tasks;
 
@@ -52,6 +53,8 @@ namespace Dragon.Logic
 
         public Character LocalControlledEntity => BattleSession?.LocalControlledEntity;
 
+        public CharacterPathMove CharacterPathMove { get; } = new CharacterPathMove();
+
         private readonly SceneEntityPointer _sceneEntityPointer = new SceneEntityPointer();
 
         private CustomPlacementAreaView _customPlacementArea;
@@ -82,6 +85,7 @@ namespace Dragon.Logic
         {
             _isEntityLoaded = false;
             CustomBuildingPlacementSession?.Stop();
+            CharacterPathMove.Cancel();
             _sceneEntityPointer.Cancel();
             CameraManager?.Clear();
             Lighting2DManager?.Clear();
@@ -137,22 +141,175 @@ namespace Dragon.Logic
             _customPlacementArea?.SetVisible(visible);
         }
 
-        public void TryBeginMoveCustomBuilding(Entity entity)
+        public Entity HandleScenePointer(ScenePointerGesture gesture, IReadOnlyList<Entity> occupants, Vector2 screen)
         {
-            if (!_showCustomPlacementArea || CustomBuildingPlacementSession == null || CustomBuildingPlacementSession.IsActive)
+            if (occupants == null || occupants.Count == 0)
+            {
+                return null;
+            }
+
+            string currentUI = GameUIManager.Instance.CurrentMainUIName;
+            if (currentUI == UIFight.UIAddress && gesture == ScenePointerGesture.Press)
+            {
+                return HandleFightPress(occupants);
+            }
+
+            if (currentUI == UICustom.UIAddress && gesture == ScenePointerGesture.Press)
+            {
+                BeginCustomLongPressIndicator(occupants, screen);
+                return null;
+            }
+
+            if (currentUI == UICustom.UIAddress && gesture == ScenePointerGesture.LongPress)
+            {
+                return HandleCustomLongPress(occupants);
+            }
+
+            return null;
+        }
+
+        private void BeginCustomLongPressIndicator(IReadOnlyList<Entity> occupants, Vector2 screen)
+        {
+            if (FindCustomBuilding(occupants) == null)
             {
                 return;
             }
 
-            if (entity is not Building building
-                || building.IsDead
-                || building.Data?.Config == null
-                || !building.Data.Config.IsCustomBuilding)
+            if (!GameUIManager.Instance.TryGetCachedMainUI(UICustom.UIAddress, out UIBase ui) || ui is not UICustom custom)
             {
                 return;
             }
 
-            CustomBuildingPlacementSession.BeginMove(building);
+            custom.ShowLongPressIndicator(screen, SceneEntityPointer.LongPressSeconds);
+        }
+
+        public void CancelCustomLongPressIndicator()
+        {
+            if (!GameUIManager.Instance.TryGetCachedMainUI(UICustom.UIAddress, out UIBase ui) || ui is not UICustom custom)
+            {
+                return;
+            }
+
+            custom.HideLongPressIndicator();
+        }
+
+        private static Entity HandleFightPress(IReadOnlyList<Entity> occupants)
+        {
+            for (int i = 0; i < occupants.Count; i++)
+            {
+                Entity occupant = occupants[i];
+                if (IsCanInteractFalse(occupant))
+                {
+                    continue;
+                }
+
+                if (occupant is Interactable interactable && CanPlayClickPop(interactable))
+                {
+                    interactable.PlayClickPop();
+                    MapSceneManager.Instance?.ApproachInteractable(interactable);
+                }
+
+                return occupant;
+            }
+
+            return null;
+        }
+
+        private Entity HandleCustomLongPress(IReadOnlyList<Entity> occupants)
+        {
+            Building building = FindCustomBuilding(occupants);
+            if (building == null)
+            {
+                CancelCustomLongPressIndicator();
+                return null;
+            }
+
+            if (CustomBuildingPlacementSession != null && !CustomBuildingPlacementSession.IsActive)
+            {
+                CustomBuildingPlacementSession.BeginMove(building);
+            }
+
+            if (GameUIManager.Instance.TryGetCachedMainUI(UICustom.UIAddress, out UIBase ui) && ui is UICustom custom)
+            {
+                custom.CompleteLongPressIndicator();
+            }
+
+            return building;
+        }
+
+        private static Building FindCustomBuilding(IReadOnlyList<Entity> occupants)
+        {
+            for (int i = 0; i < occupants.Count; i++)
+            {
+                Entity occupant = occupants[i];
+                if (occupant is Building building
+                    && building.Data?.Config != null
+                    && building.Data.Config.IsCustomBuilding)
+                {
+                    return building;
+                }
+
+                if (!IsCanInteractFalse(occupant))
+                {
+                    return null;
+                }
+            }
+
+            return null;
+        }
+
+        private static bool IsCanInteractFalse(Entity entity)
+        {
+            if (entity is Building building)
+            {
+                return building.Data?.Config != null && !building.Data.Config.CanInteract;
+            }
+
+            if (entity is Foundation foundation)
+            {
+                return foundation.Data?.Config != null && !foundation.Data.Config.CanInteract;
+            }
+
+            return false;
+        }
+
+        private static bool CanPlayClickPop(Interactable interactable)
+        {
+            if (interactable == null || interactable.IsDead || interactable.Skin == null)
+            {
+                return false;
+            }
+
+            if (interactable is Building building)
+            {
+                return building.Data?.Config != null && building.Data.Config.CanInteract;
+            }
+
+            if (interactable is Foundation foundation)
+            {
+                return foundation.Data?.Config != null && foundation.Data.Config.CanInteract;
+            }
+
+            return false;
+        }
+
+        private readonly List<Vector2> _approachWaypoints = new List<Vector2>();
+
+        private void ApproachInteractable(Interactable target)
+        {
+            Character player = LocalControlledEntity;
+            CharacterPathMove.Cancel();
+            if (player?.Data == null || target?.Data == null || DiamondGridSystem == null)
+            {
+                return;
+            }
+
+            if (!GridPathfinder.TryFindApproachPath(DiamondGridSystem, player, target, _approachWaypoints))
+            {
+                return;
+            }
+
+            CharacterPathMove.MoveTo(player, _approachWaypoints);
         }
 
         private void SyncCustomPlacementArea()
@@ -184,6 +341,7 @@ namespace Dragon.Logic
         {
             _isEntityLoaded = false;
             CustomBuildingPlacementSession?.Stop();
+            CharacterPathMove.Cancel();
             _sceneEntityPointer.Cancel();
 
             ClearHomeAreaHandlers();
