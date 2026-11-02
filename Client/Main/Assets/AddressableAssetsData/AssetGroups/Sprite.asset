@@ -122,6 +122,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d35ed1f4200f27e4e8314695dfb26756
+    m_Address: Sprite_Foundation_1002
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e4533ae30094c7549946dce2c6363563
     m_Address: Road_S1
     m_ReadOnly: 0

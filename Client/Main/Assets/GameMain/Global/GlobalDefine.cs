@@ -3,6 +3,8 @@ public static class GlobalDefine
     public const string MainMenuSceneName = "MainMenu";
 
 
+    /// <summary>总音量默认倍率（0~1），乘在 BGM / 环境音 / 音效之上。</summary>
+    public const float DefaultMasterVolume = 1f;
     /// <summary>BGM 默认主音量（0~1）。</summary>
     public const float DefaultBgmVolume = 0.25f;
     /// <summary>环境音默认主音量（0~1）。</summary>

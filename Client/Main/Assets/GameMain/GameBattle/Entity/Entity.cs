@@ -84,6 +84,9 @@ public partial class Entity : FSMHostBase<EntityStateCode>
                 Debug.LogError("Initialize Fail,OnInitAfter return false!");
                 return false;
             }
+
+            // 皮肤仍是隐藏的。把首帧就要显示的外观准备好，再交给场景激活。
+            await OnPrepareInitialVisualAsync();
         }
         catch (Exception ex)
         {
@@ -180,6 +183,14 @@ public partial class Entity : FSMHostBase<EntityStateCode>
     protected virtual bool OnInitAfter()
     {
         return true;
+    }
+
+    /// <summary>
+    /// 皮肤还没激活时调用。子类在这里把首帧外观准备好，避免激活后闪一帧错误贴图。
+    /// </summary>
+    protected virtual UniTask OnPrepareInitialVisualAsync()
+    {
+        return UniTask.CompletedTask;
     }
 
     protected virtual void OnUpdate(float dt)

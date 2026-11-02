@@ -121,7 +121,7 @@
     "canInteract": true,
     "prefabName": "Building_3001",
     "spriteName": "Sprite_Building_3001",
-    "consSpriteName": "",
+    "consSpriteName": "Sprite_Foundation_1002",
     "maxLevel": 10,
     "costs": [],
     "interactButtonHeight": 4,

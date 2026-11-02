@@ -13,6 +13,7 @@ public class Building : Interactable
     private SpriteRenderer _skinRenderer;
     private Sprite _builtSprite;
     private int _constructSpriteVersion;
+    private UniTask _constructSpriteTask = UniTask.CompletedTask;
 
     protected override EntityData CreateEntityData(EntityInitContext context)
     {
@@ -85,6 +86,11 @@ public class Building : Interactable
 
         EnterStateFromData();
         return true;
+    }
+
+    protected override UniTask OnPrepareInitialVisualAsync()
+    {
+        return ApplyInitialSpriteAsync();
     }
 
     protected override void OnStateChangeBefore(EntityStateCode code)
@@ -166,6 +172,55 @@ public class Building : Interactable
 
     public void ShowConstructSprite()
     {
+        _constructSpriteTask = ApplyConstructSpriteAsync();
+    }
+
+    /// <summary>
+    /// 皮肤还没显示。先放上这一级的建成贴图，建造中再盖上建造贴图。
+    /// 和预制体一致时不用加载。
+    /// </summary>
+    private async UniTask ApplyInitialSpriteAsync()
+    {
+        if (!TryCacheSkinRenderer())
+        {
+            return;
+        }
+
+        string builtSpriteName = ResolveLevelSpriteName(Data != null ? Data.Level : 1);
+        if (!string.IsNullOrEmpty(builtSpriteName))
+        {
+            Sprite builtSprite = await LoadSpriteAsync(builtSpriteName);
+            if (builtSprite != null && _skinRenderer != null)
+            {
+                _builtSprite = builtSprite;
+                if (!IsCurrentState(EntityStateCode.BuildingConstructing))
+                {
+                    _skinRenderer.sprite = builtSprite;
+                }
+            }
+        }
+
+        if (IsCurrentState(EntityStateCode.BuildingConstructing))
+        {
+            await _constructSpriteTask;
+        }
+    }
+
+    /// <summary>
+    /// 这一级的建成贴图。空表示预制体上的贴图已经是这一级的样子。
+    /// </summary>
+    private string ResolveLevelSpriteName(int level)
+    {
+        if (level <= 1 || Data?.Config == null)
+        {
+            return null;
+        }
+
+        return null;
+    }
+
+    private async UniTask ApplyConstructSpriteAsync()
+    {
         if (!TryCacheSkinRenderer())
         {
             return;
@@ -179,22 +234,32 @@ public class Building : Interactable
         }
 
         int version = ++_constructSpriteVersion;
-        ResourceManager.Instance.LoadAsync<Sprite>(
-            spriteName,
-            sprite =>
-            {
-                if (version != _constructSpriteVersion || sprite == null || _skinRenderer == null
-                    || !IsCurrentState(EntityStateCode.BuildingConstructing))
-                {
-                    return;
-                }
+        Sprite sprite = await LoadSpriteAsync(spriteName);
+        if (version != _constructSpriteVersion || sprite == null || _skinRenderer == null
+            || !IsCurrentState(EntityStateCode.BuildingConstructing))
+        {
+            return;
+        }
 
-                _skinRenderer.sprite = sprite;
-            },
-            exception =>
-            {
-                Debug.LogError($"[Building] Load construct sprite failed: {exception.Message}");
-            });
+        _skinRenderer.sprite = sprite;
+    }
+
+    private async UniTask<Sprite> LoadSpriteAsync(string spriteName)
+    {
+        if (string.IsNullOrEmpty(spriteName))
+        {
+            return null;
+        }
+
+        try
+        {
+            return await ResourceManager.Instance.LoadAssetAsync<Sprite>(spriteName);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogError($"[Building] Load sprite failed: {spriteName}, {exception.Message}");
+            return null;
+        }
     }
 
     public void RestoreBuiltSprite()

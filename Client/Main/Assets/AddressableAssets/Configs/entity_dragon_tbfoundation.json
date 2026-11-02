@@ -13,5 +13,19 @@
       2002
     ],
     "interactButtonHeight": 1
+  },
+  {
+    "id": 1002,
+    "displayName": "灯塔地基",
+    "desc": "灯塔地基",
+    "gridX": 5,
+    "gridY": 5,
+    "isRigidBody": true,
+    "canInteract": true,
+    "prefabName": "Foundation_1002",
+    "buildingList": [
+      3001
+    ],
+    "interactButtonHeight": 1
   }
 ]

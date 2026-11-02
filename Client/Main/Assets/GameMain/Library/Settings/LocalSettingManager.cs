@@ -10,6 +10,7 @@ namespace Dragon.Library
     public class LocalSettingManager
     {
         private const string KeyLanguage = "local_setting_language";
+        private const string KeyMasterVolume = "local_setting_master_volume";
         private const string KeyBgmVolume = "local_setting_bgm_volume";
         private const string KeyAmbientVolume = "local_setting_ambient_volume";
         private const string KeySfxVolume = "local_setting_sfx_volume";
@@ -37,12 +38,15 @@ namespace Dragon.Library
 
         private bool _initialized;
         private LanguageType _language = LanguageType.SimplifiedChinese;
+        private float _masterVolume = GlobalDefine.DefaultMasterVolume;
         private float _bgmVolume = GlobalDefine.DefaultBgmVolume;
         private float _ambientVolume = GlobalDefine.DefaultAmbientVolume;
         private float _sfxVolume = GlobalDefine.DefaultSfxVolume;
         private bool _soundEnabled = true;
 
         public LanguageType Language => _language;
+        /// <summary>总音量（0~1）。实际输出为各类音量乘以该值；关闭声音时输出仍为 0。</summary>
+        public float MasterVolume => _masterVolume;
         public float BgmVolume => _bgmVolume;
         public float AmbientVolume => _ambientVolume;
         public float SfxVolume => _sfxVolume;
@@ -66,7 +70,7 @@ namespace Dragon.Library
             ApplyVolumes(save: false);
             Debug.Log(
                 $"[LocalSettingManager] Init. language={_language}, soundEnabled={_soundEnabled}, " +
-                $"bgm={_bgmVolume:F2}, ambient={_ambientVolume:F2}, sfx={_sfxVolume:F2}");
+                $"master={_masterVolume:F2}, bgm={_bgmVolume:F2}, ambient={_ambientVolume:F2}, sfx={_sfxVolume:F2}");
         }
 
         public void Clear()
@@ -109,6 +113,21 @@ namespace Dragon.Library
             }
 
             _soundEnabled = enabled;
+            ApplyVolumes(save: true);
+            EventManager.Instance.TriggerEvent(MainEventDefine.EID_LOCAL_SETTING_VOLUME_CHANGED);
+        }
+
+        /// <summary>设置总音量。不改写 BGM / 环境音 / 音效各自的偏好，只缩放最终输出。</summary>
+        public void SetMasterVolume(float volume)
+        {
+            float next = Mathf.Clamp01(volume);
+            if (Mathf.Approximately(_masterVolume, next))
+            {
+                ApplyVolumes(save: false);
+                return;
+            }
+
+            _masterVolume = next;
             ApplyVolumes(save: true);
             EventManager.Instance.TriggerEvent(MainEventDefine.EID_LOCAL_SETTING_VOLUME_CHANGED);
         }
@@ -289,6 +308,7 @@ namespace Dragon.Library
             }
 
             _language = (LanguageType)languageValue;
+            _masterVolume = Mathf.Clamp01(GetFloat(KeyMasterVolume, GlobalDefine.DefaultMasterVolume));
             _bgmVolume = Mathf.Clamp01(GetFloat(KeyBgmVolume, GlobalDefine.DefaultBgmVolume));
             _ambientVolume = Mathf.Clamp01(GetFloat(KeyAmbientVolume, GlobalDefine.DefaultAmbientVolume));
             _sfxVolume = Mathf.Clamp01(GetFloat(KeySfxVolume, GlobalDefine.DefaultSfxVolume));
@@ -309,7 +329,7 @@ namespace Dragon.Library
             AudioManager audio = AudioManager.Instance;
             if (audio != null)
             {
-                float scale = _soundEnabled ? 1f : 0f;
+                float scale = _soundEnabled ? _masterVolume : 0f;
                 audio.BgmVolume = _bgmVolume * scale;
                 audio.AmbientVolume = _ambientVolume * scale;
                 audio.SfxVolume = _sfxVolume * scale;
@@ -317,6 +337,7 @@ namespace Dragon.Library
 
             if (save)
             {
+                SetFloat(KeyMasterVolume, _masterVolume, save: false);
                 SetFloat(KeyBgmVolume, _bgmVolume, save: false);
                 SetFloat(KeyAmbientVolume, _ambientVolume, save: false);
                 SetFloat(KeySfxVolume, _sfxVolume, save: false);
